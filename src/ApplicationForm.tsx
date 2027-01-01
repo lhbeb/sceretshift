@@ -1241,7 +1241,6 @@ Submission Date: ${new Date().toISOString()}
                         <div className="camera-guide-tips" aria-hidden="true">
                           <span>No cut edges</span>
                           <span>Good lighting</span>
-                          <span>QR clear</span>
                         </div>
                         <button
                           type="button"
