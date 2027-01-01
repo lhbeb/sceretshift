@@ -76,7 +76,7 @@ select {
 .application-shell .rounded-xl,
 .application-shell .application-form input,
 .application-shell .application-form select,
-.application-shell .application-form button {
+.application-shell .application-form button:not(.camera-capture-btn):not(.flyer-camera-top-btn) {
   border-radius: var(--ks-radius-control) !important;
 }
 
@@ -626,6 +626,7 @@ select {
   font-weight: 600;
 }
 
+.application-shell .application-form button.camera-capture-btn,
 .application-shell .camera-capture-btn {
   pointer-events: auto;
   display: inline-flex;
@@ -635,7 +636,7 @@ select {
   min-width: 12.5rem;
   min-height: 3rem;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: 999px !important;
+  border-radius: 9999px !important;
   background: #C2470F;
   color: #fff;
   padding: 0.7rem 1.4rem;
