@@ -646,25 +646,193 @@
             color: #d1d5db;
         }
 
-        /* Trust & Proof: Driver quotes marquee, FAQ, Legacy showcase bands, and Final Apply CTA */
-        .showcase-media-card,
-        .giving-back-grid img {
-            border-radius: var(--ks-radius-card);
+        /* Trust & Proof: Driver quotes marquee, FAQ, Bottom company bands, and Final Apply CTA */
+        .tech-section,
+        .accountable-section,
+        .giving-section {
+            padding: 72px 0;
         }
-        .giving-back-btn {
-            border: 1px solid var(--ks-border) !important;
-            border-radius: var(--ks-radius-control) !important;
-            color: #111827;
-            transition: border-color 0.15s ease, color 0.15s ease;
-        }
-        .giving-back-btn:hover {
-            border-color: var(--ks-accent) !important;
-            color: var(--ks-accent);
+        .tech-section,
+        .giving-section {
+            background: #ffffff;
         }
         .accountable-section {
             background: #F7F6F4;
             border-top: 1px solid #e6e3de;
             border-bottom: 1px solid #e6e3de;
+        }
+        .band-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 60ch;
+            margin-bottom: 32px;
+        }
+        .band-header p {
+            margin: 0;
+            color: #4b5563;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .tech-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--ks-radius-card);
+            border: 1px solid var(--ks-border);
+            aspect-ratio: 16 / 10;
+            background: #0a0a0a;
+        }
+        .tech-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .tech-card-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.78) 0%, rgba(10, 10, 10, 0.35) 50%, rgba(10, 10, 10, 0.84) 100%);
+        }
+        .tech-stat-value {
+            margin: 0 0 6px;
+            font-size: clamp(2.25rem, 3.6vw, 3rem);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            font-variant-numeric: tabular-nums;
+            color: #ffffff;
+        }
+        .tech-stat-label {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 34ch;
+        }
+        .tech-card-note {
+            margin: 0;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 15px;
+            line-height: 1.45;
+            color: #e5e7eb;
+        }
+        .leader-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .leader-card {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid var(--ks-border);
+            border-radius: var(--ks-radius-card);
+            overflow: hidden;
+        }
+        .leader-card-img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: center 30%;
+            background: #e5e7eb;
+        }
+        .leader-card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 20px;
+            padding: 24px;
+        }
+        .leader-quote {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.55;
+            color: #111827;
+        }
+        .leader-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-top: 14px;
+            border-top: 1px solid var(--ks-border);
+        }
+        .leader-name {
+            font-size: 16px;
+            font-weight: 700;
+            font-style: normal;
+            color: #111827;
+        }
+        .leader-role {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .giving-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 48px;
+            align-items: center;
+        }
+        .giving-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 60ch;
+        }
+        .giving-copy p {
+            margin: 0;
+            color: #4b5563;
+        }
+        .giving-partners-label {
+            margin: 8px 0 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+        }
+        .giving-partners-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .giving-partner-tag {
+            padding: 8px 14px;
+            background: #F7F6F4;
+            border: 1px solid var(--ks-border);
+            border-radius: var(--ks-radius-control);
+            font-size: 14px;
+            font-weight: 500;
+            color: #111827;
+        }
+        .giving-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .giving-gallery img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: var(--ks-radius-card);
+            border: 1px solid var(--ks-border);
+            display: block;
+        }
+        .giving-gallery .giving-photo-wide {
+            grid-column: span 2;
+            aspect-ratio: 21 / 10;
         }
         .driver-quotes-section {
             background: #ffffff;
@@ -945,6 +1113,9 @@
             }
             .driver-quotes-section,
             .faq-section,
+            .tech-section,
+            .accountable-section,
+            .giving-section,
             .final-cta-section {
                 padding: 56px 0;
             }
@@ -970,9 +1141,18 @@
             }
             .job-cards-grid,
             .pay-benefits-row,
-            .faq-layout {
+            .faq-layout,
+            .tech-grid,
+            .leader-grid,
+            .giving-layout {
                 grid-template-columns: 1fr;
                 gap: 24px;
+            }
+            .tech-card {
+                aspect-ratio: 4 / 3;
+            }
+            .tech-card-overlay {
+                padding: 20px;
             }
             .driver-marquee {
                 -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
@@ -1505,95 +1685,84 @@
                         </div>
                     </div>
                 </section>
-                <section id="technology" data-reveal class="py-16 md:py-20 bg-white">
+                <section id="technology" data-reveal class="tech-section">
                     <div class="container">
-                        <div class="flex justify-between items-start gap-6 mb-6">
-                            <h2 class="section-heading font-bold leading-tight">Technology for efficiency</h2>
-                            <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn hidden md:block">Apply now</button>
+                        <div class="band-header">
+                            <h2 class="section-heading font-bold">Technology for efficiency</h2>
+                            <p class="section-body">Clear routing, live stop updates and tools that save you time at every dock.</p>
                         </div>
-                        <p class="section-body mb-10 max-w-3xl text-gray-600">Make your shipping more efficient and your experience simpler, with technology that works for you.</p>
-                        <div class="grid md:grid-cols-2 gap-8">
-                            <div class="relative overflow-hidden showcase-media-card" data-reveal-item>
-                                <img alt="Person using computer with map interface" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/monitor1b9ce.jpg">
-                                <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                        <div class="tech-grid">
+                            <article class="tech-card" data-reveal-item>
+                                <img alt="Dispatch map and live shipment tracking screen" loading="lazy" width="960" height="600" decoding="async" src="images/tech-tracking.webp">
+                                <div class="tech-card-overlay">
                                     <div>
-                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">13 million</h3>
-                                        <p class="text-xl md:text-2xl">shipments moved annually by our linehaul team</p>
+                                        <p class="tech-stat-value" data-count-target="13" data-count-suffix=" million">13 million</p>
+                                        <p class="tech-stat-label">Shipments moved each year across our linehaul network</p>
                                     </div>
-                                    <div>
-                                        <h4 class="text-xl font-semibold mb-2">Easy-to-use shipper tools:</h4>
-                                        <ul class="list-disc list-inside">
-                                            <li>Tracking and shipment management</li>
-                                        </ul>
-                                    </div>
+                                    <p class="tech-card-note">Live stop tracking and digital dispatch notes in one place.</p>
                                 </div>
-                            </div>
-                            <div class="relative overflow-hidden showcase-media-card" data-reveal-item>
-                                <img alt="Hand holding tablet with shipping data" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/monitor2fdc1.jpg">
-                                <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                            </article>
+                            <article class="tech-card" data-reveal-item>
+                                <img alt="Driver checking route data on tablet" loading="lazy" width="960" height="600" decoding="async" src="images/tech-routing.webp">
+                                <div class="tech-card-overlay">
                                     <div>
-                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">650 million</h3>
-                                        <p class="text-xl md:text-2xl">linehaul miles run per year</p>
+                                        <p class="tech-stat-value" data-count-target="650" data-count-suffix=" million">650 million</p>
+                                        <p class="tech-stat-label">Linehaul miles run per year</p>
                                     </div>
-                                    <div>
-                                        <h4 class="text-xl font-semibold mb-2">Data science and machine learning:</h4>
-                                    </div>
+                                    <p class="tech-card-note">Smarter route planning that cuts down unnecessary dock wait time.</p>
                                 </div>
-                            </div>
+                            </article>
                         </div>
-                        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn mt-8 md:hidden">Apply now</button>
                     </div>
                 </section>
-                <section id="accountability" data-reveal class="py-16 md:py-20 accountable-section">
+                <section id="accountability" data-reveal class="accountable-section">
                     <div class="container">
-                        <div class="flex justify-between items-start gap-6 mb-6">
-                            <h2 class="section-heading font-bold leading-tight">Accountable to our customers</h2>
-                            <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn hidden md:block">Apply now</button>
+                        <div class="band-header">
+                            <h2 class="section-heading font-bold">Accountable to our customers</h2>
+                            <p class="section-body">Local operations teams stay close to every route so drivers and customers both know what to expect.</p>
                         </div>
-                        <p class="section-body mb-10 max-w-3xl text-gray-600">Our local reps know your market and your industry. They work with you to deliver services that meet your specific timing and handling needs.</p>
-                        <div class="grid md:grid-cols-2 gap-8">
-                            <div data-reveal-item>
-                                <h3 class="text-2xl md:text-3xl font-bold mb-5">Our team's commitment...</h3>
-                                <div class="relative overflow-hidden showcase-media-card">
-                                    <img alt="KuickShift trucks on a mountain road" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager16113.jpg">
-                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
-                                        <blockquote class="text-xl md:text-2xl font-semibold mb-4">"We provide a full-service solution, supporting our customers every step of the way from start to finish in the freight process—no matter the challenge"</blockquote>
-                                        <cite class="text-sm md:text-base">— Mario M.Mason, CEO at KuickShift</cite>
-                                    </div>
+                        <div class="leader-grid">
+                            <figure class="leader-card" data-reveal-item>
+                                <img class="leader-card-img" alt="KuickShift trucks on a highway route" loading="lazy" width="960" height="600" decoding="async" src="images/leader-mario.webp">
+                                <div class="leader-card-body">
+                                    <blockquote class="leader-quote">"We stay involved from dispatch to delivery, so drivers aren't left guessing when a schedule or dock changes."</blockquote>
+                                    <figcaption class="leader-meta">
+                                        <cite class="leader-name">Mario M. Mason</cite>
+                                        <span class="leader-role">CEO, KuickShift</span>
+                                    </figcaption>
                                 </div>
-                            </div>
-                            <div data-reveal-item>
-                                <h3 class="text-2xl md:text-3xl font-bold mb-5">creates value for customers...</h3>
-                                <div class="relative overflow-hidden showcase-media-card">
-                                    <img alt="Logistics manager looking at a map on screen" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager3a598.jpg">
-                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
-                                        <blockquote class="text-lg md:text-2xl font-semibold mb-4">"Our strength lies in our proactive problem-solving approach. We reached out to our partners, identified key insights from their data, and demonstrated how we could help by putting in the effort upfront."</blockquote>
-                                        <cite class="text-sm md:text-base">— Sharon W. Strausbaugh, CFO</cite>
-                                    </div>
+                            </figure>
+                            <figure class="leader-card" data-reveal-item>
+                                <img class="leader-card-img" alt="Operations manager reviewing route map" loading="lazy" width="960" height="600" decoding="async" src="images/leader-sharon.webp">
+                                <div class="leader-card-body">
+                                    <blockquote class="leader-quote">"Good logistics comes down to fixing bottlenecks before a truck rolls out—that helps our customers and respects our drivers' time."</blockquote>
+                                    <figcaption class="leader-meta">
+                                        <cite class="leader-name">Sharon W. Strausbaugh</cite>
+                                        <span class="leader-role">CFO, KuickShift</span>
+                                    </figcaption>
                                 </div>
-                            </div>
+                            </figure>
                         </div>
-                        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn mt-8 md:hidden">Apply now</button>
                     </div>
                 </section>
-                <section id="giving-back" data-reveal class="py-16 md:py-20 bg-white">
+                <section id="giving-back" data-reveal class="giving-section">
                     <div class="container">
-                        <h2 class="section-heading font-bold mb-6">Giving Back</h2>
-                        <div class="flex flex-col lg:flex-row gap-8">
-                            <div class="lg:w-1/2" data-reveal-item>
-                                <p class="section-body text-gray-600 mb-6">We believe that by joining together, we are able to bring goodness into this world. That's why KuickShift Lines, Inc. strongly supports the spread of food, supplies and resources in many needing countries and communities. While working with several non-profit organizations, we were able to bring help to Ukraine, Ethiopia, Mexico, Africa, Asia, Estonia and Russia. Read about our recent trips on these resources:</p>
-                                <div class="flex flex-wrap gap-4">
-                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">Flame of Fire</button>
-                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">DESTINY CENTER</button>
-                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">Act of Love</button>
-                                </div>
+                        <div class="giving-layout">
+                            <div class="giving-copy" data-reveal-item>
+                                <h2 class="section-heading font-bold">Giving back</h2>
+                                <p class="section-body">KuickShift supports food, supply and relief efforts for families and communities across the US and abroad.</p>
+                                <p class="section-body">Through our non-profit partners, our team has helped deliver essential aid to communities in Ukraine, Ethiopia, Mexico and beyond.</p>
+                                <p class="giving-partners-label">Community partners</p>
+                                <ul class="giving-partners-list">
+                                    <li class="giving-partner-tag">Flame of Fire</li>
+                                    <li class="giving-partner-tag">Destiny Center</li>
+                                    <li class="giving-partner-tag">Act of Love</li>
+                                </ul>
                             </div>
-                            <div class="lg:w-1/2" data-reveal-item>
-                                <div class="grid grid-cols-4 gap-4 giving-back-grid">
-                                    <img alt="Employees in front of a truck" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/give33858.jpg">
-                                    <img alt="Market scene with fruits and vegetables" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/give2411f.jpg">
-                                    <img alt="Employees in front of company logo" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full col-span-2" style="color:transparent" src="images/give166fa.png">
-                                </div>
+                            <div class="giving-gallery" data-reveal-item>
+                                <img alt="KuickShift team members standing beside a relief truck" loading="lazy" width="720" height="540" decoding="async" src="images/give-1.webp">
+                                <img alt="Fresh food and produce boxes prepared for community distribution" loading="lazy" width="720" height="540" decoding="async" src="images/give-2.webp">
+                                <img class="giving-photo-wide" alt="KuickShift employees gathered together for community outreach" loading="lazy" width="960" height="457" decoding="async" src="images/give-3.webp">
                             </div>
                         </div>
                     </div>
