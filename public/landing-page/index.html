@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from www.kuickshift.com/ by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 13 Nov 2024 05:26:27 GMT --><!-- Added by HTTrack -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" as="image" href="images/quickshiftHero.webp">
+    <link rel="preload" as="image" href="images/partners.png">
+    <link rel="preload" as="image" href="images/driver1.webp">
+    <link rel="preload" as="image" href="images/driver2.webp">
+    <link rel="preload" as="image" href="images/driver3.webp">
+    <link rel="stylesheet" href="css/b3976052b69773b0.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <title>KuickShift – Trusted Transportation Partner of Leading U.S. Companies</title>
+    <meta name="description" content="Partnered with industry giants, KuickShift offers reliable, tech-driven transportation solutions across the nation">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" sizes="16x16">
+    <script>
+        window.kuickshiftApplicationUrl = new URLSearchParams(window.location.search).get('applicationUrl') || '/apply';
+    </script>
+    <style>
+        * {
+            font-family: "DM Sans", sans-serif;
+            font-optical-sizing: auto;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+        }
+        .text-sm {
+            font-weight: 300;
+        }
+        .text-lg {
+            font-weight: 400;
+        }
+        .text-xl {
+            font-weight: 600;
+        }
+        .text-2xl {
+            font-weight: 600;
+        }
+        .text-3xl {
+            font-weight: 700;
+        }
+        .text-4xl {
+            font-weight: 600;
+        }
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            padding: 0 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            left: 0;
+            right: 0;
+        }
+        .slide.active {
+            opacity: 1;
+            position: relative;
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+        .slider-button.prev {
+            left: 10px;
+        }
+        .slider-button.next {
+            right: 10px;
+        }
+        .slider-button:hover {
+            background: #f3f4f6;
+        }
+        .apply-button {
+            margin-top: 20px;
+            width: 50%;
+        }
+        .apply-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background-color: #FB651F;
+            color: white;
+            border: none;
+            border-radius: 1px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .apply-btn:hover {
+            background-color: #D94E14;
+        }
+        .kuickshift-brand {
+            display: inline-flex;
+            align-items: center;
+            width: 11rem;
+            height: auto;
+            padding: 0;
+            border-radius: 0;
+        }
+        .kuickshift-brand:hover { background: transparent; }
+        .kuickshift-brand svg { display: none; }
+        .kuickshift-brand::after { content: ""; display: block; width: 100%; aspect-ratio: 315.81 / 44.23; background: url('/logo.svg') center / contain no-repeat; }
+        nav button:not(.apply-nav-btn):hover { color: #FB651F !important; }
+        .apply-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            margin-left: 0;
+            padding: 0.65rem 1.1rem;
+            border: 0;
+            border-radius: 0;
+            background: #FB651F;
+            color: #fff !important;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .apply-nav-btn:hover { background: #D94E14; }
+        .bg-green, .bg-red-500, .bg-red-600 { background-color: #FB651F !important; }
+        .text-red-500, .text-red-600 { color: #FB651F !important; }
+        .hover\\:bg-destructive\\/90:hover, .hover\\:bg-red-700:hover { background-color: #D94E14 !important; }
+        .kuickshift-footer-brand svg, .kuickshift-footer-wordmark { display: none; }
+        .kuickshift-footer-brand::before { content: ""; display: block; width: 11rem; aspect-ratio: 315.81 / 44.23; background: url('/logo.svg') center / contain no-repeat; }
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        
+        .hero-video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .hero-video-wrapper iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 177.77777778%; /* 16:9 Aspect Ratio */
+            height: 177.77777778%;
+            transform: translate(-50%, -50%) scale(1.5);
+            pointer-events: none;
+        }
+        
+        .hero-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .hero-fallback img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-video-wrapper iframe {
+                transform: translate(-50%, -50%) scale(2);
+            }
+        }
+        @media (max-width: 768px) {
+            #navbar-default {
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 100%;
+                max-width: 300px;
+                height: 100vh;
+                background: white;
+                z-index: 1000;
+                display: block !important;
+            }
+            
+            #navbar-default.active {
+                transform: translateX(0);
+            }
+            
+            #navbar-default ul {
+                height: 100%;
+                padding: 2rem;
+                background: white;
+            }
+            
+            #navbar-default button {
+                width: 100%;
+                text-align: left;
+                padding: 1rem;
+                color: #333;
+                font-size: 1.1rem;
+            }
+            
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+            
+            .menu-overlay.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body class="__variable_1e4310 __variable_c3aa02 antialiased relative ">
+    <div class="sticky top-0 z-50">
+        <nav class="sticky top-0 bg-[0XFF141414] bg-white px-2 border-y border-gray-200">
+            <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-[8px]">
+                <button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="kuickshift-brand" aria-label="KuickShift home">
+                    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                        viewBox="0 0 560.46 113.59" style="enable-background:new 0 0 560.46 113.59;" xml:space="preserve" width="144" height="39">
+                        <style type="text/css">
+                            .st0{fill:#FB651F;}
+                        </style>
+                        <g>
+                            <polygon class="st0" points="119.09,7.76 102.81,83.55 84.12,7.76 60.42,7.76 41.01,83.7 24.88,7.76 2.05,7.76 27.88,107.68 
+                                53.57,107.68 71.99,37.88 89.83,107.68 115.66,107.68 142.21,7.76"/>
+                            <path class="st0" d="M190.74,38.67c-5.42-3.09-11.75-4.64-18.98-4.64c-7.42,0-13.97,1.67-19.63,5c-5.66,3.33-10.02,7.9-13.06,13.7
+                                c-3.05,5.81-4.57,12.42-4.57,19.84c0,7.23,1.57,13.63,4.71,19.2s7.49,9.9,13.06,12.99c5.57,3.09,12.06,4.64,19.48,4.64
+                                c5.8,0,11.01-1.07,15.63-3.21c4.61-2.14,8.54-5.07,11.78-8.78c3.23-3.71,5.52-7.75,6.85-12.13h-21.84c-1.14,1.9-2.74,3.5-4.78,4.78
+                                c-2.05,1.28-4.69,1.93-7.92,1.93c-3.14,0-5.95-0.71-8.42-2.14c-2.48-1.43-4.33-3.45-5.57-6.07c-0.97-2.04-1.55-4.3-1.76-6.78h52
+                                c0.09-1.24,0.17-2.45,0.21-3.64c0.05-1.19,0.07-2.26,0.07-3.21c0-7.04-1.52-13.27-4.57-18.7
+                                C200.39,46.02,196.16,41.76,190.74,38.67z M156.2,64.43c0.34-1.71,0.84-3.26,1.49-4.64c1.38-2.9,3.31-5.07,5.78-6.49
+                                c2.47-1.43,5.28-2.14,8.42-2.14c4.09,0,7.47,1.24,10.13,3.71c2.66,2.48,4.14,5.66,4.42,9.56H156.2z"/>
+                            <path class="st0" d="M272.95,37.88c-4.09-2.57-9.18-3.85-15.27-3.85c-5.23,0-9.8,1.12-13.7,3.35c-3.9,2.24-6.99,5.07-9.28,8.49
+                                V4.91h-21.41v102.77h21.41V69.57c0-3.62,0.64-6.71,1.93-9.28c1.28-2.57,3.09-4.59,5.42-6.07c2.33-1.47,4.97-2.21,7.92-2.21
+                                c4.95,0,8.51,1.45,10.7,4.35c2.19,2.9,3.28,7.02,3.28,12.35v38.97h21.27V66.86c0-7.04-1.02-12.99-3.07-17.84
+                                C280.11,44.16,277.04,40.45,272.95,37.88z"/>
+                            <rect x="292.79" y="35.74" class="st0" width="21.41" height="71.94"/>
+                            <path class="st0" d="M312.98,7.48c-2.43-2.19-5.59-3.28-9.49-3.28c-3.81,0-6.9,1.1-9.28,3.28c-2.38,2.19-3.57,5-3.57,8.42
+                                c0,3.33,1.19,6.09,3.57,8.28c2.38,2.19,5.47,3.28,9.28,3.28c3.9,0,7.07-1.09,9.49-3.28c2.43-2.19,3.64-4.95,3.64-8.28
+                                C316.62,12.47,315.41,9.67,312.98,7.48z"/>
+                            <path class="st0" d="M370.01,34.03c-4.09,0-7.8,0.62-11.13,1.86c-3.33,1.24-6.28,2.95-8.85,5.14c-2.57,2.19-4.81,4.81-6.71,7.85
+                                l-1.86-13.13h-18.98v71.94h21.41V75.56c0-3.62,0.43-6.64,1.28-9.06s2.14-4.35,3.85-5.78c1.71-1.43,3.71-2.45,6-3.07
+                                c2.28-0.62,4.85-0.93,7.71-0.93h7.28V34.03z"/>
+                            <path class="st0" d="M425.24,38.67c-5.42-3.09-11.75-4.64-18.98-4.64c-7.42,0-13.97,1.67-19.63,5c-5.66,3.33-10.02,7.9-13.06,13.7
+                                c-3.05,5.81-4.57,12.42-4.57,19.84c0,7.23,1.57,13.63,4.71,19.2c3.14,5.57,7.49,9.9,13.06,12.99c5.57,3.09,12.06,4.64,19.48,4.64
+                                c5.8,0,11.01-1.07,15.63-3.21c4.61-2.14,8.54-5.07,11.77-8.78c3.23-3.71,5.52-7.75,6.85-12.13h-21.84c-1.14,1.9-2.74,3.5-4.78,4.78
+                                c-2.05,1.28-4.69,1.93-7.92,1.93c-3.14,0-5.95-0.71-8.42-2.14c-2.48-1.43-4.33-3.45-5.57-6.07c-0.97-2.04-1.55-4.3-1.76-6.78h52
+                                c0.09-1.24,0.17-2.45,0.21-3.64c0.05-1.19,0.07-2.26,0.07-3.21c0-7.04-1.52-13.27-4.57-18.7C434.9,46.02,430.67,41.76,425.24,38.67
+                                z M390.71,64.43c0.34-1.71,0.84-3.26,1.49-4.64c1.38-2.9,3.31-5.07,5.78-6.49c2.47-1.43,5.28-2.14,8.42-2.14
+                                c4.09,0,7.47,1.24,10.13,3.71c2.66,2.48,4.14,5.66,4.42,9.56H390.71z"/>
+                            <polygon class="st0" points="531.72,7.76 507.45,7.76 488.33,40.16 467.2,7.76 442.37,7.76 474.63,57.01 442.8,107.68 
+                                467.2,107.68 486.33,74.71 507.88,107.68 532.72,107.68 500.18,58.01"/>
+                            <path class="st0" d="M554.77,87.77c-2.43-2.33-5.54-3.5-9.35-3.5c-3.9,0-7.07,1.17-9.49,3.5c-2.43,2.33-3.64,5.21-3.64,8.63
+                                c0,3.33,1.21,6.16,3.64,8.49c2.43,2.33,5.59,3.5,9.49,3.5c3.8,0,6.92-1.16,9.35-3.5c2.43-2.33,3.64-5.16,3.64-8.49
+                                C558.41,92.97,557.2,90.1,554.77,87.77z"/>
+                        </g>
+                    </svg>
+                </button>
+                <button data-collapse-toggle="navbar-default" type="button"
+                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                    aria-controls="navbar-default" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"></path>
+                    </svg>
+                </button>
+                <div class="menu-overlay"></div>
+                <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                    <ul class="font-medium flex flex-col items-center p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 bg-[0XFF141414] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+                        <li><button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-red-500 md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent"
+                            aria-current="page">Home</button></li>
+                        <li><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">About</button></li>
+                        <li><button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Services</button></li>
+                        <li><button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Contact</button></li>
+                        <li><button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-nav-btn">Apply now</button></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <main class="pt-[var(--navbar-height)]">
+        <div>
+            <div class="flex flex-col    bg-[0XFF141414] ">
+                <section id="home" class="bg-black text-white relative">
+                    <div class="hero-video-container">
+                        <!-- Fallback image (always present) -->
+                        <div class="hero-fallback">
+                            <img src="images/quickshiftHero.webp" alt="KuickShift Transportation" loading="eager">
+                        </div>
+                        
+                        <!-- Video wrapper (hidden on mobile) -->
+                        <div class="hero-video-wrapper">
+                            <iframe 
+                                src="https://player.vimeo.com/video/1075918988?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&playsinline=1" 
+                                frameborder="0" 
+                                allow="autoplay; fullscreen; picture-in-picture" 
+                                title="KuickShift Transportation"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        
+                        <!-- Overlay for better text readability -->
+                        <div class="hero-overlay"></div>
+                        
+                        <!-- Content -->
+                        <div class="hero-content container mx-auto px-4">
+                            <div class="max-w-3xl space-y-8">
+                                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Move your career<br>forward with<br>KuickShift</h1>
+                                <p class="max-w-xl text-lg md:text-xl text-white/90">Join a dependable transportation team with practical support, clear expectations, and opportunities built for people who keep moving.</p>
+                                <div class="apply-button">
+                                    <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply Now</button>
+                                </div>
+                                <div class="flex flex-col">
+                                    <img src="images/partners.png" alt="partners" class="w-[600px]">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black pt-16 py-16 px-10 flex md:flex-row flex-col mx-auto container">
+                        <div class="md:w-1/2">
+                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">When you
+                                succeed,<br>our customers succeed.</h2>
+                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">Be part of our
+                                journey.</h2>
+                        </div>
+                        <div class="md:w-1/2 felx felx-row justify-end items-end   ">
+                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">Empowering your
+                                business<br>with end-to-end solutions.</h2>
+                        </div>
+                    </div>
+                </section>
+                <div class="w-full py-16 md:my-[80px]  my-[30px]">
+                    <div class="container mx-auto px-6">
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Drive with KuickShift</h2>
+                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
+                                    src="images/driver1.webp" alt="Reefer truck">
+                                <div class="pt-6 flex flex-col items-start justify-start">
+                                    <h3 class="text-3xl font-bold mb-3">CDL Drivers</h3>
+                                    <p class="text-gray-600 text-start">Bring your CDL experience to a growing network built around dependable routes and practical support.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
+                                    src="images/driver2.webp" alt="Reefer truck">
+                                <div class="pt-6 flex flex-col items-start justify-start">
+                                    <h3 class="text-3xl font-bold mb-3">Class D Drivers</h3>
+                                    <p class="text-gray-600 text-start">Join KuickShift as a Class D driver and build a steady career with a team that keeps you informed and supported.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
+                                    src="images/driver3.webp" alt="Reefer truck">
+                                <div class="pt-6 flex flex-col items-start justify-start">
+                                    <h3 class="text-3xl font-bold mb-3">Competitive pay and support</h3>
+                                    <p class="text-gray-600 text-start">We reward experience with competitive pay, practical benefits, and schedules designed to help you plan your life beyond the route.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <section id="about" class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
+                    <div class="container mx-auto">
+                        <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                            <div class="mb-4 md:mb-0">
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">A clearer path to your next opportunity</h2>
+                                <p class="text-lg md:text-xl max-w-2xl">Get the support, reach, and operational consistency you need to do reliable work and build momentum in your career.</p>
+                            </div><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
+                                class="apply-btn self-start">Apply for a job</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                            <div class="">
+                                <h3 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-2">13,000</h3>
+                                <p class="text-xl">Drivers</p>
+                            </div>
+                            <div class="">
+                                <h3 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-2">43,000+</h3>
+                                <p class="text-xl">Tractors and trailers</p>
+                            </div>
+                            <div class="">
+                                <h3 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-2">99%</h3>
+                                <p class="text-xl">US ZIP codes covered</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="services" class="bg-black text-white py-[120px] px-4 md:px-8 lg:px-16">
+                    <div class="container mx-auto">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                            <div class="space-y-8">
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">The support behind every successful route</h2>
+                                <div class="pt-8">
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-4">Support that keeps drivers moving</h3>
+                                    <p class="text-lg md:text-xl">From clear dispatch communication to dependable technology, we build the network around the people who keep every route moving.</p>
+                                </div>
+                            </div>
+                            <div class="space-y-6 lg:pt-16">
+                                <div class="flex items-center space-x-4">
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                        viewBox="0 0 119.43 113.59" style="enable-background:new 0 0 119.43 113.59;" width="20" height="20">
+                                        <style type="text/css">
+                                            .st0{fill:#FB651F;}
+                                        </style>
+                                        <g>
+                                            <path class="st0" d="M105.3,51.58c-3.25,0.28-5.53,2.96-5.54,6.61c-0.02,9.49,0,18.97-0.02,28.46c0,1.1-0.01,2.23-0.22,3.31
+                                                c-1.23,6.1-6.13,9.94-12.7,9.95c-20.12,0.01-40.25,0.01-60.37,0c-1.01,0-2.03-0.03-3.02-0.23c-5.8-1.19-9.86-5.92-9.88-11.86
+                                                c-0.06-20.7-0.03-41.41-0.01-62.11c0-0.72,0.06-1.45,0.21-2.15c1.25-5.99,6.1-9.86,12.47-9.88c9.87-0.03,19.74-0.02,29.61,0
+                                                c1.73,0,3.35-0.3,4.72-1.44c1.99-1.64,2.74-4.37,1.89-6.79c-0.87-2.49-3.11-4.11-5.86-4.12C46.52,1.29,36.45,1.29,26.39,1.3
+                                                C11.96,1.31,1.18,12.08,1.17,26.48c-0.01,10.06,0,20.13,0,30.19c0,10.4-0.05,20.8,0.01,31.2c0.08,13.34,10.94,24.3,24.28,24.36
+                                                c20.8,0.09,41.59,0.07,62.39,0c10.17-0.03,19.41-6.61,22.72-16.22c0.88-2.55,1.42-5.34,1.47-8.04c0.17-10.01,0.09-20.03,0.06-30.04
+                                                C112.09,54.01,109.09,51.26,105.3,51.58z"/>
+                                            <path class="st0" d="M113.48,7.62c-2.51-0.57-4.48,0.35-6.24,2.11C90.82,26.19,74.38,42.64,57.96,59.1
+                                                c-0.4,0.4-0.68,0.93-1.22,1.67c-0.69-0.82-1-1.26-1.37-1.63c-6.25-6.28-12.5-12.56-18.77-18.82c-2.69-2.68-6.51-2.75-9.02-0.21
+                                                c-2.47,2.5-2.41,6.25,0.24,8.91c8.05,8.09,16.12,16.16,24.22,24.2c0.73,0.72,1.66,1.37,2.62,1.71c2.64,0.93,4.86,0.06,6.8-1.88
+                                                c18.17-18.19,36.35-36.37,54.53-54.56c0.37-0.37,0.74-0.76,1.06-1.18C119.72,13.74,117.84,8.61,113.48,7.62z"/>
+                                        </g>
+                                    </svg>
+                                    <h4 class="text-xl md:text-2xl font-semibold">On-time pick-up and delivery</h4>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                        viewBox="0 0 119.43 113.59" style="enable-background:new 0 0 119.43 113.59;" width="20" height="20">
+                                        <style type="text/css">
+                                            .st0{fill:#FB651F;}
+                                        </style>
+                                        <g>
+                                            <path class="st0" d="M105.3,51.58c-3.25,0.28-5.53,2.96-5.54,6.61c-0.02,9.49,0,18.97-0.02,28.46c0,1.1-0.01,2.23-0.22,3.31
+                                                c-1.23,6.1-6.13,9.94-12.7,9.95c-20.12,0.01-40.25,0.01-60.37,0c-1.01,0-2.03-0.03-3.02-0.23c-5.8-1.19-9.86-5.92-9.88-11.86
+                                                c-0.06-20.7-0.03-41.41-0.01-62.11c0-0.72,0.06-1.45,0.21-2.15c1.25-5.99,6.1-9.86,12.47-9.88c9.87-0.03,19.74-0.02,29.61,0
+                                                c1.73,0,3.35-0.3,4.72-1.44c1.99-1.64,2.74-4.37,1.89-6.79c-0.87-2.49-3.11-4.11-5.86-4.12C46.52,1.29,36.45,1.29,26.39,1.3
+                                                C11.96,1.31,1.18,12.08,1.17,26.48c-0.01,10.06,0,20.13,0,30.19c0,10.4-0.05,20.8,0.01,31.2c0.08,13.34,10.94,24.3,24.28,24.36
+                                                c20.8,0.09,41.59,0.07,62.39,0c10.17-0.03,19.41-6.61,22.72-16.22c0.88-2.55,1.42-5.34,1.47-8.04c0.17-10.01,0.09-20.03,0.06-30.04
+                                                C112.09,54.01,109.09,51.26,105.3,51.58z"/>
+                                            <path class="st0" d="M113.48,7.62c-2.51-0.57-4.48,0.35-6.24,2.11C90.82,26.19,74.38,42.64,57.96,59.1
+                                                c-0.4,0.4-0.68,0.93-1.22,1.67c-0.69-0.82-1-1.26-1.37-1.63c-6.25-6.28-12.5-12.56-18.77-18.82c-2.69-2.68-6.51-2.75-9.02-0.21
+                                                c-2.47,2.5-2.41,6.25,0.24,8.91c8.05,8.09,16.12,16.16,24.22,24.2c0.73,0.72,1.66,1.37,2.62,1.71c2.64,0.93,4.86,0.06,6.8-1.88
+                                                c18.17-18.19,36.35-36.37,54.53-54.56c0.37-0.37,0.74-0.76,1.06-1.18C119.72,13.74,117.84,8.61,113.48,7.62z"/>
+                                        </g>
+                                    </svg>
+                                    <h4 class="text-xl md:text-2xl font-semibold">Damage-free freight shipping</h4>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                        viewBox="0 0 119.43 113.59" style="enable-background:new 0 0 119.43 113.59;" width="20" height="20">
+                                        <style type="text/css">
+                                            .st0{fill:#FB651F;}
+                                        </style>
+                                        <g>
+                                            <path class="st0" d="M105.3,51.58c-3.25,0.28-5.53,2.96-5.54,6.61c-0.02,9.49,0,18.97-0.02,28.46c0,1.1-0.01,2.23-0.22,3.31
+                                                c-1.23,6.1-6.13,9.94-12.7,9.95c-20.12,0.01-40.25,0.01-60.37,0c-1.01,0-2.03-0.03-3.02-0.23c-5.8-1.19-9.86-5.92-9.88-11.86
+                                                c-0.06-20.7-0.03-41.41-0.01-62.11c0-0.72,0.06-1.45,0.21-2.15c1.25-5.99,6.1-9.86,12.47-9.88c9.87-0.03,19.74-0.02,29.61,0
+                                                c1.73,0,3.35-0.3,4.72-1.44c1.99-1.64,2.74-4.37,1.89-6.79c-0.87-2.49-3.11-4.11-5.86-4.12C46.52,1.29,36.45,1.29,26.39,1.3
+                                                C11.96,1.31,1.18,12.08,1.17,26.48c-0.01,10.06,0,20.13,0,30.19c0,10.4-0.05,20.8,0.01,31.2c0.08,13.34,10.94,24.3,24.28,24.36
+                                                c20.8,0.09,41.59,0.07,62.39,0c10.17-0.03,19.41-6.61,22.72-16.22c0.88-2.55,1.42-5.34,1.47-8.04c0.17-10.01,0.09-20.03,0.06-30.04
+                                                C112.09,54.01,109.09,51.26,105.3,51.58z"/>
+                                            <path class="st0" d="M113.48,7.62c-2.51-0.57-4.48,0.35-6.24,2.11C90.82,26.19,74.38,42.64,57.96,59.1
+                                                c-0.4,0.4-0.68,0.93-1.22,1.67c-0.69-0.82-1-1.26-1.37-1.63c-6.25-6.28-12.5-12.56-18.77-18.82c-2.69-2.68-6.51-2.75-9.02-0.21
+                                                c-2.47,2.5-2.41,6.25,0.24,8.91c8.05,8.09,16.12,16.16,24.22,24.2c0.73,0.72,1.66,1.37,2.62,1.71c2.64,0.93,4.86,0.06,6.8-1.88
+                                                c18.17-18.19,36.35-36.37,54.53-54.56c0.37-0.37,0.74-0.76,1.06-1.18C119.72,13.74,117.84,8.61,113.48,7.62z"/>
+                                        </g>
+                                    </svg>
+                                    <h4 class="text-xl md:text-2xl font-semibold">Accurate invoices</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
+                    <div class="container mx-auto">
+                        <div class="flex justify-between items-start mb-8">
+                            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Technology for
+                                efficiency</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
+                                class="apply-btn hidden md:block">Apply for a job</button>
+                        </div>
+                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Make your shipping more efficient and your
+                            experience simpler, with technology that works for you.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="relative overflow-hidden "><img alt="Person using computer with map interface"
+                                    loading="lazy" width="600" height="400" decoding="async" data-nimg="1"
+                                    class="object-cover w-full h-full" style="color:transparent"
+                                    src="images/monitor1b9ce.jpg">
+                                <div
+                                    class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                                    <div>
+                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">13 million</h3>
+                                        <p class="text-xl md:text-2xl">shipments moved annually by our linehaul team</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold mb-2">Easy-to-use shipper tools:</h4>
+                                        <ul class="list-disc list-inside">
+                                            <li>Tracking and shipment management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative overflow-hidden "><img alt="Hand holding tablet with shipping data"
+                                    loading="lazy" width="600" height="400" decoding="async" data-nimg="1"
+                                    class="object-cover w-full h-full" style="color:transparent"
+                                    src="images/monitor2fdc1.jpg">
+                                <div
+                                    class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                                    <div>
+                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">650 million</h3>
+                                        <p class="text-xl md:text-2xl">linehaul miles run per year</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold mb-2">Data science and machine learning:</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
+                            class="apply-btn mt-8 md:hidden">Apply for a job</button>
+                    </div>
+                </section>
+                <section class="py-16 px-4 md:px-8 lg:px-16 bg-white">
+                    <div class="container mx-auto">
+                        <div class="flex justify-between items-start mb-8">
+                            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Accountable to our
+                                customers</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
+                                class="apply-btn hidden md:block">Apply for a job</button>
+                        </div>
+                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Our local reps know your market and your industry.
+                            They work with you to deliver services that meet your specific timing and handling needs.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-6">Our team's commitment...</h3>
+                                <div class="relative overflow-hidden">
+                                    <img alt="XPO trucks on a mountain road" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager16113.jpg">
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
+                                        <blockquote class="text-xl md:text-2xl font-semibold mb-4">"We provide a full-service solution, supporting our customers every step of the way from start to finish in the freight process—no matter the challenge"</blockquote>
+                                        <cite class="text-sm md:text-base">— Mario M.Mason, CEO at KuickShift</cite>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-6">creates value for customers...</h3>
+                                <div class="relative overflow-hidden">
+                                    <img alt="Logistics manager looking at a map on screen" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager3a598.jpg">
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
+                                        <blockquote class="text-lg md:text-2xl font-semibold mb-4">"Our strength lies in our proactive problem-solving approach. We reached out to our partners, identified key insights from their data, and demonstrated how we could help by putting in the effort upfront."</blockquote><cite class="text-sm md:text-base">— Sharon W. Strausbaugh, CFO</cite>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
+                            class="apply-btn mt-8 md:hidden">Apply for a job</button>
+                    </div>
+                </section>
+                <section class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
+                    <div class="container mx-auto">
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Giving Back</h2>
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <div class="lg:w-1/2">
+                                <p class="text-lg mb-6">We believe that by joining together, we are able to bring
+                                    goodness into this world. That's why KuickShift Lines, Inc. strongly supports the
+                                    spread of food, supplies and resources in many needing countries and communities.
+                                    While working with several non-profit organizations, we were able to bring help to
+                                    Ukraine, Ethiopia, Mexico, Africa, Asia, Estonia and Russia. Read about our recent
+                                    trips on these resources:</p>
+                                <div class="flex flex-wrap gap-4"><button
+                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">Flame
+                                        of Fire</button><button
+                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">DESTINY
+                                        CENTER</button><button
+                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">Act
+                                        of Love</button></div>
+                            </div>
+                            <div class="lg:w-1/2">
+                                <div class="grid grid-cols-4 gap-4"><img alt="Employees in front of a truck"
+                                        loading="lazy" width="300" height="300" decoding="async" data-nimg="1"
+                                        class=" object-cover w-full h-full" style="color:transparent"
+                                        src="images/give33858.jpg"><img alt="Market scene with fruits and vegetables" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class=" object-cover w-full h-full" style="color:transparent" src="images/give2411f.jpg"><img alt="Employees in front of company logo" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class=" object-cover w-full h-full col-span-2" style="color:transparent" src="images/give166fa.png"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    
+        <footer id="contact" class="bg-primary px-[30px] text-primary-foreground py-12">
+            <div class="container mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <!-- Left Column -->
+                    <div class="flex flex-col space-y-4">
+                        <div class="flex items-center kuickshift-footer-brand">
+                            <span class="kuickshift-footer-wordmark">KuickShift</span>
+                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                viewBox="0 0 560.46 113.59" style="enable-background:new 0 0 560.46 113.59;" xml:space="preserve" width="144" height="39">
+                                <style type="text/css">
+                                    .st0{fill:#FB651F;}
+                                </style>
+                                <g>
+                                    <polygon class="st0" points="119.09,7.76 102.81,83.55 84.12,7.76 60.42,7.76 41.01,83.7 24.88,7.76 2.05,7.76 27.88,107.68 
+                                        53.57,107.68 71.99,37.88 89.83,107.68 115.66,107.68 142.21,7.76"/>
+                                    <path class="st0" d="M190.74,38.67c-5.42-3.09-11.75-4.64-18.98-4.64c-7.42,0-13.97,1.67-19.63,5c-5.66,3.33-10.02,7.9-13.06,13.7
+                                        c-3.05,5.81-4.57,12.42-4.57,19.84c0,7.23,1.57,13.63,4.71,19.2s7.49,9.9,13.06,12.99c5.57,3.09,12.06,4.64,19.48,4.64
+                                        c5.8,0,11.01-1.07,15.63-3.21c4.61-2.14,8.54-5.07,11.78-8.78c3.23-3.71,5.52-7.75,6.85-12.13h-21.84c-1.14,1.9-2.74,3.5-4.78,4.78
+                                        c-2.05,1.28-4.69,1.93-7.92,1.93c-3.14,0-5.95-0.71-8.42-2.14c-2.48-1.43-4.33-3.45-5.57-6.07c-0.97-2.04-1.55-4.3-1.76-6.78h52
+                                        c0.09-1.24,0.17-2.45,0.21-3.64c0.05-1.19,0.07-2.26,0.07-3.21c0-7.04-1.52-13.27-4.57-18.7
+                                        C200.39,46.02,196.16,41.76,190.74,38.67z M156.2,64.43c0.34-1.71,0.84-3.26,1.49-4.64c1.38-2.9,3.31-5.07,5.78-6.49
+                                        c2.47-1.43,5.28-2.14,8.42-2.14c4.09,0,7.47,1.24,10.13,3.71c2.66,2.48,4.14,5.66,4.42,9.56H156.2z"/>
+                                    <path class="st0" d="M272.95,37.88c-4.09-2.57-9.18-3.85-15.27-3.85c-5.23,0-9.8,1.12-13.7,3.35c-3.9,2.24-6.99,5.07-9.28,8.49
+                                        V4.91h-21.41v102.77h21.41V69.57c0-3.62,0.64-6.71,1.93-9.28c1.28-2.57,3.09-4.59,5.42-6.07c2.33-1.47,4.97-2.21,7.92-2.21
+                                        c4.95,0,8.51,1.45,10.7,4.35c2.19,2.9,3.28,7.02,3.28,12.35v38.97h21.27V66.86c0-7.04-1.02-12.99-3.07-17.84
+                                        C280.11,44.16,277.04,40.45,272.95,37.88z"/>
+                                    <rect x="292.79" y="35.74" class="st0" width="21.41" height="71.94"/>
+                                    <path class="st0" d="M312.98,7.48c-2.43-2.19-5.59-3.28-9.49-3.28c-3.81,0-6.9,1.1-9.28,3.28c-2.38,2.19-3.57,5-3.57,8.42
+                                        c0,3.33,1.19,6.09,3.57,8.28c2.38,2.19,5.47,3.28,9.28,3.28c3.9,0,7.07-1.09,9.49-3.28c2.43-2.19,3.64-4.95,3.64-8.28
+                                        C316.62,12.47,315.41,9.67,312.98,7.48z"/>
+                                    <path class="st0" d="M370.01,34.03c-4.09,0-7.8,0.62-11.13,1.86c-3.33,1.24-6.28,2.95-8.85,5.14c-2.57,2.19-4.81,4.81-6.71,7.85
+                                        l-1.86-13.13h-18.98v71.94h21.41V75.56c0-3.62,0.43-6.64,1.28-9.06s2.14-4.35,3.85-5.78c1.71-1.43,3.71-2.45,6-3.07
+                                        c2.28-0.62,4.85-0.93,7.71-0.93h7.28V34.03z"/>
+                                    <path class="st0" d="M425.24,38.67c-5.42-3.09-11.75-4.64-18.98-4.64c-7.42,0-13.97,1.67-19.63,5c-5.66,3.33-10.02,7.9-13.06,13.7
+                                        c-3.05,5.81-4.57,12.42-4.57,19.84c0,7.23,1.57,13.63,4.71,19.2c3.14,5.57,7.49,9.9,13.06,12.99c5.57,3.09,12.06,4.64,19.48,4.64
+                                        c5.8,0,11.01-1.07,15.63-3.21c4.61-2.14,8.54-5.07,11.77-8.78c3.23-3.71,5.52-7.75,6.85-12.13h-21.84c-1.14,1.9-2.74,3.5-4.78,4.78
+                                        c-2.05,1.28-4.69,1.93-7.92,1.93c-3.14,0-5.95-0.71-8.42-2.14c-2.48-1.43-4.33-3.45-5.57-6.07c-0.97-2.04-1.55-4.3-1.76-6.78h52
+                                        c0.09-1.24,0.17-2.45,0.21-3.64c0.05-1.19,0.07-2.26,0.07-3.21c0-7.04-1.52-13.27-4.57-18.7C434.9,46.02,430.67,41.76,425.24,38.67
+                                        z M390.71,64.43c0.34-1.71,0.84-3.26,1.49-4.64c1.38-2.9,3.31-5.07,5.78-6.49c2.47-1.43,5.28-2.14,8.42-2.14
+                                        c4.09,0,7.47,1.24,10.13,3.71c2.66,2.48,4.14,5.66,4.42,9.56H390.71z"/>
+                                    <polygon class="st0" points="531.72,7.76 507.45,7.76 488.33,40.16 467.2,7.76 442.37,7.76 474.63,57.01 442.8,107.68 
+                                        467.2,107.68 486.33,74.71 507.88,107.68 532.72,107.68 500.18,58.01"/>
+                                    <path class="st0" d="M554.77,87.77c-2.43-2.33-5.54-3.5-9.35-3.5c-3.9,0-7.07,1.17-9.49,3.5c-2.43,2.33-3.64,5.21-3.64,8.63
+                                        c0,3.33,1.21,6.16,3.64,8.49c2.43,2.33,5.59,3.5,9.49,3.5c3.8,0,6.92-1.16,9.35-3.5c2.43-2.33,3.64-5.16,3.64-8.49
+                                        C558.41,92.97,557.2,90.1,554.77,87.77z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="text-lg">Connecting skilled drivers with opportunities since 2019.</p>
+                       
+                    </div>
+
+                    <!-- Center Column -->
+                    <div class="flex flex-col space-y-2">
+                        <h3 class="text-lg font-semibold">Quick Links</h3>
+                        <a href="#home" class="text-sm hover:underline">Home</a>
+                        <a href="#about" class="text-sm hover:underline">About</a>
+                        <a href="#services" class="text-sm hover:underline">Services</a>
+                        <a href="#contact" class="text-sm hover:underline">Contact</a>
+                        <a href="mailto:info@kuickshift.com" class="text-sm hover:underline">Contact Us</a>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="flex flex-col space-y-2">
+                        <p class="text-sm">904 W 30 1/2 St Austin, TX</p>
+                        <p class="text-sm">78705 United States</p>
+                        <p class="text-sm">Email: info@kuickshift.com</p>
+                        <p class="text-sm">Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+
+                <!-- Copyright Notice -->
+                <div class="text-center text-sm">
+                    © 2024 KuickShift. All rights reserved.
+                </div>
+            </div>
+        </footer>
+ 
+</body>
+</html>
+
+<script>
+    // Update the script to load on all devices
+    document.addEventListener('DOMContentLoaded', function() {
+        const script = document.createElement('script');
+        script.src = 'https://player.vimeo.com/api/player.js';
+        script.async = true;
+        document.body.appendChild(script);
+    });
+</script>
+
+<script>
+    // Add this to your existing script section
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuButton = document.querySelector('[data-collapse-toggle="navbar-default"]');
+        const mobileMenu = document.getElementById('navbar-default');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        
+        if (menuButton && mobileMenu && menuOverlay) {
+            menuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                menuOverlay.classList.toggle('active');
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+            });
+            
+            menuOverlay.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                menuButton.setAttribute('aria-expanded', 'false');
+            });
+            
+            // Close menu when clicking menu items on mobile
+            const menuItems = mobileMenu.querySelectorAll('button');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (window.innerWidth < 768) {
+                        mobileMenu.classList.remove('active');
+                        menuOverlay.classList.remove('active');
+                        menuButton.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+        }
+    });
+</script>
