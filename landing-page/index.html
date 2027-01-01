@@ -268,36 +268,6 @@
             letter-spacing: -0.025em;
             color: #ffffff;
         }
-        .city-rotator {
-            display: inline-grid;
-            vertical-align: bottom;
-            overflow: hidden;
-            position: relative;
-        }
-        .city-word {
-            grid-area: 1 / 1;
-            display: inline-block;
-            white-space: nowrap;
-            color: #ffffff;
-            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
-        }
-        .city-word.is-entering {
-            opacity: 0;
-            transform: translateY(65%);
-        }
-        .city-word.is-active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .city-word.is-leaving {
-            opacity: 0;
-            transform: translateY(-65%);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .city-word {
-                transition: none;
-            }
-        }
         .hero-subtext {
             margin: 0;
             max-width: 520px;
@@ -801,7 +771,7 @@
                         <div class="hero-content">
                             <div class="container">
                                 <div class="hero-copy">
-                                    <h1 class="hero-headline">Drive and deliver with KuickShift in <span class="city-rotator" id="hero-city-rotator" aria-live="polite"><span class="city-word is-active">New York</span></span></h1>
+                                    <h1 class="hero-headline">Delivery driver jobs across the US</h1>
                                     <p class="hero-subtext">Steady shifts, clear pay and help getting started.</p>
                                     <div class="apply-button" id="hero-apply-anchor">
                                         <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
@@ -817,7 +787,7 @@
                         <div class="container">
                             <div class="start-layout">
                                 <div class="start-intro">
-                                    <h2 id="how-to-start-heading" class="hero-steps-heading">Start driving in<br><span id="steps-city">New York</span></h2>
+                                    <h2 id="how-to-start-heading" class="hero-steps-heading">How to get started</h2>
                                 </div>
                                 <div>
                                     <ol class="start-timeline">
@@ -825,21 +795,21 @@
                                             <span class="start-step-marker">1</span>
                                             <div class="start-step-body">
                                                 <p class="hero-step-title">Apply online</p>
-                                                <p class="hero-step-desc">Your license and availability</p>
+                                                <p class="hero-step-desc">Tell us your city, license and availability.</p>
                                             </div>
                                         </li>
                                         <li class="start-step">
                                             <span class="start-step-marker">2</span>
                                             <div class="start-step-body">
                                                 <p class="hero-step-title">Send your documents</p>
-                                                <p class="hero-step-desc">We reply within 24 hours</p>
+                                                <p class="hero-step-desc">We reply within 24 hours.</p>
                                             </div>
                                         </li>
                                         <li class="start-step">
                                             <span class="start-step-marker">3</span>
                                             <div class="start-step-body">
                                                 <p class="hero-step-title">Take your first shift</p>
-                                                <p class="hero-step-desc">After onboarding</p>
+                                                <p class="hero-step-desc">Finish onboarding, then choose when to start.</p>
                                             </div>
                                         </li>
                                     </ol>
@@ -1251,51 +1221,6 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // Rotating top 10 US cities animation in hero headline
-        const cities = [
-            'New York',
-            'Los Angeles',
-            'Chicago',
-            'Houston',
-            'Phoenix',
-            'Philadelphia',
-            'San Antonio',
-            'San Diego',
-            'Dallas',
-            'Austin'
-        ];
-        const rotator = document.getElementById('hero-city-rotator');
-        const stepsCity = document.getElementById('steps-city');
-        if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            let cityIndex = 0;
-            window.setInterval(function() {
-                const currentEl = rotator.querySelector('.city-word.is-active');
-                cityIndex = (cityIndex + 1) % cities.length;
-                if (stepsCity) {
-                    stepsCity.textContent = cities[cityIndex];
-                }
-                const nextEl = document.createElement('span');
-                nextEl.className = 'city-word is-entering';
-                nextEl.textContent = cities[cityIndex];
-                rotator.appendChild(nextEl);
-
-                // Force reflow so enter transition triggers cleanly
-                void nextEl.offsetWidth;
-                if (currentEl) {
-                    currentEl.classList.remove('is-active');
-                    currentEl.classList.add('is-leaving');
-                }
-                nextEl.classList.remove('is-entering');
-                nextEl.classList.add('is-active');
-
-                window.setTimeout(function() {
-                    if (currentEl && currentEl.parentNode === rotator) {
-                        rotator.removeChild(currentEl);
-                    }
-                }, 460);
-            }, 2600);
-        }
-
         // Sticky bottom Apply Now bar on mobile after hero CTA scrolls out of view
         const heroAnchor = document.getElementById('hero-apply-anchor');
         const mobileBar = document.getElementById('mobile-apply-bar');
