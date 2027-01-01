@@ -17,8 +17,10 @@ import {
 } from './lib/camera';
 
 type FormStep = 'personal' | 'documents' | 'video' | 'complete';
+type DriverRole = 'cdl' | 'non-cdl' | '';
 
 interface PersonalInfo {
+  driverRole: DriverRole;
   firstName: string;
   lastName: string;
   email: string;
@@ -48,6 +50,7 @@ const STATES = [
 ];
 
 const DEV_PLACEHOLDER_INFO: PersonalInfo = {
+  driverRole: 'non-cdl',
   firstName: 'Alex',
   lastName: 'Tester',
   email: 'dev.tester@example.com',
@@ -55,6 +58,12 @@ const DEV_PLACEHOLDER_INFO: PersonalInfo = {
   city: 'Austin',
   state: 'Texas',
   phoneNumber: '(512) 555-0199',
+};
+
+const getInitialDriverRoleFromUrl = (): DriverRole => {
+  const param = new URLSearchParams(window.location.search).get('role')?.toLowerCase();
+  if (param === 'cdl' || param === 'non-cdl') return param;
+  return '';
 };
 
 const APPLICATION_STEPS: { number: string; label: string; key: FormStep }[] = [
@@ -119,7 +128,8 @@ const getErrorMessage = (error: unknown) => {
 
 export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) {
   const [step, setStep] = useState<FormStep>('personal');
-  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>({
+  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>(() => ({
+    driverRole: getInitialDriverRoleFromUrl(),
     firstName: '',
     lastName: '',
     email: '',
@@ -127,7 +137,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     city: '',
     state: '',
     phoneNumber: '',
-  });
+  }));
   const [nameInput, setNameInput] = useState('');
   const [frontId, setFrontId] = useState<File | null>(null);
   const [backId, setBackId] = useState<File | null>(null);
@@ -189,8 +199,10 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
           draft.phoneNumber?.trim() || draft.address?.trim() || draft.city?.trim()
         );
         if (hasApplicantDetails) {
+          const urlRole = getInitialDriverRoleFromUrl();
           setPersonalInfo((current) => ({
             ...current,
+            driverRole: urlRole || draft.driverRole || current.driverRole,
             firstName: draft.firstName ?? current.firstName,
             lastName: draft.lastName ?? current.lastName,
             email: draft.email ?? current.email,
@@ -645,7 +657,14 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   };
 
   const createTextFile = (data: PersonalInfo): Blob => {
+    const roleLabel =
+      data.driverRole === 'cdl'
+        ? 'CDL driver (Class A or B)'
+        : data.driverRole === 'non-cdl'
+          ? 'Non-CDL driver'
+          : 'Not specified';
     const content = `
+Position: ${roleLabel}
 First Name: ${data.firstName}
 Last Name: ${data.lastName}
 Email: ${data.email}
@@ -729,6 +748,7 @@ Submission Date: ${new Date().toISOString()}
   const clearDevDraft = () => {
     window.localStorage.removeItem('kuickshift-application-draft');
     setPersonalInfo({
+      driverRole: '',
       firstName: '',
       lastName: '',
       email: '',
@@ -849,6 +869,32 @@ Submission Date: ${new Date().toISOString()}
               </div>
 
               <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                  <div className="role-toggle-group" role="radiogroup" aria-label="Driver position">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={personalInfo.driverRole === 'cdl'}
+                      onClick={() => setPersonalInfo((prev) => ({ ...prev, driverRole: 'cdl' }))}
+                      className={`role-toggle-option ${personalInfo.driverRole === 'cdl' ? 'is-selected' : ''}`}
+                    >
+                      <strong>CDL driver</strong>
+                      <span>Class A or B license</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={personalInfo.driverRole === 'non-cdl'}
+                      onClick={() => setPersonalInfo((prev) => ({ ...prev, driverRole: 'non-cdl' }))}
+                      className={`role-toggle-option ${personalInfo.driverRole === 'non-cdl' ? 'is-selected' : ''}`}
+                    >
+                      <strong>Non-CDL driver</strong>
+                      <span>Valid US driver's license</span>
+                    </button>
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                   <input

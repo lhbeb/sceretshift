@@ -18,6 +18,15 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <script>
         window.kuickshiftApplicationUrl = new URLSearchParams(window.location.search).get('applicationUrl') || '/apply';
+        window.goToApply = function(role) {
+            var base = window.kuickshiftApplicationUrl || '/apply';
+            if (!role) {
+                window.top.location.href = base;
+                return;
+            }
+            var sep = base.indexOf('?') === -1 ? '?' : '&';
+            window.top.location.href = base + sep + 'role=' + encodeURIComponent(role);
+        };
     </script>
     <style>
         :root {
@@ -394,6 +403,99 @@
             line-height: 1.4 !important;
         }
 
+        /* Drive with KuickShift: two job cards + pay & support strip */
+        .job-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px;
+        }
+        .job-card {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid var(--ks-border);
+            border-radius: var(--ks-radius-card);
+            overflow: hidden;
+        }
+        .job-card-img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: center 22%;
+            background: #f3f4f6;
+        }
+        .job-card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 20px;
+            padding: 24px;
+        }
+        .job-card-title {
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #111827;
+        }
+        .job-specs {
+            display: grid;
+            margin: 0;
+            border-top: 1px solid var(--ks-border);
+        }
+        .job-spec-row {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr);
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--ks-border);
+            font-size: 15px;
+            line-height: 1.45;
+        }
+        .job-spec-row dt {
+            margin: 0;
+            color: #6b7280;
+            font-weight: 600;
+        }
+        .job-spec-row dd {
+            margin: 0;
+            color: #111827;
+            font-weight: 500;
+        }
+        .job-card-cta {
+            margin-top: auto;
+            padding-top: 4px;
+        }
+        .pay-benefits-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+            padding: 24px;
+            background: #F7F6F4;
+            border: 1px solid var(--ks-border);
+            border-radius: var(--ks-radius-card);
+        }
+        .pay-benefit-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .pay-benefit-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+        }
+        .pay-benefit-desc {
+            margin: 0;
+            font-size: 15px !important;
+            line-height: 1.5 !important;
+            color: #4b5563;
+        }
+
         /* Unified corners and borders on landing media cards and secondary buttons */
         .grid img.aspect-\[5\/6\],
         .relative.overflow-hidden,
@@ -612,6 +714,8 @@
             .faq-section {
                 padding: 56px 0;
             }
+            .job-cards-grid,
+            .pay-benefits-row,
             .driver-quotes-grid,
             .faq-layout {
                 grid-template-columns: 1fr;
@@ -697,7 +801,7 @@
 
 <body class="__variable_1e4310 __variable_c3aa02 antialiased relative ">
     <div class="sticky top-0 z-50">
-        <nav class="sticky top-0 bg-white border-y border-gray-200">
+        <nav class="sticky top-0 bg-white border-b border-gray-200">
             <div class="container flex flex-wrap items-center justify-between py-3">
                 <button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="kuickshift-brand" aria-label="KuickShift home">
                     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
@@ -763,9 +867,9 @@
             </div>
         </nav>
     </div>
-    <main class="pt-[var(--navbar-height)]">
+    <main>
         <div>
-            <div class="flex flex-col    bg-[0XFF141414] ">
+            <div class="flex flex-col bg-white">
                 <section id="home" class="bg-black text-white relative">
                     <div class="hero">
                         <div class="hero-media">
@@ -826,31 +930,78 @@
                         </div>
                     </div>
                 </section>
-                <div class="w-full py-16 md:py-20">
+                <div class="w-full py-16 md:py-20 bg-white">
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
-                        <p class="section-body mb-12 max-w-2xl text-gray-600">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver1.webp" alt="CDL Driver" loading="lazy" decoding="async">
-                                <div class="pt-6 flex flex-col items-start justify-start">
-                                    <h3 class="text-3xl font-bold mb-3">CDL Drivers</h3>
-                                    <p class="text-gray-600 text-start">Bring your CDL experience to a growing network built around dependable routes and practical support.</p>
+                        <p class="section-body mb-10 max-w-2xl text-gray-600">Choose the driving role that matches your license. Every route comes with steady shifts and clear weekly pay.</p>
+                        <div class="job-cards-grid">
+                            <article class="job-card">
+                                <img class="job-card-img" src="images/driver1.webp" alt="CDL commercial truck driver in cab" loading="lazy" decoding="async">
+                                <div class="job-card-body">
+                                    <h3 class="job-card-title">CDL drivers</h3>
+                                    <dl class="job-specs">
+                                        <div class="job-spec-row">
+                                            <dt>License</dt>
+                                            <dd>CDL Class A or B</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Vehicle</dt>
+                                            <dd>Company tractor-trailer or box truck</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Experience</dt>
+                                            <dd>1+ year commercial driving</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Pay</dt>
+                                            <dd>$28–$36/hr · weekly direct deposit</dd>
+                                        </div>
+                                    </dl>
+                                    <div class="job-card-cta">
+                                        <button onclick="window.goToApply('cdl')" class="apply-btn">Apply as a CDL driver</button>
+                                    </div>
                                 </div>
+                            </article>
+                            <article class="job-card">
+                                <img class="job-card-img" src="images/driver2.webp" alt="Non-CDL delivery van driver" loading="lazy" decoding="async">
+                                <div class="job-card-body">
+                                    <h3 class="job-card-title">Non-CDL drivers</h3>
+                                    <dl class="job-specs">
+                                        <div class="job-spec-row">
+                                            <dt>License</dt>
+                                            <dd>Valid US driver's license</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Vehicle</dt>
+                                            <dd>Company delivery van provided</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Experience</dt>
+                                            <dd>No commercial experience needed</dd>
+                                        </div>
+                                        <div class="job-spec-row">
+                                            <dt>Pay</dt>
+                                            <dd>$20–$26/hr · weekly direct deposit</dd>
+                                        </div>
+                                    </dl>
+                                    <div class="job-card-cta">
+                                        <button onclick="window.goToApply('non-cdl')" class="apply-btn">Apply as a non-CDL driver</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="pay-benefits-row" aria-label="Pay and driver support">
+                            <div class="pay-benefit-item">
+                                <p class="pay-benefit-title">Weekly Friday pay</p>
+                                <p class="pay-benefit-desc">Direct deposit every Friday with a clear shift breakdown before payout.</p>
                             </div>
-                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver2.webp" alt="Class D Driver" loading="lazy" decoding="async">
-                                <div class="pt-6 flex flex-col items-start justify-start">
-                                    <h3 class="text-3xl font-bold mb-3">Class D Drivers</h3>
-                                    <p class="text-gray-600 text-start">Join KuickShift as a Class D driver and build a steady career with a team that keeps you informed and supported.</p>
-                                </div>
+                            <div class="pay-benefit-item">
+                                <p class="pay-benefit-title">Predictable schedules</p>
+                                <p class="pay-benefit-desc">Local and regional routes shared a week ahead so you can plan your time off.</p>
                             </div>
-                            <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver3.webp" alt="KuickShift Driver" loading="lazy" decoding="async">
-                                <div class="pt-6 flex flex-col items-start justify-start">
-                                    <h3 class="text-3xl font-bold mb-3">Competitive pay and support</h3>
-                                    <p class="text-gray-600 text-start">We reward experience with competitive pay, practical benefits, and schedules designed to help you plan your life beyond the route.</p>
-                                </div>
+                            <div class="pay-benefit-item">
+                                <p class="pay-benefit-title">Live dispatch support</p>
+                                <p class="pay-benefit-desc">A real team on call whenever a dock runs behind or a route changes.</p>
                             </div>
                         </div>
                     </div>
