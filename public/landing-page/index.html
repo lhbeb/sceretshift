@@ -17,6 +17,9 @@
     <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/favicon.png">
     <script>
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('js-reveal');
+        }
         window.kuickshiftApplicationUrl = new URLSearchParams(window.location.search).get('applicationUrl') || '/apply';
         window.goToApply = function(role) {
             var base = window.kuickshiftApplicationUrl || '/apply';
@@ -421,10 +424,31 @@
             line-height: 1.2 !important;
             letter-spacing: -0.02em;
         }
-        main section p:not(.text-sm),
         .section-body {
             font-size: 18px !important;
             line-height: 1.6 !important;
+        }
+        main section[data-reveal] {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 480px;
+        }
+        html.js-reveal main section[data-reveal] > .container {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        html.js-reveal main section[data-reveal].is-revealed > .container {
+            opacity: 1;
+            transform: translateY(0);
+            will-change: auto;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html.js-reveal main section[data-reveal] > .container {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
         #services h3 {
             font-size: 24px !important;
@@ -540,11 +564,12 @@
             margin-top: 32px;
         }
         .network-stat-value {
-            margin: 0 0 6px;
-            font-size: 44px;
-            line-height: 1.1;
+            margin: 0 0 8px;
+            font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+            line-height: 1.05;
             font-weight: 700;
-            letter-spacing: -0.025em;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
             color: #111827;
         }
         .network-stat-label {
@@ -844,7 +869,7 @@
                 gap: 24px;
             }
             .network-stat-value {
-                font-size: 36px;
+                font-size: 42px;
             }
             .support {
                 grid-template-columns: 1fr;
@@ -1034,7 +1059,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="roles" class="w-full py-16 md:py-20 bg-white">
+                <section id="roles" data-reveal class="w-full py-16 md:py-20 bg-white">
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
                         <p class="section-body mb-10 max-w-2xl text-gray-600">Choose the driving role that matches your license. Every route comes with steady shifts and clear weekly pay.</p>
@@ -1110,7 +1135,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="services" class="bg-black text-white">
+                <section id="services" data-reveal class="bg-black text-white">
                     <div class="container">
                         <div class="support">
                             <div class="support-intro">
@@ -1158,26 +1183,26 @@
                         </div>
                     </div>
                 </section>
-                <section id="about" class="network-section">
+                <section id="about" data-reveal class="network-section">
                     <div class="container">
                         <h2 class="section-heading font-bold">Our network</h2>
                         <div class="network-stats">
                             <div>
-                                <p class="network-stat-value">13,000</p>
+                                <p class="network-stat-value" data-count-target="13000" data-count-suffix="">13,000</p>
                                 <p class="network-stat-label">Drivers</p>
                             </div>
                             <div>
-                                <p class="network-stat-value">43,000+</p>
+                                <p class="network-stat-value" data-count-target="43000" data-count-suffix="+">43,000+</p>
                                 <p class="network-stat-label">Tractors and trailers</p>
                             </div>
                             <div>
-                                <p class="network-stat-value">99%</p>
+                                <p class="network-stat-value" data-count-target="99" data-count-suffix="%">99%</p>
                                 <p class="network-stat-label">US ZIP codes covered</p>
                             </div>
                         </div>
                     </div>
                 </section>
-                <section id="how-to-start" class="hero-steps-strip" aria-labelledby="how-to-start-heading">
+                <section id="how-to-start" data-reveal class="hero-steps-strip" aria-labelledby="how-to-start-heading">
                     <div class="container">
                         <div class="start-layout">
                             <div class="start-intro">
@@ -1211,7 +1236,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="drivers" class="driver-quotes-section">
+                <section id="drivers" data-reveal class="driver-quotes-section">
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">What drivers say</h2>
                         <p class="section-body max-w-2xl text-gray-600">Straightforward feedback from drivers running steady local and regional routes with KuickShift.</p>
@@ -1249,7 +1274,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="faq" class="faq-section">
+                <section id="faq" data-reveal class="faq-section">
                     <div class="container">
                         <div class="faq-layout">
                             <div class="space-y-4 faq-intro">
@@ -1277,7 +1302,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="apply-final" class="final-cta-section">
+                <section id="apply-final" data-reveal class="final-cta-section">
                     <div class="container">
                         <div class="final-cta-inner">
                             <div class="final-cta-copy">
@@ -1433,6 +1458,59 @@
                 mobileBar.classList.toggle('is-visible', pastHero);
             }, { threshold: 0 });
             observer.observe(heroAnchor);
+        }
+
+        // Lazy section scroll-reveal and count-up animation for network stats
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealSections = document.querySelectorAll('main section[data-reveal]');
+        const animateCountUp = function(section) {
+            const counters = section.querySelectorAll('[data-count-target]');
+            if (!counters.length) return;
+            counters.forEach(function(el) {
+                if (el.dataset.counted === 'true') return;
+                el.dataset.counted = 'true';
+                const target = Number(el.dataset.countTarget || 0);
+                const suffix = el.dataset.countSuffix || '';
+                if (reducedMotion || !Number.isFinite(target)) {
+                    el.textContent = target.toLocaleString('en-US') + suffix;
+                    return;
+                }
+                const duration = 1100;
+                const startTime = performance.now();
+                const tick = function(now) {
+                    const progress = Math.min(1, (now - startTime) / duration);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(target * eased);
+                    el.textContent = current.toLocaleString('en-US') + suffix;
+                    if (progress < 1) {
+                        window.requestAnimationFrame(tick);
+                    } else {
+                        el.textContent = target.toLocaleString('en-US') + suffix;
+                    }
+                };
+                el.textContent = '0' + suffix;
+                window.requestAnimationFrame(tick);
+            });
+        };
+
+        if ('IntersectionObserver' in window && !reducedMotion) {
+            const revealObserver = new IntersectionObserver(function(entries, obs) {
+                entries.forEach(function(entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-revealed');
+                    animateCountUp(entry.target);
+                    obs.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            revealSections.forEach(function(sec) {
+                revealObserver.observe(sec);
+            });
+        } else {
+            revealSections.forEach(function(sec) {
+                sec.classList.add('is-revealed');
+                animateCountUp(sec);
+            });
         }
     });
 </script>
