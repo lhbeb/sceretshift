@@ -152,7 +152,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   const [isCapturingPhoto, setIsCapturingPhoto] = useState(false);
   const [photoFacingMode, setPhotoFacingMode] = useState<CameraFacingMode>('environment');
   const [photoUseRelaxedConstraints, setPhotoUseRelaxedConstraints] = useState(false);
-  const [videoFacingMode, setVideoFacingMode] = useState<CameraFacingMode>('user');
+  const videoFacingMode: CameraFacingMode = 'user';
   const [videoUseRelaxedConstraints, setVideoUseRelaxedConstraints] = useState(false);
   const [isVideoCameraReady, setIsVideoCameraReady] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -481,15 +481,6 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
       document.body.style.overflow = prevOverflow;
     };
   }, [activeCameraSide, step]);
-
-  const flipVideoCamera = () => {
-    if (isRecording || isSubmitting) return;
-    stopVideoElementStream(webcamRef.current?.video);
-    setIsVideoCameraReady(false);
-    setVideoUseRelaxedConstraints(false);
-    setSubmissionError('');
-    setVideoFacingMode((current) => (current === 'environment' ? 'user' : 'environment'));
-  };
 
   const captureFlyerPhoto = async () => {
     if (!activeCameraSide || isCapturingPhoto) return;
@@ -1438,21 +1429,11 @@ Submission Date: ${new Date().toISOString()}
 
           {step === 'video' && (
             <div className="application-form space-y-6">
-              <div className="video-desktop-header flex items-start justify-between gap-4">
+              <div className="video-desktop-header">
                 <div className="form-intro">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Landscape video</h2>
                   <p className="text-gray-600">Point the camera at the landscape and record up to 30 seconds. Stop recording to submit.</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={flipVideoCamera}
-                  disabled={isRecording || isSubmitting}
-                  className="captured-action-btn shrink-0 disabled:opacity-50"
-                  aria-label="Flip camera"
-                >
-                  <SwitchCamera className="w-4 h-4 mr-1.5" />
-                  Flip
-                </button>
               </div>
 
               <div className="video-camera-stage">
@@ -1474,16 +1455,7 @@ Submission Date: ${new Date().toISOString()}
                   <span className="flyer-camera-title">
                     {isRecording ? `00:${String(recordingSeconds).padStart(2, '0')} / 00:30` : 'Landscape video'}
                   </span>
-                  <button
-                    type="button"
-                    onClick={flipVideoCamera}
-                    disabled={isRecording || isSubmitting}
-                    className="flyer-camera-top-btn disabled:opacity-50"
-                    aria-label="Flip camera"
-                  >
-                    <SwitchCamera className="w-4 h-4 mr-1" />
-                    Flip
-                  </button>
+                  <span className="w-16" aria-hidden="true" />
                 </div>
 
                 <div className="camera-viewport">
