@@ -630,18 +630,42 @@
             color: #d1d5db;
         }
 
-        /* Trust & Proof: Driver quotes, FAQ, and Final Apply CTA */
+        /* Trust & Proof: Driver quotes marquee, FAQ, and Final Apply CTA */
         .driver-quotes-section {
             background: #ffffff;
             padding: 72px 0;
+            overflow-x: clip;
         }
-        .driver-quotes-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
+        .driver-marquee {
+            position: relative;
             margin-top: 32px;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+        }
+        .driver-marquee-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            animation: ks-driver-marquee 42s linear infinite;
+        }
+        .driver-marquee:hover .driver-marquee-track,
+        .driver-marquee:focus-within .driver-marquee-track {
+            animation-play-state: paused;
+        }
+        .driver-marquee-group {
+            display: flex;
+            align-items: stretch;
+            gap: 24px;
+            padding-right: 24px;
+            flex-shrink: 0;
         }
         .driver-quote-card {
+            flex: 0 0 380px;
+            width: 380px;
+            margin: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -651,6 +675,39 @@
             border-top: 3px solid var(--ks-accent);
             border-radius: var(--ks-radius-card);
             padding: 24px;
+        }
+        @keyframes ks-driver-marquee {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .driver-marquee {
+                -webkit-mask-image: none;
+                mask-image: none;
+                overflow: visible;
+            }
+            .driver-marquee-track {
+                width: 100%;
+                animation: none;
+                transform: none;
+            }
+            .driver-marquee-group {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                width: 100%;
+                padding-right: 0;
+            }
+            .driver-marquee-group[aria-hidden="true"] {
+                display: none;
+            }
+            .driver-quote-card {
+                flex: initial;
+                width: auto;
+            }
         }
         .driver-quote-text {
             margin: 0;
@@ -878,10 +935,25 @@
             }
             .job-cards-grid,
             .pay-benefits-row,
-            .driver-quotes-grid,
             .faq-layout {
                 grid-template-columns: 1fr;
                 gap: 24px;
+            }
+            .driver-marquee {
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+            }
+            .driver-marquee-track {
+                animation-duration: 34s;
+            }
+            .driver-marquee-group {
+                gap: 16px;
+                padding-right: 16px;
+            }
+            .driver-quote-card {
+                flex: 0 0 296px;
+                width: 296px;
+                padding: 20px;
             }
             .mobile-apply-bar {
                 display: flex;
@@ -1240,37 +1312,133 @@
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">What drivers say</h2>
                         <p class="section-body max-w-2xl text-gray-600">Straightforward feedback from drivers running steady local and regional routes with KuickShift.</p>
-                        <div class="driver-quotes-grid">
-                            <figure class="driver-quote-card">
-                                <blockquote class="driver-quote-text">"Dispatch actually picks up when a dock runs behind, and my direct deposit hits every Friday without surprises."</blockquote>
-                                <figcaption class="driver-quote-author">
-                                    <img src="images/marcus-avatar.webp" alt="Marcus T." class="driver-quote-avatar" width="44" height="44" loading="lazy" decoding="async">
-                                    <div class="driver-quote-meta">
-                                        <cite class="driver-quote-name">Marcus T.</cite>
-                                        <span class="driver-quote-role">Non-CDL Driver · Dallas, TX</span>
-                                    </div>
-                                </figcaption>
-                            </figure>
-                            <figure class="driver-quote-card">
-                                <blockquote class="driver-quote-text">"Seeing my schedule a week ahead makes a huge difference. I know my routes and can plan time with my family."</blockquote>
-                                <figcaption class="driver-quote-author">
-                                    <img src="images/rachel-avatar.webp" alt="Rachel M." class="driver-quote-avatar" width="44" height="44" loading="lazy" decoding="async">
-                                    <div class="driver-quote-meta">
-                                        <cite class="driver-quote-name">Rachel M.</cite>
-                                        <span class="driver-quote-role">CDL Driver · Phoenix, AZ</span>
-                                    </div>
-                                </figcaption>
-                            </figure>
-                            <figure class="driver-quote-card">
-                                <blockquote class="driver-quote-text">"I applied from my phone in five minutes, got verified the next morning, and took my first shift the same week."</blockquote>
-                                <figcaption class="driver-quote-author">
-                                    <img src="images/derrick-avatar.webp" alt="Derrick H." class="driver-quote-avatar" width="44" height="44" loading="lazy" decoding="async">
-                                    <div class="driver-quote-meta">
-                                        <cite class="driver-quote-name">Derrick H.</cite>
-                                        <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
-                                    </div>
-                                </figcaption>
-                            </figure>
+                        <div class="driver-marquee" aria-label="Driver reviews">
+                            <div class="driver-marquee-track">
+                                <div class="driver-marquee-group">
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Dispatch actually picks up when a dock runs behind, and my direct deposit hits every Friday without surprises."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/marcus-avatar.webp" alt="Marcus T." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Marcus T.</cite>
+                                                <span class="driver-quote-role">Non-CDL Driver · Dallas, TX</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Seeing my schedule a week ahead makes a huge difference. I know my routes and can plan time with my family."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/rachel-avatar.webp" alt="Rachel M." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Rachel M.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Phoenix, AZ</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"I applied from my phone in five minutes, got verified the next morning, and took my first shift the same week."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/derrick-avatar.webp" alt="Derrick H." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Derrick H.</cite>
+                                                <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"The box trucks are well kept and pre-trip issues get handled fast instead of getting brushed off."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/carlos-avatar.webp" alt="Carlos G." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Carlos G.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Houston, TX</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"No guessing what my week looks like. Steady local stops, fair hours, and pay shows up on time every Friday."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/tanya-avatar.webp" alt="Tanya B." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Tanya B.</cite>
+                                                <span class="driver-quote-role">Non-CDL Driver · Atlanta, GA</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Had a flat on I-95 last month and roadside was on the way in ten minutes. That kind of backup keeps me here."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/kevin-avatar.webp" alt="Kevin P." class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Kevin P.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Philadelphia, PA</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                                <div class="driver-marquee-group" aria-hidden="true">
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Dispatch actually picks up when a dock runs behind, and my direct deposit hits every Friday without surprises."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/marcus-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Marcus T.</cite>
+                                                <span class="driver-quote-role">Non-CDL Driver · Dallas, TX</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Seeing my schedule a week ahead makes a huge difference. I know my routes and can plan time with my family."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/rachel-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Rachel M.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Phoenix, AZ</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"I applied from my phone in five minutes, got verified the next morning, and took my first shift the same week."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/derrick-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Derrick H.</cite>
+                                                <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"The box trucks are well kept and pre-trip issues get handled fast instead of getting brushed off."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/carlos-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Carlos G.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Houston, TX</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"No guessing what my week looks like. Steady local stops, fair hours, and pay shows up on time every Friday."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/tanya-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Tanya B.</cite>
+                                                <span class="driver-quote-role">Non-CDL Driver · Atlanta, GA</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="driver-quote-card">
+                                        <blockquote class="driver-quote-text">"Had a flat on I-95 last month and roadside was on the way in ten minutes. That kind of backup keeps me here."</blockquote>
+                                        <figcaption class="driver-quote-author">
+                                            <img src="images/kevin-avatar.webp" alt="" class="driver-quote-avatar" width="44" height="44" loading="eager" decoding="async">
+                                            <div class="driver-quote-meta">
+                                                <cite class="driver-quote-name">Kevin P.</cite>
+                                                <span class="driver-quote-role">CDL Driver · Philadelphia, PA</span>
+                                            </div>
+                                        </figcaption>
+                                    </figure>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
