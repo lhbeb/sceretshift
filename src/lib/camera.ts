@@ -45,6 +45,133 @@ export async function applyContinuousFocus(video: HTMLVideoElement | null | unde
   }
 }
 
+export function supportsCameraTorch(video: HTMLVideoElement | null | undefined): boolean {
+  const stream = video?.srcObject as MediaStream | null | undefined;
+  const track = stream?.getVideoTracks()?.[0];
+  if (!track || typeof track.getCapabilities !== 'function') return false;
+  try {
+    const capabilities = track.getCapabilities() as MediaTrackCapabilities & { torch?: boolean };
+    return Boolean(capabilities.torch);
+  } catch {
+    return false;
+  }
+}
+
+export async function setCameraTorch(
+  video: HTMLVideoElement | null | undefined,
+  enabled: boolean,
+): Promise<boolean> {
+  const stream = video?.srcObject as MediaStream | null | undefined;
+  const track = stream?.getVideoTracks()?.[0];
+  if (!track || typeof track.applyConstraints !== 'function') return false;
+  try {
+    await track.applyConstraints({
+      advanced: [{ torch: enabled } as MediaTrackConstraintSet],
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function triggerHaptic(durationMs = 15) {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(durationMs);
+    }
+  } catch {
+    // Ignore unsupported devices
+  }
+}
+
+/**
+ * Fast client-side brightness & sharpness check on a downsampled frame (<15ms).
+ * Returns a gentle advisory hint if the image looks very dim or blurry; never hard-blocks.
+ */
+export function analyzePhotoQuality(previewUrl: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const sampleW = 200;
+        const sampleH = Math.max(120, Math.round((img.naturalHeight / Math.max(1, img.naturalWidth)) * sampleW));
+        const canvas = document.createElement('canvas');
+        canvas.width = sampleW;
+        canvas.height = sampleH;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, sampleW, sampleH);
+        const { data } = ctx.getImageData(0, 0, sampleW, sampleH);
+
+        // Analyze center 60% crop (where the flyer card sits inside the frame)
+        const x0 = Math.floor(sampleW * 0.2);
+        const x1 = Math.ceil(sampleW * 0.8);
+        const y0 = Math.floor(sampleH * 0.25);
+        const y1 = Math.ceil(sampleH * 0.75);
+
+        const gray = new Float32Array(sampleW * sampleH);
+        let lumaSum = 0;
+        let lumaCount = 0;
+        for (let y = 0; y < sampleH; y += 1) {
+          for (let x = 0; x < sampleW; x += 1) {
+            const idx = (y * sampleW + x) * 4;
+            const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+            gray[y * sampleW + x] = lum;
+            if (x >= x0 && x < x1 && y >= y0 && y < y1) {
+              lumaSum += lum;
+              lumaCount += 1;
+            }
+          }
+        }
+
+        const avgLuma = lumaSum / Math.max(1, lumaCount);
+        if (avgLuma < 42) {
+          resolve('Lighting looks dim — move to a brighter spot or retake.');
+          return;
+        }
+        if (avgLuma > 240) {
+          resolve('Strong glare detected — tilt slightly to avoid reflections.');
+          return;
+        }
+
+        // Laplacian variance for focus/blur estimation on center region
+        let lapSum = 0;
+        let lapSqSum = 0;
+        let lapCount = 0;
+        for (let y = Math.max(1, y0); y < Math.min(sampleH - 1, y1); y += 1) {
+          for (let x = Math.max(1, x0); x < Math.min(sampleW - 1, x1); x += 1) {
+            const c = y * sampleW + x;
+            const lap =
+              -4 * gray[c] +
+              gray[c - 1] +
+              gray[c + 1] +
+              gray[c - sampleW] +
+              gray[c + sampleW];
+            lapSum += lap;
+            lapSqSum += lap * lap;
+            lapCount += 1;
+          }
+        }
+        const mean = lapSum / Math.max(1, lapCount);
+        const variance = lapSqSum / Math.max(1, lapCount) - mean * mean;
+        if (variance < 32) {
+          resolve('Photo looks slightly blurry — hold steady and tap Retake for a sharper shot.');
+          return;
+        }
+
+        resolve(null);
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = previewUrl;
+  });
+}
+
 export function stopVideoElementStream(video: HTMLVideoElement | null | undefined) {
   const stream = video?.srcObject as MediaStream | null | undefined;
   if (!stream) return;

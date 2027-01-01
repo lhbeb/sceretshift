@@ -76,7 +76,7 @@ select {
 .application-shell .rounded-xl,
 .application-shell .application-form input,
 .application-shell .application-form select,
-.application-shell .application-form button:not(.camera-capture-btn):not(.flyer-camera-top-btn) {
+.application-shell .application-form button:not(.camera-capture-btn):not(.flyer-camera-top-btn):not(.camera-secondary-pill) {
   border-radius: var(--ks-radius-control) !important;
 }
 
@@ -483,8 +483,132 @@ select {
 }
 
 .camera-guide-header span.camera-guide-error {
-  background: rgba(185, 28, 28, 0.9);
+  background: rgba(185, 28, 28, 0.92);
   color: #ffffff;
+}
+
+.camera-guide-header span.camera-guide-warn {
+  background: rgba(180, 83, 9, 0.92);
+  color: #ffffff;
+}
+
+.flyer-camera-top-btn.is-torch-on {
+  background: rgba(194, 71, 15, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+}
+
+.camera-shutter-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #ffffff;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: camera-flash-fade 130ms ease-out forwards;
+}
+
+@keyframes camera-flash-fade {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+.camera-status-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: rgba(10, 10, 10, 0.86);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.camera-status-layer p {
+  margin: 0;
+  max-width: 28ch;
+  line-height: 1.45;
+  color: #e5e7eb;
+}
+
+.camera-review-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #000000;
+}
+
+.camera-review-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.camera-review-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+.camera-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.application-shell .application-form button.camera-secondary-pill,
+.application-shell .camera-secondary-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.25rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 9999px !important;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.application-shell .application-form button.camera-secondary-pill:hover:not(:disabled),
+.application-shell .camera-secondary-pill:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.95);
+  border-color: #ffffff;
+}
+
+.camera-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.camera-progress-fill {
+  height: 100%;
+  background: #FB651F;
+  transition: width 1s linear;
 }
 
 .camera-viewport {
@@ -810,8 +934,16 @@ select {
   }
 
   .flyer-camera-panel .camera-guide-overlay,
-  .video-camera-stage .camera-guide-overlay {
+  .video-camera-stage .camera-guide-overlay,
+  .flyer-camera-panel .camera-review-overlay,
+  .video-camera-stage .camera-review-overlay {
     padding: calc(68px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .flyer-camera-panel .camera-review-actions .camera-capture-btn,
+  .video-camera-stage .camera-review-actions .camera-capture-btn {
+    min-width: 11rem;
+    flex: 1 1 auto;
   }
 
   .flyer-camera-panel .camera-guide-frame.is-card {

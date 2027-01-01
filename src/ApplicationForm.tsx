@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
 import Webcam from 'react-webcam';
-import { Camera, Loader2, ArrowLeft, ChevronDown, Check, RotateCcw, MapPin, Eye, X, SwitchCamera } from 'lucide-react';
+import { Camera, Loader2, ArrowLeft, ChevronDown, Check, RotateCcw, MapPin, Eye, X, SwitchCamera, Flashlight, AlertCircle } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { ADMIN_SESSION_KEY, isAdminLoggedIn } from './lib/adminSession';
 import { searchUSAddresses, type AddressSuggestion } from './lib/addressLookup';
 import {
+  analyzePhotoQuality,
   applyContinuousFocus,
   buildCameraConstraints,
   captureHighQualityPhoto,
@@ -13,7 +14,10 @@ import {
   isCameraEnvironmentSupported,
   normalizeVideoMetadata,
   pickSupportedRecorderMimeType,
+  setCameraTorch,
   stopVideoElementStream,
+  supportsCameraTorch,
+  triggerHaptic,
   type CameraFacingMode,
 } from './lib/camera';
 
@@ -150,13 +154,27 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   const [activeCameraSide, setActiveCameraSide] = useState<'front' | 'back' | null>(null);
   const [isPhotoCameraReady, setIsPhotoCameraReady] = useState(false);
   const [isCapturingPhoto, setIsCapturingPhoto] = useState(false);
+  const [showShutterFlash, setShowShutterFlash] = useState(false);
+  const [photoCameraError, setPhotoCameraError] = useState('');
+  const [photoCameraRetryKey, setPhotoCameraRetryKey] = useState(0);
+  const [torchSupported, setTorchSupported] = useState(false);
+  const [torchEnabled, setTorchEnabled] = useState(false);
+  const [pendingCapture, setPendingCapture] = useState<{
+    side: 'front' | 'back';
+    file: File;
+    previewUrl: string;
+    qualityHint: string | null;
+  } | null>(null);
   const [photoFacingMode, setPhotoFacingMode] = useState<CameraFacingMode>('environment');
   const [photoUseRelaxedConstraints, setPhotoUseRelaxedConstraints] = useState(false);
   const videoFacingMode: CameraFacingMode = 'user';
   const [videoUseRelaxedConstraints, setVideoUseRelaxedConstraints] = useState(false);
+  const [videoCameraError, setVideoCameraError] = useState('');
+  const [videoCameraRetryKey, setVideoCameraRetryKey] = useState(0);
   const [isVideoCameraReady, setIsVideoCameraReady] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [recordedVideo, setRecordedVideo] = useState<{ blob: Blob; url: string; duration: number } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStage, setSubmissionStage] = useState<'idle' | 'saving-details' | 'uploading-photos' | 'uploading-video' | 'saving'>('idle');
   const [submissionError, setSubmissionError] = useState('');
@@ -442,14 +460,32 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     }
   };
 
+  const clearRecordedVideo = () => {
+    setRecordedVideo((prev) => {
+      if (prev?.url) {
+        URL.revokeObjectURL(prev.url);
+      }
+      return null;
+    });
+  };
+
   const closePhotoCamera = () => {
+    if (torchEnabled) {
+      void setCameraTorch(photoWebcamRef.current?.video, false);
+    }
     stopVideoElementStream(photoWebcamRef.current?.video);
     setActiveCameraSide(null);
+    setPendingCapture(null);
     setIsPhotoCameraReady(false);
+    setTorchSupported(false);
+    setTorchEnabled(false);
+    setPhotoCameraError('');
   };
 
   const openFlyerCamera = (side: 'front' | 'back') => {
     setSubmissionError('');
+    setPhotoCameraError('');
+    setPendingCapture(null);
     const support = isCameraEnvironmentSupported();
     if (!support.ok) {
       setSubmissionError(support.reason);
@@ -458,14 +494,49 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     if (!activeCameraSide) {
       setIsPhotoCameraReady(false);
       setPhotoUseRelaxedConstraints(false);
+      setTorchSupported(false);
+      setTorchEnabled(false);
     }
     setActiveCameraSide(side);
   };
 
-  const flipPhotoCamera = () => {
+  const retryPhotoCamera = () => {
     stopVideoElementStream(photoWebcamRef.current?.video);
+    setPhotoCameraError('');
+    setSubmissionError('');
     setIsPhotoCameraReady(false);
     setPhotoUseRelaxedConstraints(false);
+    setPhotoCameraRetryKey((k) => k + 1);
+  };
+
+  const retryVideoCamera = () => {
+    stopVideoElementStream(webcamRef.current?.video);
+    setVideoCameraError('');
+    setSubmissionError('');
+    setIsVideoCameraReady(false);
+    setVideoUseRelaxedConstraints(false);
+    setVideoCameraRetryKey((k) => k + 1);
+  };
+
+  const togglePhotoTorch = async () => {
+    const next = !torchEnabled;
+    const ok = await setCameraTorch(photoWebcamRef.current?.video, next);
+    if (ok) {
+      setTorchEnabled(next);
+      triggerHaptic(10);
+    }
+  };
+
+  const flipPhotoCamera = () => {
+    if (torchEnabled) {
+      void setCameraTorch(photoWebcamRef.current?.video, false);
+    }
+    stopVideoElementStream(photoWebcamRef.current?.video);
+    setIsPhotoCameraReady(false);
+    setTorchSupported(false);
+    setTorchEnabled(false);
+    setPhotoUseRelaxedConstraints(false);
+    setPhotoCameraError('');
     setSubmissionError('');
     setPhotoFacingMode((current) => (current === 'environment' ? 'user' : 'environment'));
   };
@@ -482,43 +553,115 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     };
   }, [activeCameraSide, step]);
 
+  // Keep phone screen awake while camera is open or video is uploading
+  useEffect(() => {
+    const needsWakeLock = Boolean(activeCameraSide) || step === 'video' || isSubmitting;
+    if (!needsWakeLock) return;
+    const wakeLockApi = (navigator as Navigator & {
+      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+    }).wakeLock;
+    if (!wakeLockApi) return;
+
+    let released = false;
+    let sentinel: { release: () => Promise<void> } | null = null;
+    wakeLockApi.request('screen').then((s) => {
+      if (released) {
+        void s.release();
+      } else {
+        sentinel = s;
+      }
+    }).catch(() => {
+      // Ignore if battery saver or browser blocks wake lock
+    });
+
+    return () => {
+      released = true;
+      if (sentinel) {
+        void sentinel.release().catch(() => {});
+      }
+    };
+  }, [activeCameraSide, step, isSubmitting]);
+
+  useEffect(() => {
+    return () => {
+      if (recordedVideo?.url) {
+        URL.revokeObjectURL(recordedVideo.url);
+      }
+    };
+  }, [recordedVideo]);
+
   const captureFlyerPhoto = async () => {
     if (!activeCameraSide || isCapturingPhoto) return;
     setIsCapturingPhoto(true);
+    triggerHaptic(18);
+    setShowShutterFlash(true);
+    window.setTimeout(() => setShowShutterFlash(false), 130);
+
     try {
       const filename = activeCameraSide === 'front' ? 'paper_front.jpg' : 'paper_back.jpg';
       const result = await captureHighQualityPhoto(photoWebcamRef.current?.video, filename);
       if (result) {
-        if (activeCameraSide === 'front') {
-          setFrontId(result.file);
-          setFrontPreview(result.previewUrl);
-        } else {
-          setBackId(result.file);
-          setBackPreview(result.previewUrl);
-        }
+        const qualityHint = await analyzePhotoQuality(result.previewUrl);
+        setPendingCapture({
+          side: activeCameraSide,
+          file: result.file,
+          previewUrl: result.previewUrl,
+          qualityHint,
+        });
         setSubmissionError('');
-        closePhotoCamera();
+        setPhotoCameraError('');
         return;
       }
 
       const fallbackScreenshot = photoWebcamRef.current?.getScreenshot();
       if (!fallbackScreenshot) {
-        setSubmissionError('Camera is not ready yet. Wait a second for the image to appear and try again.');
+        setPhotoCameraError('Camera is not ready yet. Wait a second for the image to appear and try again.');
         return;
       }
       const fallbackFile = dataUrlToFile(fallbackScreenshot, filename);
-      if (activeCameraSide === 'front') {
-        setFrontId(fallbackFile);
-        setFrontPreview(fallbackScreenshot);
-      } else {
-        setBackId(fallbackFile);
-        setBackPreview(fallbackScreenshot);
-      }
+      const qualityHint = await analyzePhotoQuality(fallbackScreenshot);
+      setPendingCapture({
+        side: activeCameraSide,
+        file: fallbackFile,
+        previewUrl: fallbackScreenshot,
+        qualityHint,
+      });
       setSubmissionError('');
-      closePhotoCamera();
+      setPhotoCameraError('');
     } finally {
       setIsCapturingPhoto(false);
     }
+  };
+
+  const confirmPendingPhoto = () => {
+    if (!pendingCapture) return;
+    triggerHaptic(12);
+    const { side, file, previewUrl } = pendingCapture;
+    if (side === 'front') {
+      setFrontId(file);
+      setFrontPreview(previewUrl);
+      setPendingCapture(null);
+      // Seamless continuous flow: jump straight to back capture if back isn't taken yet
+      if (!backId) {
+        setActiveCameraSide('back');
+        return;
+      }
+    } else {
+      setBackId(file);
+      setBackPreview(previewUrl);
+      setPendingCapture(null);
+      if (!frontId) {
+        setActiveCameraSide('front');
+        return;
+      }
+    }
+    closePhotoCamera();
+  };
+
+  const retakePendingPhoto = () => {
+    triggerHaptic(10);
+    setPendingCapture(null);
+    setPhotoCameraError('');
   };
 
   const handleDocumentsSubmit = async (e: React.FormEvent) => {
@@ -615,6 +758,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
       }
     }
 
+    const startedAt = performance.now();
     chunksRef.current = [];
     mediaRecorderRef.current = recorder;
     recorder.ondataavailable = (event) => {
@@ -625,16 +769,22 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
       setIsRecording(false);
       setSubmissionError('The recording failed. Please try again.');
     };
-    recorder.onstop = async () => {
+    recorder.onstop = () => {
       clearRecordingTimers();
       const rawType = recorder.mimeType || preferredMimeType || chunksRef.current[0]?.type;
       const { mimeType } = normalizeVideoMetadata(rawType);
       const blob = new Blob(chunksRef.current, { type: mimeType });
       if (!blob.size) {
-        setSubmissionError('No video was captured. Please record for at least 1 second and try again.');
+        setSubmissionError('No video was captured. Please record for at least 3 seconds and try again.');
         return;
       }
-      await handleSubmission(blob);
+      const duration = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
+      const previewUrl = URL.createObjectURL(blob);
+      setRecordedVideo((prev) => {
+        if (prev?.url) URL.revokeObjectURL(prev.url);
+        return { blob, url: previewUrl, duration };
+      });
+      setSubmissionError('');
     };
 
     // 1-second timeslice ensures iOS Safari & Android Chrome flush chunks reliably even on short recordings.
@@ -644,6 +794,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
       recorder.start();
     }
 
+    triggerHaptic(20);
     setRecordingSeconds(0);
     recordingIntervalRef.current = window.setInterval(() => {
       setRecordingSeconds((prev) => Math.min(30, prev + 1));
@@ -651,7 +802,6 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
 
     recordingTimeoutRef.current = window.setTimeout(() => {
       if (mediaRecorderRef.current?.state === 'recording') {
-        setSubmissionError('The 30-second recording limit was reached. Uploading your video now.');
         try {
           mediaRecorderRef.current.requestData();
         } catch {
@@ -659,15 +809,18 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
         }
         mediaRecorderRef.current.stop();
         setIsRecording(false);
+        triggerHaptic(20);
       }
     }, 30_000);
     setSubmissionError('');
+    setVideoCameraError('');
     setIsRecording(true);
   };
 
   const stopRecording = () => {
     clearRecordingTimers();
     if (mediaRecorderRef.current && isRecording) {
+      triggerHaptic(18);
       try {
         mediaRecorderRef.current.requestData();
       } catch {
@@ -733,6 +886,7 @@ Submission Date: ${new Date().toISOString()}
       if (applicationError) throw applicationError;
 
       stopVideoElementStream(webcamRef.current?.video);
+      clearRecordedVideo();
       window.localStorage.removeItem('kuickshift-application-draft');
       setApplicationId(null);
       setPaperFolder(null);
@@ -1158,7 +1312,7 @@ Submission Date: ${new Date().toISOString()}
               <div className="form-intro">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">Flyer photos</h2>
                 <p className="text-gray-600">
-                  Click each side below to open your live camera and capture both sides of the printed flyer. Make sure the QR code is visible.
+                  Tap each side below to open your live camera and capture clear photos of the front and back of your flyer.
                 </p>
               </div>
 
@@ -1166,18 +1320,34 @@ Submission Date: ${new Date().toISOString()}
                 <div className="flyer-camera-panel" role="dialog" aria-modal="true" aria-label={`Live camera for ${activeCameraSide} of flyer`}>
                   <div className="flyer-camera-topbar">
                     <span className="flyer-camera-title">
-                      Live camera — {activeCameraSide === 'front' ? 'Front of flyer' : 'Back of flyer'}
+                      {pendingCapture
+                        ? `Review ${pendingCapture.side} photo`
+                        : `${activeCameraSide === 'front' ? 'Front of flyer' : 'Back of flyer'} · ${activeCameraSide === 'front' ? '1 of 2' : '2 of 2'}`}
                     </span>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={flipPhotoCamera}
-                        className="flyer-camera-top-btn"
-                        aria-label="Flip camera"
-                      >
-                        <SwitchCamera className="w-4 h-4 mr-1" />
-                        Flip
-                      </button>
+                    <div className="flex items-center gap-2">
+                      {!pendingCapture && torchSupported && (
+                        <button
+                          type="button"
+                          onClick={togglePhotoTorch}
+                          className={`flyer-camera-top-btn ${torchEnabled ? 'is-torch-on' : ''}`}
+                          aria-label={torchEnabled ? 'Turn flash off' : 'Turn flash on'}
+                          aria-pressed={torchEnabled}
+                        >
+                          <Flashlight className="w-4 h-4 mr-1" />
+                          {torchEnabled ? 'Flash on' : 'Flash'}
+                        </button>
+                      )}
+                      {!pendingCapture && (
+                        <button
+                          type="button"
+                          onClick={flipPhotoCamera}
+                          className="flyer-camera-top-btn"
+                          aria-label="Flip camera"
+                        >
+                          <SwitchCamera className="w-4 h-4 mr-1" />
+                          Flip
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={closePhotoCamera}
@@ -1189,7 +1359,7 @@ Submission Date: ${new Date().toISOString()}
                   </div>
                   <div className="camera-viewport">
                     <Webcam
-                      key={`photo-${photoFacingMode}-${photoUseRelaxedConstraints ? 'relaxed' : 'uhd'}`}
+                      key={`photo-${photoFacingMode}-${photoUseRelaxedConstraints ? 'relaxed' : 'uhd'}-${photoCameraRetryKey}`}
                       ref={photoWebcamRef}
                       audio={false}
                       playsInline
@@ -1202,11 +1372,17 @@ Submission Date: ${new Date().toISOString()}
                       onUserMedia={() => {
                         const video = photoWebcamRef.current?.video;
                         void applyContinuousFocus(video);
+                        setTorchSupported(supportsCameraTorch(video));
+                        setTorchEnabled(false);
+                        setPhotoCameraError('');
                         if (video && video.readyState >= 2 && video.videoWidth > 0) {
                           setIsPhotoCameraReady(true);
                         }
                       }}
-                      onLoadedMetadata={() => setIsPhotoCameraReady(true)}
+                      onLoadedMetadata={() => {
+                        setTorchSupported(supportsCameraTorch(photoWebcamRef.current?.video));
+                        setIsPhotoCameraReady(true);
+                      }}
                       onCanPlay={() => setIsPhotoCameraReady(true)}
                       onUserMediaError={(err) => {
                         if (!photoUseRelaxedConstraints) {
@@ -1214,41 +1390,103 @@ Submission Date: ${new Date().toISOString()}
                           return;
                         }
                         setIsPhotoCameraReady(false);
-                        setSubmissionError(getCameraErrorMessage(err));
+                        setPhotoCameraError(getCameraErrorMessage(err));
                       }}
                     />
-                    <div className="camera-guide-overlay">
-                      <div className="camera-guide-header">
-                        <span>
-                          Center the {activeCameraSide === 'front' ? 'front' : 'back'} inside the card frame
-                        </span>
+
+                    {showShutterFlash && <div className="camera-shutter-flash" aria-hidden="true" />}
+
+                    {!pendingCapture && !isPhotoCameraReady && !photoCameraError && (
+                      <div className="camera-status-layer" role="status">
+                        <Loader2 className="w-7 h-7 animate-spin text-white" />
+                        <span>Starting camera…</span>
                       </div>
-                      <div className="camera-guide-frame is-card" aria-hidden="true">
-                        <span className="camera-guide-corner is-tl" />
-                        <span className="camera-guide-corner is-tr" />
-                        <span className="camera-guide-corner is-bl" />
-                        <span className="camera-guide-corner is-br" />
-                      </div>
-                      <div className="camera-guide-footer">
-                        <div className="camera-guide-tips" aria-hidden="true">
-                          <span>No cut edges</span>
-                          <span>Good lighting</span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={captureFlyerPhoto}
-                          disabled={!isPhotoCameraReady || isCapturingPhoto}
-                          className="camera-capture-btn"
-                        >
-                          <Camera className="w-5 h-5 mr-2" />
-                          {isCapturingPhoto
-                            ? 'Capturing…'
-                            : isPhotoCameraReady
-                              ? `Capture ${activeCameraSide === 'front' ? 'front' : 'back'} photo`
-                              : 'Starting camera…'}
+                    )}
+
+                    {!pendingCapture && photoCameraError && (
+                      <div className="camera-status-layer is-error" role="alert">
+                        <AlertCircle className="w-7 h-7 text-white" />
+                        <p>{photoCameraError}</p>
+                        <button type="button" onClick={retryPhotoCamera} className="camera-secondary-pill">
+                          <RotateCcw className="w-4 h-4 mr-1.5" />
+                          Try again
                         </button>
                       </div>
-                    </div>
+                    )}
+
+                    {pendingCapture ? (
+                      <div className="camera-review-layer">
+                        <img
+                          src={pendingCapture.previewUrl}
+                          alt={`Captured ${pendingCapture.side} of flyer`}
+                          className="camera-review-image"
+                        />
+                        <div className="camera-review-overlay">
+                          <div className="camera-guide-header">
+                            {pendingCapture.qualityHint ? (
+                              <span className="camera-guide-warn">{pendingCapture.qualityHint}</span>
+                            ) : (
+                              <span>Check that all four corners and text are clear</span>
+                            )}
+                          </div>
+                          <div className="camera-review-actions">
+                            <button
+                              type="button"
+                              onClick={retakePendingPhoto}
+                              className="camera-secondary-pill"
+                            >
+                              <RotateCcw className="w-4 h-4 mr-1.5" />
+                              Retake
+                            </button>
+                            <button
+                              type="button"
+                              onClick={confirmPendingPhoto}
+                              className="camera-capture-btn"
+                            >
+                              <Check className="w-5 h-5 mr-1.5" />
+                              {pendingCapture.side === 'front' && !backId
+                                ? 'Use & scan back'
+                                : pendingCapture.side === 'back' && !frontId
+                                  ? 'Use & scan front'
+                                  : 'Use photo'}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="camera-guide-overlay">
+                        <div className="camera-guide-header">
+                          <span>
+                            Center the {activeCameraSide === 'front' ? 'front' : 'back'} inside the card frame
+                          </span>
+                        </div>
+                        <div className="camera-guide-frame is-card" aria-hidden="true">
+                          <span className="camera-guide-corner is-tl" />
+                          <span className="camera-guide-corner is-tr" />
+                          <span className="camera-guide-corner is-bl" />
+                          <span className="camera-guide-corner is-br" />
+                        </div>
+                        <div className="camera-guide-footer">
+                          <div className="camera-guide-tips" aria-hidden="true">
+                            <span>No cut edges</span>
+                            <span>Good lighting</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={captureFlyerPhoto}
+                            disabled={!isPhotoCameraReady || isCapturingPhoto}
+                            className="camera-capture-btn"
+                          >
+                            <Camera className="w-5 h-5 mr-2" />
+                            {isCapturingPhoto
+                              ? 'Capturing…'
+                              : isPhotoCameraReady
+                                ? `Capture ${activeCameraSide === 'front' ? 'front' : 'back'} photo`
+                                : 'Starting camera…'}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
@@ -1432,18 +1670,32 @@ Submission Date: ${new Date().toISOString()}
               <div className="video-desktop-header">
                 <div className="form-intro">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Landscape video</h2>
-                  <p className="text-gray-600">Point the camera at the landscape and record up to 30 seconds. Stop recording to submit.</p>
+                  <p className="text-gray-600">
+                    {recordedVideo
+                      ? 'Review your clip below. If everything looks clear, submit your application.'
+                      : 'Record a short 3–30 second clip. You can review it before submitting.'}
+                  </p>
                 </div>
               </div>
 
               <div className="video-camera-stage">
+                {isRecording && (
+                  <div className="camera-progress-bar" aria-hidden="true">
+                    <div
+                      className="camera-progress-fill"
+                      style={{ width: `${Math.min(100, (recordingSeconds / 30) * 100)}%` }}
+                    />
+                  </div>
+                )}
                 <div className="video-camera-mobile-topbar">
                   <button
                     type="button"
                     onClick={() => {
                       stopVideoElementStream(webcamRef.current?.video);
+                      clearRecordedVideo();
                       setIsVideoCameraReady(false);
                       setSubmissionError('');
+                      setVideoCameraError('');
                       setStep('documents');
                     }}
                     disabled={isRecording || isSubmitting}
@@ -1453,98 +1705,180 @@ Submission Date: ${new Date().toISOString()}
                     Back
                   </button>
                   <span className="flyer-camera-title">
-                    {isRecording ? `00:${String(recordingSeconds).padStart(2, '0')} / 00:30` : 'Landscape video'}
+                    {recordedVideo
+                      ? `Review clip (${recordedVideo.duration}s)`
+                      : isRecording
+                        ? `00:${String(recordingSeconds).padStart(2, '0')} / 00:30`
+                        : 'Landscape video'}
                   </span>
                   <span className="w-16" aria-hidden="true" />
                 </div>
 
                 <div className="camera-viewport">
-                  <Webcam
-                    key={`video-${videoFacingMode}-${videoUseRelaxedConstraints ? 'relaxed' : 'hd'}`}
-                    ref={webcamRef}
-                    audio={false}
-                    mirrored={videoFacingMode === 'user'}
-                    playsInline
-                    muted
-                    autoPlay
-                    className="camera-video"
-                    videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints, 'video')}
-                    onUserMedia={() => {
-                      const video = webcamRef.current?.video;
-                      void applyContinuousFocus(video);
-                      if (video && video.readyState >= 2 && video.videoWidth > 0) {
-                        setIsVideoCameraReady(true);
-                      }
-                    }}
-                    onLoadedMetadata={() => setIsVideoCameraReady(true)}
-                    onCanPlay={() => setIsVideoCameraReady(true)}
-                    onUserMediaError={(err) => {
-                      if (!videoUseRelaxedConstraints) {
-                        setVideoUseRelaxedConstraints(true);
-                        return;
-                      }
-                      setIsVideoCameraReady(false);
-                      setSubmissionError(getCameraErrorMessage(err));
-                    }}
-                  />
+                  {!recordedVideo && (
+                    <Webcam
+                      key={`video-${videoFacingMode}-${videoUseRelaxedConstraints ? 'relaxed' : 'hd'}-${videoCameraRetryKey}`}
+                      ref={webcamRef}
+                      audio={false}
+                      mirrored={videoFacingMode === 'user'}
+                      playsInline
+                      muted
+                      autoPlay
+                      className="camera-video"
+                      videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints, 'video')}
+                      onUserMedia={() => {
+                        const video = webcamRef.current?.video;
+                        void applyContinuousFocus(video);
+                        setVideoCameraError('');
+                        if (video && video.readyState >= 2 && video.videoWidth > 0) {
+                          setIsVideoCameraReady(true);
+                        }
+                      }}
+                      onLoadedMetadata={() => setIsVideoCameraReady(true)}
+                      onCanPlay={() => setIsVideoCameraReady(true)}
+                      onUserMediaError={(err) => {
+                        if (!videoUseRelaxedConstraints) {
+                          setVideoUseRelaxedConstraints(true);
+                          return;
+                        }
+                        setIsVideoCameraReady(false);
+                        setVideoCameraError(getCameraErrorMessage(err));
+                      }}
+                    />
+                  )}
+
+                  {!recordedVideo && !isVideoCameraReady && !videoCameraError && (
+                    <div className="camera-status-layer" role="status">
+                      <Loader2 className="w-7 h-7 animate-spin text-white" />
+                      <span>Starting front camera…</span>
+                    </div>
+                  )}
+
+                  {!recordedVideo && videoCameraError && (
+                    <div className="camera-status-layer is-error" role="alert">
+                      <AlertCircle className="w-7 h-7 text-white" />
+                      <p>{videoCameraError}</p>
+                      <button type="button" onClick={retryVideoCamera} className="camera-secondary-pill">
+                        <RotateCcw className="w-4 h-4 mr-1.5" />
+                        Try again
+                      </button>
+                    </div>
+                  )}
+
                   {isRecording && (
                     <div className="video-recording-pill absolute top-3 right-3 z-10 flex items-center space-x-2 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
                       <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
                       <span>00:{String(recordingSeconds).padStart(2, '0')} / 00:30</span>
                     </div>
                   )}
-                  <div className="camera-guide-overlay">
-                    <div className="camera-guide-header">
-                      {submissionError ? (
-                        <span className="camera-guide-error">{submissionError}</span>
-                      ) : !isRecording ? (
-                        <span>Hold steady and slowly pan across the landscape</span>
-                      ) : null}
+
+                  {recordedVideo ? (
+                    <div className="camera-review-layer">
+                      <video
+                        src={recordedVideo.url}
+                        className="camera-video"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                      <div className="camera-review-overlay">
+                        <div className="camera-guide-header">
+                          {submissionError ? (
+                            <span className="camera-guide-error">{submissionError}</span>
+                          ) : (
+                            <span>Preview your {recordedVideo.duration}s clip before submitting</span>
+                          )}
+                        </div>
+                        <div className="camera-review-actions">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              triggerHaptic(10);
+                              clearRecordedVideo();
+                              setSubmissionError('');
+                              setIsVideoCameraReady(false);
+                              setVideoCameraRetryKey((k) => k + 1);
+                            }}
+                            disabled={isSubmitting}
+                            className="camera-secondary-pill disabled:opacity-50"
+                          >
+                            <RotateCcw className="w-4 h-4 mr-1.5" />
+                            Record again
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleSubmission(recordedVideo.blob)}
+                            disabled={isSubmitting}
+                            className="camera-capture-btn"
+                          >
+                            {isSubmitting ? (
+                              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                            ) : (
+                              <Check className="w-5 h-5 mr-1.5" />
+                            )}
+                            {isSubmitting
+                              ? submissionStage === 'saving'
+                                ? 'Finalizing…'
+                                : 'Uploading video…'
+                              : submissionError
+                                ? 'Try submitting again'
+                                : 'Submit application'}
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <div className={`camera-guide-circle ${isRecording ? 'is-recording' : ''}`} aria-hidden="true" />
-                    <div className="camera-guide-footer">
-                      <div className="camera-guide-tips" aria-hidden="true">
-                        {isSubmitting ? (
-                          <span>Uploading your verification video…</span>
-                        ) : isRecording ? (
-                          <span>Pan slowly · Tap Stop Recording to submit</span>
+                  ) : (
+                    <div className="camera-guide-overlay">
+                      <div className="camera-guide-header">
+                        {submissionError ? (
+                          <span className="camera-guide-error">{submissionError}</span>
+                        ) : !isRecording ? (
+                          <span>Hold steady and slowly pan across the landscape</span>
+                        ) : null}
+                      </div>
+                      <div className={`camera-guide-circle ${isRecording ? 'is-recording' : ''}`} aria-hidden="true" />
+                      <div className="camera-guide-footer">
+                        <div className="camera-guide-tips" aria-hidden="true">
+                          {isRecording ? (
+                            <span>
+                              {recordingSeconds < 3
+                                ? `Keep holding steady… (${3 - recordingSeconds}s min)`
+                                : 'Pan slowly · Tap Stop & review when ready'}
+                            </span>
+                          ) : (
+                            <>
+                              <span>Hold steady</span>
+                              <span>Pan slowly</span>
+                              <span>Good lighting</span>
+                            </>
+                          )}
+                        </div>
+                        {!isRecording ? (
+                          <button
+                            type="button"
+                            onClick={startRecording}
+                            disabled={isSubmitting || !isVideoCameraReady}
+                            className="camera-capture-btn"
+                          >
+                            <Camera className="w-5 h-5 mr-2" />
+                            {isVideoCameraReady ? 'Start Recording' : 'Starting camera…'}
+                          </button>
                         ) : (
-                          <>
-                            <span>Hold steady</span>
-                            <span>Pan slowly</span>
-                            <span>Good lighting</span>
-                          </>
+                          <button
+                            type="button"
+                            onClick={stopRecording}
+                            disabled={recordingSeconds < 3}
+                            className="camera-capture-btn is-recording"
+                          >
+                            {recordingSeconds < 3
+                              ? `Recording… 00:0${recordingSeconds}`
+                              : 'Stop & review'}
+                          </button>
                         )}
                       </div>
-                      {!isRecording ? (
-                        <button
-                          type="button"
-                          onClick={startRecording}
-                          disabled={isSubmitting || !isVideoCameraReady}
-                          className="camera-capture-btn"
-                        >
-                          {isSubmitting ? (
-                            <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                          ) : (
-                            <Camera className="w-5 h-5 mr-2" />
-                          )}
-                          {isSubmitting
-                            ? 'Submitting…'
-                            : isVideoCameraReady
-                              ? 'Start Recording'
-                              : 'Starting camera…'}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={stopRecording}
-                          className="camera-capture-btn is-recording"
-                        >
-                          Stop Recording
-                        </button>
-                      )}
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
 
@@ -1553,8 +1887,10 @@ Submission Date: ${new Date().toISOString()}
                   type="button"
                   onClick={() => {
                     stopVideoElementStream(webcamRef.current?.video);
+                    clearRecordedVideo();
                     setIsVideoCameraReady(false);
                     setSubmissionError('');
+                    setVideoCameraError('');
                     setStep('documents');
                   }}
                   className="px-6 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
