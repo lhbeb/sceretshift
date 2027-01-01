@@ -140,7 +140,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   const [isPhotoCameraReady, setIsPhotoCameraReady] = useState(false);
   const [photoFacingMode, setPhotoFacingMode] = useState<CameraFacingMode>('environment');
   const [photoUseRelaxedConstraints, setPhotoUseRelaxedConstraints] = useState(false);
-  const [videoFacingMode, setVideoFacingMode] = useState<CameraFacingMode>('environment');
+  const [videoFacingMode, setVideoFacingMode] = useState<CameraFacingMode>('user');
   const [videoUseRelaxedConstraints, setVideoUseRelaxedConstraints] = useState(false);
   const [isVideoCameraReady, setIsVideoCameraReady] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -1407,6 +1407,7 @@ Submission Date: ${new Date().toISOString()}
                   key={`video-${videoFacingMode}-${videoUseRelaxedConstraints ? 'relaxed' : 'hd'}`}
                   ref={webcamRef}
                   audio={false}
+                  mirrored={videoFacingMode === 'user'}
                   playsInline
                   muted
                   autoPlay
