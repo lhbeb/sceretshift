@@ -312,42 +312,82 @@
             display: block;
         }
 
-        /* Three-step apply strip below hero */
+        /* Two-column connected sequence below hero */
         .hero-steps-strip {
             background: #0a0a0a;
-            padding: 56px 0;
+            padding: 80px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
+        .start-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 64px;
+            align-items: start;
+        }
+        .start-intro {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
         .hero-steps-heading {
-            margin: 0 0 32px;
-            font-size: 28px !important;
-            line-height: 1.2 !important;
+            margin: 0;
+            font-size: 36px !important;
+            line-height: 1.16 !important;
             font-weight: 700;
             letter-spacing: -0.02em;
             color: #ffffff;
         }
-        .hero-steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 32px;
+        .start-timeline {
             list-style: none;
             margin: 0;
             padding: 0;
-        }
-        .hero-step-item {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
         }
-        .hero-step-num {
-            font-size: 13px;
-            line-height: 1;
+        .start-step {
+            position: relative;
+            display: grid;
+            grid-template-columns: 36px minmax(0, 1fr);
+            column-gap: 20px;
+            padding-bottom: 32px;
+        }
+        .start-step:last-child {
+            padding-bottom: 0;
+        }
+        .start-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 17px;
+            top: 36px;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+        .start-step-marker {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: #141414;
+            color: #ffffff;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #FB651F;
+            line-height: 1;
+        }
+        .start-step:first-child .start-step-marker {
+            border-color: #C2470F;
+            background: #C2470F;
+        }
+        .start-step-body {
+            padding-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
         .hero-step-title {
             margin: 0;
@@ -360,9 +400,9 @@
         .hero-step-desc {
             margin: 0;
             font-size: 16px !important;
-            line-height: 1.55 !important;
+            line-height: 1.5 !important;
             font-weight: 400;
-            color: rgba(255, 255, 255, 0.72);
+            color: rgba(255, 255, 255, 0.68);
         }
         main section h2,
         .section-heading {
@@ -546,15 +586,17 @@
                 margin-top: 4px;
             }
             .hero-steps-strip {
-                padding: 40px 0;
+                padding: 48px 0;
+            }
+            .start-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
             }
             .hero-steps-heading {
-                font-size: 24px !important;
-                margin-bottom: 24px;
+                font-size: 28px !important;
             }
-            .hero-steps-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
+            .start-step {
+                padding-bottom: 24px;
             }
             .hero-step-title {
                 font-size: 18px;
@@ -748,24 +790,35 @@
                     </div>
                     <div class="hero-steps-strip" aria-labelledby="how-to-start-heading">
                         <div class="container">
-                            <h2 id="how-to-start-heading" class="hero-steps-heading">How to start</h2>
-                            <ol class="hero-steps-grid">
-                                <li class="hero-step-item">
-                                    <span class="hero-step-num">Step 1</span>
-                                    <p class="hero-step-title">Apply online</p>
-                                    <p class="hero-step-desc">Tell us your city, license and availability.</p>
-                                </li>
-                                <li class="hero-step-item">
-                                    <span class="hero-step-num">Step 2</span>
-                                    <p class="hero-step-title">Get verified</p>
-                                    <p class="hero-step-desc">We check your documents and reply within 24 hours.</p>
-                                </li>
-                                <li class="hero-step-item">
-                                    <span class="hero-step-num">Step 3</span>
-                                    <p class="hero-step-title">Start driving</p>
-                                    <p class="hero-step-desc">Complete onboarding and choose your first shift.</p>
-                                </li>
-                            </ol>
+                            <div class="start-layout">
+                                <div class="start-intro">
+                                    <h2 id="how-to-start-heading" class="hero-steps-heading">Start driving in<br><span id="steps-city">New York</span></h2>
+                                    <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
+                                </div>
+                                <ol class="start-timeline">
+                                    <li class="start-step">
+                                        <span class="start-step-marker">1</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Apply online</p>
+                                            <p class="hero-step-desc">Your license and availability</p>
+                                        </div>
+                                    </li>
+                                    <li class="start-step">
+                                        <span class="start-step-marker">2</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Send your documents</p>
+                                            <p class="hero-step-desc">We reply within 24 hours</p>
+                                        </div>
+                                    </li>
+                                    <li class="start-step">
+                                        <span class="start-step-marker">3</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Take your first shift</p>
+                                            <p class="hero-step-desc">After onboarding</p>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -1180,11 +1233,15 @@
             'Austin'
         ];
         const rotator = document.getElementById('hero-city-rotator');
+        const stepsCity = document.getElementById('steps-city');
         if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             let cityIndex = 0;
             window.setInterval(function() {
                 const currentEl = rotator.querySelector('.city-word.is-active');
                 cityIndex = (cityIndex + 1) % cities.length;
+                if (stepsCity) {
+                    stepsCity.textContent = cities[cityIndex];
+                }
                 const nextEl = document.createElement('span');
                 nextEl.className = 'city-word is-entering';
                 nextEl.textContent = cities[cityIndex];
