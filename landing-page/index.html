@@ -197,54 +197,243 @@
         .hover\\:bg-destructive\\/90:hover, .hover\\:bg-red-700:hover { background-color: #D94E14 !important; }
         .kuickshift-footer-brand svg, .kuickshift-footer-wordmark { display: none; }
         .kuickshift-footer-brand::before { content: ""; display: block; width: 11rem; aspect-ratio: 315.81 / 44.23; background: url('/logo.svg') center / contain no-repeat; }
-        .hero-video-container {
+        .hero {
             position: relative;
             width: 100%;
-            min-height: 600px;
-            padding: 4.5rem 0;
+            min-height: 640px;
+            padding: 64px 0;
             display: flex;
             align-items: center;
             overflow: hidden;
+            background: #0a0a0a;
         }
-        
-        .hero-fallback {
+        .hero::before {
+            content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.8) 0%,
+                rgba(0, 0, 0, 0.55) 40%,
+                rgba(0, 0, 0, 0.1) 70%
+            );
+            pointer-events: none;
+        }
+        .hero-media {
+            position: absolute;
+            inset: 0;
             z-index: 0;
         }
-        
-        .hero-fallback img {
+        .hero-media img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: 60% center;
         }
-        
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.22) 100%);
-            z-index: 2;
-        }
-        
         .hero-content {
             position: relative;
-            z-index: 3;
-            color: white;
-            height: 100%;
-            display: flex;
-            align-items: center;
+            z-index: 2;
+            width: 100%;
+            color: #ffffff;
         }
-        
+        .hero-copy {
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .hero-headline {
+            margin: 0;
+            font-size: 64px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+        }
+        .city-rotator {
+            display: inline-grid;
+            vertical-align: bottom;
+            overflow: hidden;
+            position: relative;
+        }
+        .city-word {
+            grid-area: 1 / 1;
+            display: inline-block;
+            white-space: nowrap;
+            color: #FB651F;
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+        }
+        .city-word.is-entering {
+            opacity: 0;
+            transform: translateY(65%);
+        }
+        .city-word.is-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .city-word.is-leaving {
+            opacity: 0;
+            transform: translateY(-65%);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .city-word {
+                transition: none;
+            }
+        }
+        .hero-subtext {
+            margin: 0;
+            max-width: 520px;
+            font-size: 18px;
+            line-height: 1.6;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .hero-partners {
+            margin-top: 8px;
+            max-width: 560px;
+            width: 100%;
+        }
+        .hero-partners img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Consistent type & 8px spacing rhythm across sections */
+        .hero-statement-strip {
+            background: #0a0a0a;
+            padding: 48px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-statement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px;
+            align-items: start;
+        }
+        .hero-statement-title {
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.35;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: rgba(255, 255, 255, 0.88);
+        }
+        .hero-statement-sub {
+            margin: 16px 0 0;
+            font-size: 18px;
+            line-height: 1.5;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.68);
+        }
+        main section h2,
+        .section-heading {
+            font-size: 36px !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.02em;
+        }
+        main section p:not(.text-sm),
+        .section-body {
+            font-size: 18px !important;
+            line-height: 1.6 !important;
+        }
+        #services h3 {
+            font-size: 24px !important;
+            line-height: 1.3 !important;
+        }
+        #services h4 {
+            font-size: 18px !important;
+            line-height: 1.4 !important;
+        }
+
+        /* Sticky bottom mobile Apply Now bar */
+        .mobile-apply-bar {
+            display: none;
+        }
+
         @media (max-width: 768px) {
-            .hero-video-wrapper iframe {
-                transform: translate(-50%, -50%) scale(2);
+            .hero {
+                min-height: auto;
+                padding: 0;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero::before {
+                display: none;
+            }
+            .hero-media {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                overflow: hidden;
+            }
+            .hero-media img {
+                object-position: center 32%;
+            }
+            .hero-content {
+                padding: 32px 16px 40px;
+                background: #0a0a0a;
+            }
+            .hero-copy {
+                max-width: 100%;
+                gap: 16px;
+            }
+            .hero-headline {
+                font-size: clamp(36px, 9.2vw, 40px);
+                line-height: 1.12;
+            }
+            .hero-subtext {
+                font-size: 18px;
+            }
+            .apply-button {
+                margin-top: 8px;
+                width: 100%;
+            }
+            .apply-button .apply-btn,
+            .apply-btn {
+                width: 100%;
+            }
+            .hero-statement-strip {
+                padding: 32px 16px;
+            }
+            .hero-statement-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .hero-statement-title {
+                font-size: 20px;
+            }
+            main section h2,
+            .section-heading {
+                font-size: 28px !important;
+            }
+            .mobile-apply-bar {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 90;
+                padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+                background: rgba(10, 10, 10, 0.94);
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(8px);
+                transform: translateY(110%);
+                transition: transform 0.25s ease;
+            }
+            .mobile-apply-bar.is-visible {
+                transform: translateY(0);
+            }
+            .mobile-apply-bar .apply-btn {
+                width: 100%;
+                padding: 14px 20px;
+            }
+            footer#contact {
+                padding-bottom: 96px;
             }
         }
         @media (max-width: 768px) {
@@ -370,46 +559,40 @@
         <div>
             <div class="flex flex-col    bg-[0XFF141414] ">
                 <section id="home" class="bg-black text-white relative">
-                    <div class="hero-video-container">
-                        <!-- Hero background image -->
-                        <div class="hero-fallback">
-                            <img src="images/quickshiftHero.jpg" alt="KuickShift Transportation" loading="eager">
+                    <div class="hero">
+                        <div class="hero-media">
+                            <img src="images/quickshiftHero.jpg" alt="KuickShift driver inside delivery van" loading="eager">
                         </div>
-                        
-                        <!-- Overlay for better text readability -->
-                        <div class="hero-overlay"></div>
-                        
-                        <!-- Content -->
-                        <div class="hero-content container mx-auto px-4">
-                            <div class="max-w-3xl space-y-8">
-                                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Move your career<br>forward with<br>KuickShift</h1>
-                                <p class="max-w-xl text-lg md:text-xl text-white/90">Join a dependable transportation team with practical support, clear expectations, and opportunities built for people who keep moving.</p>
-                                <div class="apply-button">
+
+                        <div class="hero-content container mx-auto px-4 md:px-8">
+                            <div class="hero-copy">
+                                <h1 class="hero-headline">Drive and deliver with KuickShift in <span class="city-rotator" id="hero-city-rotator" aria-live="polite"><span class="city-word is-active">New York</span></span></h1>
+                                <p class="hero-subtext">Steady shifts, clear pay and help getting started.</p>
+                                <div class="apply-button" id="hero-apply-anchor">
                                     <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply Now</button>
                                 </div>
-                                <div class="flex flex-col">
-                                    <img src="images/partners.png" alt="partners" class="w-[600px]">
+                                <div class="hero-partners">
+                                    <img src="images/partners.png" alt="Delivery partners">
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="bg-black pt-16 py-16 px-10 flex md:flex-row flex-col mx-auto container">
-                        <div class="md:w-1/2">
-                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">When you
-                                succeed,<br>our customers succeed.</h2>
-                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">Be part of our
-                                journey.</h2>
-                        </div>
-                        <div class="md:w-1/2 felx felx-row justify-end items-end   ">
-                            <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight mb-4">Empowering your
-                                business<br>with end-to-end solutions.</h2>
+                    <div class="hero-statement-strip">
+                        <div class="container mx-auto px-2 md:px-6 hero-statement-grid">
+                            <div>
+                                <p class="hero-statement-title">When you succeed, our customers succeed.</p>
+                                <p class="hero-statement-sub">Be part of a reliable local and regional delivery team.</p>
+                            </div>
+                            <div>
+                                <p class="hero-statement-title">Dependable routes backed by practical dispatch support.</p>
+                            </div>
                         </div>
                     </div>
                 </section>
-                <div class="w-full py-16 md:my-[80px]  my-[30px]">
-                    <div class="container mx-auto px-6">
-                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Drive with KuickShift</h2>
-                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
+                <div class="w-full py-16 md:py-20">
+                    <div class="container mx-auto px-4 md:px-8">
+                        <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
+                        <p class="section-body mb-12 max-w-2xl text-gray-600">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                             <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
                                     src="images/driver1.jpg" alt="CDL Driver">
@@ -731,9 +914,70 @@
                 </div>
             </div>
         </footer>
- 
+
+    <div class="mobile-apply-bar" id="mobile-apply-bar" aria-label="Quick apply">
+        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply Now</button>
+    </div>
+
 </body>
 </html>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Rotating top 10 US cities animation in hero headline
+        const cities = [
+            'New York',
+            'Los Angeles',
+            'Chicago',
+            'Houston',
+            'Phoenix',
+            'Philadelphia',
+            'San Antonio',
+            'San Diego',
+            'Dallas',
+            'Austin'
+        ];
+        const rotator = document.getElementById('hero-city-rotator');
+        if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            let cityIndex = 0;
+            window.setInterval(function() {
+                const currentEl = rotator.querySelector('.city-word.is-active');
+                cityIndex = (cityIndex + 1) % cities.length;
+                const nextEl = document.createElement('span');
+                nextEl.className = 'city-word is-entering';
+                nextEl.textContent = cities[cityIndex];
+                rotator.appendChild(nextEl);
+
+                // Force reflow so enter transition triggers cleanly
+                void nextEl.offsetWidth;
+                if (currentEl) {
+                    currentEl.classList.remove('is-active');
+                    currentEl.classList.add('is-leaving');
+                }
+                nextEl.classList.remove('is-entering');
+                nextEl.classList.add('is-active');
+
+                window.setTimeout(function() {
+                    if (currentEl && currentEl.parentNode === rotator) {
+                        rotator.removeChild(currentEl);
+                    }
+                }, 460);
+            }, 2600);
+        }
+
+        // Sticky bottom Apply Now bar on mobile after hero CTA scrolls out of view
+        const heroAnchor = document.getElementById('hero-apply-anchor');
+        const mobileBar = document.getElementById('mobile-apply-bar');
+        if (heroAnchor && mobileBar && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function(entries) {
+                const entry = entries[0];
+                const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+                mobileBar.classList.toggle('is-visible', pastHero);
+            }, { threshold: 0 });
+            observer.observe(heroAnchor);
+        }
+    });
+</script>
 
 <script>
     // Add this to your existing script section
