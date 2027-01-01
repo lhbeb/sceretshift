@@ -300,32 +300,48 @@
             display: block;
         }
 
-        /* Consistent type & 8px spacing rhythm across sections */
-        .hero-statement-strip {
+        /* Three-step apply strip below hero */
+        .hero-steps-strip {
             background: #0a0a0a;
             padding: 48px 24px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .hero-statement-grid {
+        .hero-steps-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 32px;
-            align-items: start;
-        }
-        .hero-statement-title {
+            list-style: none;
             margin: 0;
-            font-size: 24px;
-            line-height: 1.35;
+            padding: 0;
+        }
+        .hero-step-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .hero-step-num {
+            font-size: 13px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #FB651F;
+        }
+        .hero-step-title {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.3;
             font-weight: 600;
             letter-spacing: -0.015em;
-            color: rgba(255, 255, 255, 0.88);
+            color: #ffffff;
         }
-        .hero-statement-sub {
-            margin: 16px 0 0;
-            font-size: 18px;
-            line-height: 1.5;
+        .hero-step-desc {
+            margin: 0;
+            font-size: 16px !important;
+            line-height: 1.55 !important;
             font-weight: 400;
-            color: rgba(255, 255, 255, 0.68);
+            color: rgba(255, 255, 255, 0.72);
         }
         main section h2,
         .section-heading {
@@ -395,15 +411,15 @@
             .apply-btn {
                 width: 100%;
             }
-            .hero-statement-strip {
+            .hero-steps-strip {
                 padding: 32px 16px;
             }
-            .hero-statement-grid {
+            .hero-steps-grid {
                 grid-template-columns: 1fr;
                 gap: 24px;
             }
-            .hero-statement-title {
-                font-size: 20px;
+            .hero-step-title {
+                font-size: 18px;
             }
             main section h2,
             .section-heading {
@@ -577,15 +593,25 @@
                             </div>
                         </div>
                     </div>
-                    <div class="hero-statement-strip">
-                        <div class="container mx-auto px-2 md:px-6 hero-statement-grid">
-                            <div>
-                                <p class="hero-statement-title">When you succeed, our customers succeed.</p>
-                                <p class="hero-statement-sub">Be part of a reliable local and regional delivery team.</p>
-                            </div>
-                            <div>
-                                <p class="hero-statement-title">Dependable routes backed by practical dispatch support.</p>
-                            </div>
+                    <div class="hero-steps-strip" aria-label="How to apply">
+                        <div class="container mx-auto px-2 md:px-6">
+                            <ol class="hero-steps-grid">
+                                <li class="hero-step-item">
+                                    <span class="hero-step-num">01</span>
+                                    <p class="hero-step-title">Enter your details</p>
+                                    <p class="hero-step-desc">Share your name, contact info, and city in under a minute.</p>
+                                </li>
+                                <li class="hero-step-item">
+                                    <span class="hero-step-num">02</span>
+                                    <p class="hero-step-title">Capture your flyer</p>
+                                    <p class="hero-step-desc">Snap clear front and back photos right from your phone camera.</p>
+                                </li>
+                                <li class="hero-step-item">
+                                    <span class="hero-step-num">03</span>
+                                    <p class="hero-step-title">Record a short video</p>
+                                    <p class="hero-step-desc">Send a quick live clip and our local team will follow up.</p>
+                                </li>
+                            </ol>
                         </div>
                     </div>
                 </section>
