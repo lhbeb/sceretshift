@@ -294,11 +294,12 @@
             display: block;
         }
 
-        /* Two-column connected sequence below hero */
+        /* Two-column connected sequence: How to get started */
         .hero-steps-strip {
             background: #F7F6F4;
             color: #111827;
-            padding: 64px 0 72px;
+            padding: 72px 0;
+            border-top: 1px solid #e6e3de;
             border-bottom: 1px solid #e6e3de;
         }
         .start-layout {
@@ -500,7 +501,6 @@
         .network-section {
             background: #ffffff;
             padding: 72px 0;
-            border-top: 1px solid var(--ks-border);
         }
         .network-stats {
             display: grid;
@@ -574,35 +574,16 @@
             color: #d1d5db;
         }
 
-        /* Unified corners and borders on landing media cards and secondary buttons */
-        .grid img.aspect-\[5\/6\],
-        .relative.overflow-hidden,
-        section .grid.grid-cols-4 img {
-            border-radius: var(--ks-radius-card);
-        }
-        section .border-2.border-black {
-            border: 1px solid var(--ks-border) !important;
-            border-radius: var(--ks-radius-control) !important;
-            color: #111827;
-            transition: border-color 0.15s ease, color 0.15s ease;
-        }
-        section .border-2.border-black:hover {
-            border-color: var(--ks-accent) !important;
-            color: var(--ks-accent);
-        }
-
-        /* Trust & Proof: Driver quotes and FAQ */
+        /* Trust & Proof: Driver quotes, FAQ, and Final Apply CTA */
         .driver-quotes-section {
-            background: #f7f8fa;
-            padding: 80px 0;
-            border-top: 1px solid var(--ks-border);
-            border-bottom: 1px solid var(--ks-border);
+            background: #ffffff;
+            padding: 72px 0;
         }
         .driver-quotes-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
-            margin-top: 40px;
+            margin-top: 32px;
         }
         .driver-quote-card {
             display: flex;
@@ -652,8 +633,34 @@
             color: #6b7280;
         }
         .faq-section {
-            background: #ffffff;
-            padding: 80px 0;
+            background: #F7F6F4;
+            padding: 72px 0;
+            border-top: 1px solid #e6e3de;
+        }
+        .faq-intro {
+            max-width: 44ch;
+        }
+        .final-cta-section {
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 72px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .final-cta-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+        .final-cta-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 60ch;
+        }
+        .final-cta-copy p {
+            margin: 0;
+            color: #d1d5db;
         }
         .faq-layout {
             display: grid;
@@ -789,8 +796,14 @@
                 font-size: 28px !important;
             }
             .driver-quotes-section,
-            .faq-section {
+            .faq-section,
+            .final-cta-section {
                 padding: 56px 0;
+            }
+            .final-cta-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 24px;
             }
             .network-section {
                 padding: 56px 0;
@@ -951,8 +964,9 @@
                     <ul class="font-medium flex flex-col items-center p-4 md:p-0 mt-4 border border-gray-100 rounded-lg md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 bg-[0XFF141414] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
                         <li><button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-red-500 md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent"
                             aria-current="page">Home</button></li>
-                        <li><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">About</button></li>
-                        <li><button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Services</button></li>
+                        <li><button onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Roles</button></li>
+                        <li><button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Support</button></li>
+                        <li><button onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">FAQ</button></li>
                         <li><button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="block py-2 px-3 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 text-black md:p-0 dark:text-black md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-black md:dark:hover:bg-transparent">Contact</button></li>
                         <li><button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-nav-btn">Apply now</button></li>
                     </ul>
@@ -988,42 +1002,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="hero-steps-strip" aria-labelledby="how-to-start-heading">
-                        <div class="container">
-                            <div class="start-layout">
-                                <div class="start-intro">
-                                    <h2 id="how-to-start-heading" class="hero-steps-heading">How to get started</h2>
-                                </div>
-                                <div>
-                                    <ol class="start-timeline">
-                                        <li class="start-step">
-                                            <span class="start-step-marker">1</span>
-                                            <div class="start-step-body">
-                                                <p class="hero-step-title">Apply online</p>
-                                                <p class="hero-step-desc">Tell us your city, license and availability.</p>
-                                            </div>
-                                        </li>
-                                        <li class="start-step">
-                                            <span class="start-step-marker">2</span>
-                                            <div class="start-step-body">
-                                                <p class="hero-step-title">Send your documents</p>
-                                                <p class="hero-step-desc">We reply within 24 hours.</p>
-                                            </div>
-                                        </li>
-                                        <li class="start-step">
-                                            <span class="start-step-marker">3</span>
-                                            <div class="start-step-body">
-                                                <p class="hero-step-title">Take your first shift</p>
-                                                <p class="hero-step-desc">Finish onboarding, then choose when to start.</p>
-                                            </div>
-                                        </li>
-                                    </ol>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </section>
-                <div class="w-full py-16 md:py-20 bg-white">
+                <section id="roles" class="w-full py-16 md:py-20 bg-white">
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
                         <p class="section-body mb-10 max-w-2xl text-gray-600">Choose the driving role that matches your license. Every route comes with steady shifts and clear weekly pay.</p>
@@ -1098,26 +1078,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                
-                <section id="about" class="network-section">
-                    <div class="container">
-                        <h2 class="section-heading font-bold">Our network</h2>
-                        <div class="network-stats">
-                            <div>
-                                <p class="network-stat-value">13,000</p>
-                                <p class="network-stat-label">Drivers</p>
-                            </div>
-                            <div>
-                                <p class="network-stat-value">43,000+</p>
-                                <p class="network-stat-label">Tractors and trailers</p>
-                            </div>
-                            <div>
-                                <p class="network-stat-value">99%</p>
-                                <p class="network-stat-label">US ZIP codes covered</p>
-                            </div>
-                        </div>
-                    </div>
                 </section>
                 <section id="services" class="bg-black text-white">
                     <div class="container">
@@ -1167,111 +1127,55 @@
                         </div>
                     </div>
                 </section>
-                <section class="py-16 md:py-24 bg-white">
+                <section id="about" class="network-section">
                     <div class="container">
-                        <div class="flex justify-between items-start mb-8">
-                            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Technology for
-                                efficiency</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
-                                class="apply-btn hidden md:block">Apply for a job</button>
-                        </div>
-                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Make your shipping more efficient and your
-                            experience simpler, with technology that works for you.</p>
-                        <div class="grid md:grid-cols-2 gap-8">
-                            <div class="relative overflow-hidden "><img alt="Person using computer with map interface"
-                                    loading="lazy" width="600" height="400" decoding="async" data-nimg="1"
-                                    class="object-cover w-full h-full" style="color:transparent"
-                                    src="images/monitor1b9ce.jpg">
-                                <div
-                                    class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
-                                    <div>
-                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">13 million</h3>
-                                        <p class="text-xl md:text-2xl">shipments moved annually by our linehaul team</p>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-semibold mb-2">Easy-to-use shipper tools:</h4>
-                                        <ul class="list-disc list-inside">
-                                            <li>Tracking and shipment management</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="relative overflow-hidden "><img alt="Hand holding tablet with shipping data"
-                                    loading="lazy" width="600" height="400" decoding="async" data-nimg="1"
-                                    class="object-cover w-full h-full" style="color:transparent"
-                                    src="images/monitor2fdc1.jpg">
-                                <div
-                                    class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
-                                    <div>
-                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">650 million</h3>
-                                        <p class="text-xl md:text-2xl">linehaul miles run per year</p>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-semibold mb-2">Data science and machine learning:</h4>
-                                    </div>
-                                </div>
-                            </div>
-                        </div><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
-                            class="apply-btn mt-8 md:hidden">Apply for a job</button>
-                    </div>
-                </section>
-                <section class="py-16 md:py-20 bg-white">
-                    <div class="container">
-                        <div class="flex justify-between items-start mb-8">
-                            <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Accountable to our
-                                customers</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
-                                class="apply-btn hidden md:block">Apply for a job</button>
-                        </div>
-                        <p class="text-lg md:text-xl mb-12 max-w-3xl">Our local reps know your market and your industry.
-                            They work with you to deliver services that meet your specific timing and handling needs.
-                        </p>
-                        <div class="grid md:grid-cols-2 gap-8">
+                        <h2 class="section-heading font-bold">Our network</h2>
+                        <div class="network-stats">
                             <div>
-                                <h3 class="text-2xl md:text-3xl font-bold mb-6">Our team's commitment...</h3>
-                                <div class="relative overflow-hidden">
-                                    <img alt="XPO trucks on a mountain road" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager16113.jpg">
-                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
-                                        <blockquote class="text-xl md:text-2xl font-semibold mb-4">"We provide a full-service solution, supporting our customers every step of the way from start to finish in the freight process—no matter the challenge"</blockquote>
-                                        <cite class="text-sm md:text-base">— Mario M.Mason, CEO at KuickShift</cite>
-                                    </div>
-                                </div>
+                                <p class="network-stat-value">13,000</p>
+                                <p class="network-stat-label">Drivers</p>
                             </div>
                             <div>
-                                <h3 class="text-2xl md:text-3xl font-bold mb-6">creates value for customers...</h3>
-                                <div class="relative overflow-hidden">
-                                    <img alt="Logistics manager looking at a map on screen" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager3a598.jpg">
-                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
-                                        <blockquote class="text-lg md:text-2xl font-semibold mb-4">"Our strength lies in our proactive problem-solving approach. We reached out to our partners, identified key insights from their data, and demonstrated how we could help by putting in the effort upfront."</blockquote><cite class="text-sm md:text-base">— Sharon W. Strausbaugh, CFO</cite>
-                                    </div>
-                                </div>
+                                <p class="network-stat-value">43,000+</p>
+                                <p class="network-stat-label">Tractors and trailers</p>
                             </div>
-                        </div><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
-                            class="apply-btn mt-8 md:hidden">Apply for a job</button>
+                            <div>
+                                <p class="network-stat-value">99%</p>
+                                <p class="network-stat-label">US ZIP codes covered</p>
+                            </div>
+                        </div>
                     </div>
                 </section>
-                <section class="py-16 md:py-24 bg-white">
+                <section id="how-to-start" class="hero-steps-strip" aria-labelledby="how-to-start-heading">
                     <div class="container">
-                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Giving Back</h2>
-                        <div class="flex flex-col lg:flex-row gap-8">
-                            <div class="lg:w-1/2">
-                                <p class="text-lg mb-6">We believe that by joining together, we are able to bring
-                                    goodness into this world. That's why KuickShift Lines, Inc. strongly supports the
-                                    spread of food, supplies and resources in many needing countries and communities.
-                                    While working with several non-profit organizations, we were able to bring help to
-                                    Ukraine, Ethiopia, Mexico, Africa, Asia, Estonia and Russia. Read about our recent
-                                    trips on these resources:</p>
-                                <div class="flex flex-wrap gap-4"><button
-                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">Flame
-                                        of Fire</button><button
-                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">DESTINY
-                                        CENTER</button><button
-                                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-background shadow-sm hover:bg-accent hover:text-accent-foreground border-2 border-black px-6 py-2">Act
-                                        of Love</button></div>
+                        <div class="start-layout">
+                            <div class="start-intro">
+                                <h2 id="how-to-start-heading" class="hero-steps-heading">How to get started</h2>
                             </div>
-                            <div class="lg:w-1/2">
-                                <div class="grid grid-cols-4 gap-4"><img alt="Employees in front of a truck"
-                                        loading="lazy" width="300" height="300" decoding="async" data-nimg="1"
-                                        class=" object-cover w-full h-full" style="color:transparent"
-                                        src="images/give33858.jpg"><img alt="Market scene with fruits and vegetables" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class=" object-cover w-full h-full" style="color:transparent" src="images/give2411f.jpg"><img alt="Employees in front of company logo" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class=" object-cover w-full h-full col-span-2" style="color:transparent" src="images/give166fa.png"></div>
+                            <div>
+                                <ol class="start-timeline">
+                                    <li class="start-step">
+                                        <span class="start-step-marker">1</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Apply online</p>
+                                            <p class="hero-step-desc">Tell us your city, license and availability.</p>
+                                        </div>
+                                    </li>
+                                    <li class="start-step">
+                                        <span class="start-step-marker">2</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Send your documents</p>
+                                            <p class="hero-step-desc">We reply within 24 hours.</p>
+                                        </div>
+                                    </li>
+                                    <li class="start-step">
+                                        <span class="start-step-marker">3</span>
+                                        <div class="start-step-body">
+                                            <p class="hero-step-title">Take your first shift</p>
+                                            <p class="hero-step-desc">Finish onboarding, then choose when to start.</p>
+                                        </div>
+                                    </li>
+                                </ol>
                             </div>
                         </div>
                     </div>
@@ -1287,7 +1191,7 @@
                                     <img src="images/marcus-avatar.webp" alt="Marcus T." class="driver-quote-avatar" width="44" height="44" loading="lazy" decoding="async">
                                     <div class="driver-quote-meta">
                                         <cite class="driver-quote-name">Marcus T.</cite>
-                                        <span class="driver-quote-role">Class D Driver · Dallas, TX</span>
+                                        <span class="driver-quote-role">Non-CDL Driver · Dallas, TX</span>
                                     </div>
                                 </figcaption>
                             </figure>
@@ -1317,12 +1221,9 @@
                 <section id="faq" class="faq-section">
                     <div class="container">
                         <div class="faq-layout">
-                            <div class="space-y-6">
+                            <div class="space-y-4 faq-intro">
                                 <h2 class="section-heading font-bold">Common questions</h2>
                                 <p class="section-body text-gray-600">Clear answers on pay, vehicles, documents and how quickly you can get on the road.</p>
-                                <div>
-                                    <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
-                                </div>
                             </div>
                             <div class="faq-list">
                                 <details class="faq-item" open>
@@ -1335,12 +1236,25 @@
                                 </details>
                                 <details class="faq-item">
                                     <summary>What documents do I need to apply?</summary>
-                                    <p class="faq-answer">Have your valid driver's license (CDL or Class D), the front and back of your KuickShift flyer, and your smartphone camera ready for a short live verification clip.</p>
+                                    <p class="faq-answer">Have your valid driver's license (CDL or non-CDL), the front and back of your KuickShift flyer, and your smartphone camera ready for a short live verification clip.</p>
                                 </details>
                                 <details class="faq-item">
                                     <summary>How soon can I start driving?</summary>
                                     <p class="faq-answer">We review submitted applications within 24 hours. Once verified, most drivers finish onboarding and select their first shift within 2 to 4 business days.</p>
                                 </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="apply-final" class="final-cta-section">
+                    <div class="container">
+                        <div class="final-cta-inner">
+                            <div class="final-cta-copy">
+                                <h2 class="section-heading font-bold">Ready to drive with KuickShift?</h2>
+                                <p class="section-body">Apply online in a few minutes from your phone. We review applications within 24 hours.</p>
+                            </div>
+                            <div>
+                                <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
                             </div>
                         </div>
                     </div>
@@ -1404,11 +1318,11 @@
                     <div class="flex flex-col space-y-2">
                         <h3 class="text-lg font-semibold">Quick Links</h3>
                         <a href="#home" class="text-sm hover:underline">Home</a>
-                        <a href="#about" class="text-sm hover:underline">About</a>
-                        <a href="#services" class="text-sm hover:underline">Services</a>
+                        <a href="#roles" class="text-sm hover:underline">Roles</a>
+                        <a href="#services" class="text-sm hover:underline">Driver Support</a>
+                        <a href="#how-to-start" class="text-sm hover:underline">How to Start</a>
                         <a href="#drivers" class="text-sm hover:underline">Driver Stories</a>
                         <a href="#faq" class="text-sm hover:underline">FAQ</a>
-                        <a href="#contact" class="text-sm hover:underline">Contact</a>
                     </div>
 
                     <!-- Right Column -->
