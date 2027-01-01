@@ -5,11 +5,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preload" as="image" href="images/quickshiftHero.jpg">
-    <link rel="preload" as="image" href="images/partners.png">
-    <link rel="preload" as="image" href="images/driver1.jpg">
-    <link rel="preload" as="image" href="images/driver2.jpg">
-    <link rel="preload" as="image" href="images/driver3.jpg">
+    <link rel="preload" as="image" href="images/quickshiftHero-mobile.webp" type="image/webp" media="(max-width: 768px)">
+    <link rel="preload" as="image" href="images/quickshiftHero.webp" type="image/webp" media="(min-width: 769px)">
+    <link rel="preload" as="image" href="images/partners.webp" type="image/webp">
     <link rel="stylesheet" href="css/b3976052b69773b0.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,6 +231,11 @@
             position: absolute;
             inset: 0;
             z-index: 0;
+        }
+        .hero-media picture {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
         .hero-media img {
             width: 100%;
@@ -721,7 +724,11 @@
                 <section id="home" class="bg-black text-white relative">
                     <div class="hero">
                         <div class="hero-media">
-                            <img src="images/quickshiftHero.jpg" alt="KuickShift driver inside delivery van" loading="eager">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="images/quickshiftHero-mobile.webp" type="image/webp">
+                                <source srcset="images/quickshiftHero.webp" type="image/webp">
+                                <img src="images/quickshiftHero.webp" alt="KuickShift driver inside delivery van" loading="eager" fetchpriority="high" decoding="async">
+                            </picture>
                         </div>
 
                         <div class="hero-content">
@@ -733,7 +740,7 @@
                                         <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
                                     </div>
                                     <div class="hero-partners">
-                                        <img src="images/partners.png" alt="Delivery partners">
+                                        <img src="images/partners.webp" alt="Delivery partners" decoding="async">
                                     </div>
                                 </div>
                             </div>
@@ -768,21 +775,21 @@
                         <p class="section-body mb-12 max-w-2xl text-gray-600">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                             <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver1.jpg" alt="CDL Driver">
+                                    src="images/driver1.webp" alt="CDL Driver" loading="lazy" decoding="async">
                                 <div class="pt-6 flex flex-col items-start justify-start">
                                     <h3 class="text-3xl font-bold mb-3">CDL Drivers</h3>
                                     <p class="text-gray-600 text-start">Bring your CDL experience to a growing network built around dependable routes and practical support.</p>
                                 </div>
                             </div>
                             <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver2.jpg" alt="Class D Driver">
+                                    src="images/driver2.webp" alt="Class D Driver" loading="lazy" decoding="async">
                                 <div class="pt-6 flex flex-col items-start justify-start">
                                     <h3 class="text-3xl font-bold mb-3">Class D Drivers</h3>
                                     <p class="text-gray-600 text-start">Join KuickShift as a Class D driver and build a steady career with a team that keeps you informed and supported.</p>
                                 </div>
                             </div>
                             <div class="bg-white  overflow-hidden"><img class="aspect-[5/6] object-cover"
-                                    src="images/driver3.jpg" alt="KuickShift Driver">
+                                    src="images/driver3.webp" alt="KuickShift Driver" loading="lazy" decoding="async">
                                 <div class="pt-6 flex flex-col items-start justify-start">
                                     <h3 class="text-3xl font-bold mb-3">Competitive pay and support</h3>
                                     <p class="text-gray-600 text-start">We reward experience with competitive pay, practical benefits, and schedules designed to help you plan your life beyond the route.</p>
