@@ -55,10 +55,10 @@ select {
 }
 
 /* KuickShift brand tokens shared with the landing page. */
-.bg-red-600 { background-color: #FB651F !important; }
-.hover\:bg-red-700:hover { background-color: #D94E14 !important; }
-.text-red-600, .text-red-500 { color: #FB651F !important; }
-.focus\:ring-red-500:focus { --tw-ring-color: #FB651F !important; }
+.bg-red-600 { background-color: #C2470F !important; }
+.hover\:bg-red-700:hover { background-color: #A63B0A !important; }
+.text-red-600, .text-red-500 { color: #C2470F !important; }
+.focus\:ring-red-500:focus { --tw-ring-color: #C2470F !important; }
 
 .application-shell {
   background:
@@ -211,13 +211,14 @@ select {
 .application-form button[type="submit"] {
   min-height: 3.35rem;
   border-radius: 0.8rem;
-  background: #FB651F !important;
+  background: #C2470F !important;
   font-weight: 700;
   letter-spacing: 0.01em;
+  transition: background-color 150ms ease;
 }
 
 .application-form button[type="submit"]:hover {
-  background: #D94E14 !important;
+  background: #A63B0A !important;
 }
 
 .draft-status {
@@ -534,22 +535,17 @@ select {
   min-height: 3rem;
   border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px !important;
-  background: #FB651F;
+  background: #C2470F;
   color: #fff;
   padding: 0.7rem 1.4rem;
   font-size: 0.9rem;
   font-weight: 700;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
   cursor: pointer;
-  transition: background 150ms ease, transform 120ms ease, opacity 150ms ease;
+  transition: background-color 150ms ease, opacity 150ms ease;
 }
 
 .application-shell .camera-capture-btn:hover:not(:disabled) {
-  background: #D94E14;
-}
-
-.application-shell .camera-capture-btn:active:not(:disabled) {
-  transform: scale(0.97);
+  background: #A63B0A;
 }
 
 .application-shell .camera-capture-btn:disabled {
@@ -821,18 +817,21 @@ select {
   justify-content: center;
   gap: 0.45rem;
   min-height: 2.9rem;
-  border: 1px solid #FB651F;
+  border: 1px solid #C2470F;
   border-radius: 0;
   padding: 0.7rem 1rem;
-  background: #FB651F;
+  background: #C2470F;
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .admin-primary:hover,
-.admin-refresh:hover {
-  background: #D94E14;
+.admin-refresh:hover,
+.admin-logout:hover {
+  background: #A63B0A;
+  border-color: #A63B0A;
 }
 
 .admin-header {
