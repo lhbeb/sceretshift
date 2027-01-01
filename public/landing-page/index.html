@@ -94,8 +94,14 @@
         .slider-button:hover {
             background: #f3f4f6;
         }
+        .container {
+            width: 100%;
+            max-width: 1280px !important;
+            margin-inline: auto !important;
+            padding-inline: 24px !important;
+        }
         .apply-button {
-            margin-top: 24px;
+            margin-top: 8px;
             width: auto;
         }
         .apply-btn {
@@ -107,17 +113,18 @@
             flex-shrink: 0;
             white-space: nowrap;
             padding: 0.9rem 1.75rem;
-            background-color: #FB651F;
+            background-color: #C2470F;
             color: #ffffff;
-            border: 1px solid #FB651F;
-            border-radius: 2px;
+            border: 1px solid #C2470F;
+            border-radius: 4px;
             font-size: 0.95rem;
             font-weight: 600;
             letter-spacing: 0.01em;
             cursor: pointer;
             transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
         }
-        .apply-btn::after {
+        .apply-btn::after,
+        .apply-nav-btn::after {
             content: "→";
             display: inline-block;
             font-size: 1.05em;
@@ -125,19 +132,21 @@
             transition: transform 0.18s ease;
         }
         .apply-btn:hover {
-            background-color: #D94E14;
-            border-color: #D94E14;
-            box-shadow: 0 8px 20px rgba(251, 101, 31, 0.24);
+            background-color: #A63B0A;
+            border-color: #A63B0A;
+            box-shadow: 0 8px 20px rgba(194, 71, 15, 0.28);
         }
-        .apply-btn:hover::after {
+        .apply-btn:hover::after,
+        .apply-nav-btn:hover::after {
             transform: translateX(3px);
         }
-        .apply-btn:active {
+        .apply-btn:active,
+        .apply-nav-btn:active {
             transform: translateY(1px);
         }
         .apply-button .apply-btn {
             min-width: 13.5rem;
-            padding: 1rem 2rem;
+            padding: 0.95rem 2rem;
             font-size: 1rem;
         }
         .apply-btn.hidden {
@@ -169,7 +178,7 @@
         .kuickshift-brand:hover { background: transparent; }
         .kuickshift-brand svg { display: none; }
         .kuickshift-brand::after { content: ""; display: block; width: 100%; aspect-ratio: 315.81 / 44.23; background: url('/logo.svg') center / contain no-repeat; }
-        nav button:not(.apply-nav-btn):hover { color: #FB651F !important; }
+        nav button:not(.apply-nav-btn):hover { color: #C2470F !important; }
         .apply-nav-btn {
             display: inline-flex;
             align-items: center;
@@ -178,9 +187,9 @@
             white-space: nowrap;
             margin-left: 0;
             padding: 0.6rem 1.2rem;
-            border: 1px solid #FB651F;
-            border-radius: 2px;
-            background: #FB651F;
+            border: 1px solid #C2470F;
+            border-radius: 4px;
+            background: #C2470F;
             color: #fff !important;
             font-size: 0.875rem;
             font-weight: 600;
@@ -189,8 +198,8 @@
             transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
         }
         .apply-nav-btn:hover {
-            background: #D94E14;
-            border-color: #D94E14;
+            background: #A63B0A;
+            border-color: #A63B0A;
         }
         .bg-green, .bg-red-500, .bg-red-600 { background-color: #FB651F !important; }
         .text-red-500, .text-red-600 { color: #FB651F !important; }
@@ -303,8 +312,16 @@
         /* Three-step apply strip below hero */
         .hero-steps-strip {
             background: #0a0a0a;
-            padding: 48px 24px;
+            padding: 56px 0;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .hero-steps-heading {
+            margin: 0 0 32px;
+            font-size: 28px !important;
+            line-height: 1.2 !important;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
         }
         .hero-steps-grid {
             display: grid;
@@ -325,7 +342,8 @@
             font-size: 13px;
             line-height: 1;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             color: #FB651F;
         }
         .hero-step-title {
@@ -382,14 +400,14 @@
                 position: relative;
                 inset: auto;
                 width: 100%;
-                aspect-ratio: 4 / 3;
+                height: 224px;
                 overflow: hidden;
             }
             .hero-media img {
-                object-position: center 32%;
+                object-position: center 30%;
             }
             .hero-content {
-                padding: 32px 16px 40px;
+                padding: 24px 0 32px;
                 background: #0a0a0a;
             }
             .hero-copy {
@@ -397,22 +415,30 @@
                 gap: 16px;
             }
             .hero-headline {
-                font-size: clamp(36px, 9.2vw, 40px);
-                line-height: 1.12;
+                font-size: clamp(34px, 8.8vw, 40px);
+                line-height: 1.1;
             }
             .hero-subtext {
-                font-size: 18px;
+                font-size: 17px;
+                line-height: 1.45;
             }
             .apply-button {
-                margin-top: 8px;
+                margin-top: 4px;
                 width: 100%;
             }
             .apply-button .apply-btn,
             .apply-btn {
                 width: 100%;
             }
+            .hero-partners {
+                margin-top: 4px;
+            }
             .hero-steps-strip {
-                padding: 32px 16px;
+                padding: 40px 0;
+            }
+            .hero-steps-heading {
+                font-size: 24px !important;
+                margin-bottom: 24px;
             }
             .hero-steps-grid {
                 grid-template-columns: 1fr;
@@ -505,8 +531,8 @@
 
 <body class="__variable_1e4310 __variable_c3aa02 antialiased relative ">
     <div class="sticky top-0 z-50">
-        <nav class="sticky top-0 bg-[0XFF141414] bg-white px-2 border-y border-gray-200">
-            <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-[8px]">
+        <nav class="sticky top-0 bg-white border-y border-gray-200">
+            <div class="container flex flex-wrap items-center justify-between py-3">
                 <button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})" class="kuickshift-brand" aria-label="KuickShift home">
                     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
                         viewBox="0 0 560.46 113.59" style="enable-background:new 0 0 560.46 113.59;" xml:space="preserve" width="144" height="39">
@@ -580,43 +606,46 @@
                             <img src="images/quickshiftHero.jpg" alt="KuickShift driver inside delivery van" loading="eager">
                         </div>
 
-                        <div class="hero-content container mx-auto px-4 md:px-8">
-                            <div class="hero-copy">
-                                <h1 class="hero-headline">Drive and deliver with KuickShift in <span class="city-rotator" id="hero-city-rotator" aria-live="polite"><span class="city-word is-active">New York</span></span></h1>
-                                <p class="hero-subtext">Steady shifts, clear pay and help getting started.</p>
-                                <div class="apply-button" id="hero-apply-anchor">
-                                    <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
-                                </div>
-                                <div class="hero-partners">
-                                    <img src="images/partners.png" alt="Delivery partners">
+                        <div class="hero-content">
+                            <div class="container">
+                                <div class="hero-copy">
+                                    <h1 class="hero-headline">Drive and deliver with KuickShift in <span class="city-rotator" id="hero-city-rotator" aria-live="polite"><span class="city-word is-active">New York</span></span></h1>
+                                    <p class="hero-subtext">Steady shifts, clear pay and help getting started.</p>
+                                    <div class="apply-button" id="hero-apply-anchor">
+                                        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
+                                    </div>
+                                    <div class="hero-partners">
+                                        <img src="images/partners.png" alt="Delivery partners">
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="hero-steps-strip" aria-label="How to apply">
-                        <div class="container mx-auto px-2 md:px-6">
+                    <div class="hero-steps-strip" aria-labelledby="how-to-start-heading">
+                        <div class="container">
+                            <h2 id="how-to-start-heading" class="hero-steps-heading">How to start</h2>
                             <ol class="hero-steps-grid">
                                 <li class="hero-step-item">
-                                    <span class="hero-step-num">01</span>
-                                    <p class="hero-step-title">Enter your details</p>
-                                    <p class="hero-step-desc">Share your name, contact info, and city in under a minute.</p>
+                                    <span class="hero-step-num">Step 1</span>
+                                    <p class="hero-step-title">Apply online</p>
+                                    <p class="hero-step-desc">Tell us your city, license and availability.</p>
                                 </li>
                                 <li class="hero-step-item">
-                                    <span class="hero-step-num">02</span>
-                                    <p class="hero-step-title">Capture your flyer</p>
-                                    <p class="hero-step-desc">Snap clear front and back photos right from your phone camera.</p>
+                                    <span class="hero-step-num">Step 2</span>
+                                    <p class="hero-step-title">Get verified</p>
+                                    <p class="hero-step-desc">We check your documents and reply within 24 hours.</p>
                                 </li>
                                 <li class="hero-step-item">
-                                    <span class="hero-step-num">03</span>
-                                    <p class="hero-step-title">Record a short video</p>
-                                    <p class="hero-step-desc">Send a quick live clip and our local team will follow up.</p>
+                                    <span class="hero-step-num">Step 3</span>
+                                    <p class="hero-step-title">Start driving</p>
+                                    <p class="hero-step-desc">Complete onboarding and choose your first shift.</p>
                                 </li>
                             </ol>
                         </div>
                     </div>
                 </section>
                 <div class="w-full py-16 md:py-20">
-                    <div class="container mx-auto px-4 md:px-8">
+                    <div class="container">
                         <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
                         <p class="section-body mb-12 max-w-2xl text-gray-600">Join a dependable team with the technology, communication, and support that keep every route moving forward.</p>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -645,8 +674,8 @@
                     </div>
                 </div>
                 
-                <section id="about" class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
-                    <div class="container mx-auto">
+                <section id="about" class="py-16 md:py-24 bg-white">
+                    <div class="container">
                         <div class="flex flex-col md:flex-row justify-between items-start mb-8">
                             <div class="mb-4 md:mb-0">
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">A clearer path to your next opportunity</h2>
@@ -670,8 +699,8 @@
                         </div>
                     </div>
                 </section>
-                <section id="services" class="bg-black text-white py-[120px] px-4 md:px-8 lg:px-16">
-                    <div class="container mx-auto">
+                <section id="services" class="bg-black text-white py-16 md:py-24">
+                    <div class="container">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                             <div class="space-y-8">
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">The support behind every successful route</h2>
@@ -751,8 +780,8 @@
                         </div>
                     </div>
                 </section>
-                <section class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
-                    <div class="container mx-auto">
+                <section class="py-16 md:py-24 bg-white">
+                    <div class="container">
                         <div class="flex justify-between items-start mb-8">
                             <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Technology for
                                 efficiency</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
@@ -798,8 +827,8 @@
                             class="apply-btn mt-8 md:hidden">Apply for a job</button>
                     </div>
                 </section>
-                <section class="py-16 px-4 md:px-8 lg:px-16 bg-white">
-                    <div class="container mx-auto">
+                <section class="py-16 md:py-20 bg-white">
+                    <div class="container">
                         <div class="flex justify-between items-start mb-8">
                             <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">Accountable to our
                                 customers</h2><button onclick="window.top.location.href=window.kuickshiftApplicationUrl"
@@ -832,8 +861,8 @@
                             class="apply-btn mt-8 md:hidden">Apply for a job</button>
                     </div>
                 </section>
-                <section class="py-[120px] px-4 md:px-8 lg:px-16 bg-white">
-                    <div class="container mx-auto">
+                <section class="py-16 md:py-24 bg-white">
+                    <div class="container">
                         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">Giving Back</h2>
                         <div class="flex flex-col lg:flex-row gap-8">
                             <div class="lg:w-1/2">
@@ -863,8 +892,8 @@
             </div>
         </div>
     
-        <footer id="contact" class="bg-primary px-[30px] text-primary-foreground py-12">
-            <div class="container mx-auto">
+        <footer id="contact" class="bg-primary text-primary-foreground py-12">
+            <div class="container">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     <!-- Left Column -->
                     <div class="flex flex-col space-y-4">
