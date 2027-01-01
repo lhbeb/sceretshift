@@ -870,32 +870,6 @@ Submission Date: ${new Date().toISOString()}
 
               <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Position</label>
-                  <div className="role-toggle-group" role="radiogroup" aria-label="Driver position">
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={personalInfo.driverRole === 'cdl'}
-                      onClick={() => setPersonalInfo((prev) => ({ ...prev, driverRole: 'cdl' }))}
-                      className={`role-toggle-option ${personalInfo.driverRole === 'cdl' ? 'is-selected' : ''}`}
-                    >
-                      <strong>CDL driver</strong>
-                      <span>Class A or B license</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={personalInfo.driverRole === 'non-cdl'}
-                      onClick={() => setPersonalInfo((prev) => ({ ...prev, driverRole: 'non-cdl' }))}
-                      className={`role-toggle-option ${personalInfo.driverRole === 'non-cdl' ? 'is-selected' : ''}`}
-                    >
-                      <strong>Non-CDL driver</strong>
-                      <span>Valid US driver's license</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
                   <input
                     type="text"
