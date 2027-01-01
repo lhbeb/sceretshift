@@ -1442,12 +1442,7 @@ Submission Date: ${new Date().toISOString()}
                       <span>Hold steady and slowly pan across the landscape</span>
                     )}
                   </div>
-                  <div className="camera-guide-frame is-video">
-                    <span className="camera-guide-corner is-tl" />
-                    <span className="camera-guide-corner is-tr" />
-                    <span className="camera-guide-corner is-bl" />
-                    <span className="camera-guide-corner is-br" />
-                  </div>
+                  <div className={`camera-guide-circle ${isRecording ? 'is-recording' : ''}`} />
                   <div className="camera-guide-tips">
                     {isRecording ? (
                       <span>Pan slowly · Tap Stop Recording to submit</span>
