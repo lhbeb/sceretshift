@@ -646,7 +646,26 @@
             color: #d1d5db;
         }
 
-        /* Trust & Proof: Driver quotes marquee, FAQ, and Final Apply CTA */
+        /* Trust & Proof: Driver quotes marquee, FAQ, Legacy showcase bands, and Final Apply CTA */
+        .showcase-media-card,
+        .giving-back-grid img {
+            border-radius: var(--ks-radius-card);
+        }
+        .giving-back-btn {
+            border: 1px solid var(--ks-border) !important;
+            border-radius: var(--ks-radius-control) !important;
+            color: #111827;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .giving-back-btn:hover {
+            border-color: var(--ks-accent) !important;
+            color: var(--ks-accent);
+        }
+        .accountable-section {
+            background: #F7F6F4;
+            border-top: 1px solid #e6e3de;
+            border-bottom: 1px solid #e6e3de;
+        }
         .driver-quotes-section {
             background: #ffffff;
             padding: 72px 0;
@@ -1482,6 +1501,99 @@
                                     <summary>How soon can I start driving?</summary>
                                     <p class="faq-answer">We review submitted applications within 24 hours. Once verified, most drivers finish onboarding and select their first shift within 2 to 4 business days.</p>
                                 </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="technology" data-reveal class="py-16 md:py-20 bg-white">
+                    <div class="container">
+                        <div class="flex justify-between items-start gap-6 mb-6">
+                            <h2 class="section-heading font-bold leading-tight">Technology for efficiency</h2>
+                            <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn hidden md:block">Apply now</button>
+                        </div>
+                        <p class="section-body mb-10 max-w-3xl text-gray-600">Make your shipping more efficient and your experience simpler, with technology that works for you.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="relative overflow-hidden showcase-media-card" data-reveal-item>
+                                <img alt="Person using computer with map interface" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/monitor1b9ce.jpg">
+                                <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                                    <div>
+                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">13 million</h3>
+                                        <p class="text-xl md:text-2xl">shipments moved annually by our linehaul team</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold mb-2">Easy-to-use shipper tools:</h4>
+                                        <ul class="list-disc list-inside">
+                                            <li>Tracking and shipment management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative overflow-hidden showcase-media-card" data-reveal-item>
+                                <img alt="Hand holding tablet with shipping data" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/monitor2fdc1.jpg">
+                                <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-between text-white">
+                                    <div>
+                                        <h3 class="text-4xl md:text-5xl font-bold mb-2">650 million</h3>
+                                        <p class="text-xl md:text-2xl">linehaul miles run per year</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold mb-2">Data science and machine learning:</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn mt-8 md:hidden">Apply now</button>
+                    </div>
+                </section>
+                <section id="accountability" data-reveal class="py-16 md:py-20 accountable-section">
+                    <div class="container">
+                        <div class="flex justify-between items-start gap-6 mb-6">
+                            <h2 class="section-heading font-bold leading-tight">Accountable to our customers</h2>
+                            <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn hidden md:block">Apply now</button>
+                        </div>
+                        <p class="section-body mb-10 max-w-3xl text-gray-600">Our local reps know your market and your industry. They work with you to deliver services that meet your specific timing and handling needs.</p>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div data-reveal-item>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-5">Our team's commitment...</h3>
+                                <div class="relative overflow-hidden showcase-media-card">
+                                    <img alt="KuickShift trucks on a mountain road" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager16113.jpg">
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
+                                        <blockquote class="text-xl md:text-2xl font-semibold mb-4">"We provide a full-service solution, supporting our customers every step of the way from start to finish in the freight process—no matter the challenge"</blockquote>
+                                        <cite class="text-sm md:text-base">— Mario M.Mason, CEO at KuickShift</cite>
+                                    </div>
+                                </div>
+                            </div>
+                            <div data-reveal-item>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-5">creates value for customers...</h3>
+                                <div class="relative overflow-hidden showcase-media-card">
+                                    <img alt="Logistics manager looking at a map on screen" loading="lazy" width="600" height="400" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/manager3a598.jpg">
+                                    <div class="absolute inset-0 bg-black bg-opacity-50 p-6 flex flex-col justify-end text-white">
+                                        <blockquote class="text-lg md:text-2xl font-semibold mb-4">"Our strength lies in our proactive problem-solving approach. We reached out to our partners, identified key insights from their data, and demonstrated how we could help by putting in the effort upfront."</blockquote>
+                                        <cite class="text-sm md:text-base">— Sharon W. Strausbaugh, CFO</cite>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn mt-8 md:hidden">Apply now</button>
+                    </div>
+                </section>
+                <section id="giving-back" data-reveal class="py-16 md:py-20 bg-white">
+                    <div class="container">
+                        <h2 class="section-heading font-bold mb-6">Giving Back</h2>
+                        <div class="flex flex-col lg:flex-row gap-8">
+                            <div class="lg:w-1/2" data-reveal-item>
+                                <p class="section-body text-gray-600 mb-6">We believe that by joining together, we are able to bring goodness into this world. That's why KuickShift Lines, Inc. strongly supports the spread of food, supplies and resources in many needing countries and communities. While working with several non-profit organizations, we were able to bring help to Ukraine, Ethiopia, Mexico, Africa, Asia, Estonia and Russia. Read about our recent trips on these resources:</p>
+                                <div class="flex flex-wrap gap-4">
+                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">Flame of Fire</button>
+                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">DESTINY CENTER</button>
+                                    <button class="giving-back-btn inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium bg-background px-6 py-2">Act of Love</button>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2" data-reveal-item>
+                                <div class="grid grid-cols-4 gap-4 giving-back-grid">
+                                    <img alt="Employees in front of a truck" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/give33858.jpg">
+                                    <img alt="Market scene with fruits and vegetables" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full" style="color:transparent" src="images/give2411f.jpg">
+                                    <img alt="Employees in front of company logo" loading="lazy" width="300" height="300" decoding="async" data-nimg="1" class="object-cover w-full h-full col-span-2" style="color:transparent" src="images/give166fa.png">
+                                </div>
                             </div>
                         </div>
                     </div>
