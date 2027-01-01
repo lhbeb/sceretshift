@@ -478,6 +478,15 @@ select {
   color: #111827;
 }
 
+.video-camera-mobile-topbar {
+  display: none;
+}
+
+.camera-guide-header span.camera-guide-error {
+  background: rgba(185, 28, 28, 0.9);
+  color: #ffffff;
+}
+
 .camera-viewport {
   position: relative;
   width: min(100%, 21rem);
@@ -646,8 +655,19 @@ select {
   transition: background-color 150ms ease, opacity 150ms ease;
 }
 
+.application-shell .application-form button.camera-capture-btn:hover:not(:disabled),
 .application-shell .camera-capture-btn:hover:not(:disabled) {
   background: #A63B0A;
+}
+
+.application-shell .application-form button.camera-capture-btn.is-recording,
+.application-shell .camera-capture-btn.is-recording {
+  background: #b91c1c;
+}
+
+.application-shell .application-form button.camera-capture-btn.is-recording:hover:not(:disabled),
+.application-shell .camera-capture-btn.is-recording:hover:not(:disabled) {
+  background: #991b1b;
 }
 
 .application-shell .camera-capture-btn:disabled {
@@ -724,7 +744,8 @@ select {
 }
 
 @media (max-width: 768px) {
-  .flyer-camera-panel {
+  .flyer-camera-panel,
+  .video-camera-stage {
     position: fixed;
     inset: 0;
     z-index: 100;
@@ -736,14 +757,27 @@ select {
     border: none;
     border-radius: 0 !important;
     background: #000000;
+    display: flex;
+    flex-direction: column;
   }
 
-  .flyer-camera-topbar {
+  .video-desktop-header,
+  .video-desktop-footer,
+  .video-recording-pill {
+    display: none !important;
+  }
+
+  .flyer-camera-topbar,
+  .video-camera-mobile-topbar {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     padding: calc(14px + env(safe-area-inset-top)) 16px 24px;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
   }
@@ -758,12 +792,13 @@ select {
     color: #ffffff;
     background: rgba(15, 23, 42, 0.65);
     border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 999px !important;
+    border-radius: 9999px !important;
     padding: 0.4rem 0.85rem;
     font-size: 0.82rem;
   }
 
-  .flyer-camera-panel .camera-viewport {
+  .flyer-camera-panel .camera-viewport,
+  .video-camera-stage .camera-viewport {
     width: 100%;
     height: 100%;
     max-width: none;
@@ -774,7 +809,8 @@ select {
     background: #000000;
   }
 
-  .flyer-camera-panel .camera-guide-overlay {
+  .flyer-camera-panel .camera-guide-overlay,
+  .video-camera-stage .camera-guide-overlay {
     padding: calc(68px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
   }
 
@@ -783,7 +819,12 @@ select {
     max-width: 440px;
   }
 
-  .flyer-camera-panel .camera-capture-btn {
+  .video-camera-stage .camera-guide-circle {
+    width: min(68vw, 300px);
+  }
+
+  .flyer-camera-panel .camera-capture-btn,
+  .video-camera-stage .camera-capture-btn {
     min-width: 14rem;
     min-height: 3.35rem;
     font-size: 0.98rem;

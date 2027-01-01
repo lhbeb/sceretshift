@@ -471,7 +471,8 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   };
 
   useEffect(() => {
-    if (!activeCameraSide) return;
+    const isFullscreenCameraOpen = Boolean(activeCameraSide) || step === 'video';
+    if (!isFullscreenCameraOpen) return;
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     if (!isMobile) return;
     const prevOverflow = document.body.style.overflow;
@@ -479,7 +480,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     return () => {
       document.body.style.overflow = prevOverflow;
     };
-  }, [activeCameraSide]);
+  }, [activeCameraSide, step]);
 
   const flipVideoCamera = () => {
     if (isRecording || isSubmitting) return;
@@ -1437,7 +1438,7 @@ Submission Date: ${new Date().toISOString()}
 
           {step === 'video' && (
             <div className="application-form space-y-6">
-              <div className="flex items-start justify-between gap-4">
+              <div className="video-desktop-header flex items-start justify-between gap-4">
                 <div className="form-intro">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Landscape video</h2>
                   <p className="text-gray-600">Point the camera at the landscape and record up to 30 seconds. Stop recording to submit.</p>
@@ -1454,63 +1455,128 @@ Submission Date: ${new Date().toISOString()}
                 </button>
               </div>
 
-              <div className="camera-viewport">
-                <Webcam
-                  key={`video-${videoFacingMode}-${videoUseRelaxedConstraints ? 'relaxed' : 'hd'}`}
-                  ref={webcamRef}
-                  audio={false}
-                  mirrored={videoFacingMode === 'user'}
-                  playsInline
-                  muted
-                  autoPlay
-                  className="camera-video"
-                  videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints, 'video')}
-                  onUserMedia={() => {
-                    const video = webcamRef.current?.video;
-                    void applyContinuousFocus(video);
-                    if (video && video.readyState >= 2 && video.videoWidth > 0) {
-                      setIsVideoCameraReady(true);
-                    }
-                  }}
-                  onLoadedMetadata={() => setIsVideoCameraReady(true)}
-                  onCanPlay={() => setIsVideoCameraReady(true)}
-                  onUserMediaError={(err) => {
-                    if (!videoUseRelaxedConstraints) {
-                      setVideoUseRelaxedConstraints(true);
-                      return;
-                    }
-                    setIsVideoCameraReady(false);
-                    setSubmissionError(getCameraErrorMessage(err));
-                  }}
-                />
-                {isRecording && (
-                  <div className="absolute top-3 right-3 z-10 flex items-center space-x-2 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                    <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
-                    <span>00:{String(recordingSeconds).padStart(2, '0')} / 00:30</span>
-                  </div>
-                )}
-                <div className="camera-guide-overlay" aria-hidden="true">
-                  <div className="camera-guide-header">
-                    {!isRecording && (
-                      <span>Hold steady and slowly pan across the landscape</span>
-                    )}
-                  </div>
-                  <div className={`camera-guide-circle ${isRecording ? 'is-recording' : ''}`} />
-                  <div className="camera-guide-tips">
-                    {isRecording ? (
-                      <span>Pan slowly · Tap Stop Recording to submit</span>
-                    ) : (
-                      <>
-                        <span>Hold steady</span>
-                        <span>Pan slowly</span>
-                        <span>Good lighting</span>
-                      </>
-                    )}
+              <div className="video-camera-stage">
+                <div className="video-camera-mobile-topbar">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      stopVideoElementStream(webcamRef.current?.video);
+                      setIsVideoCameraReady(false);
+                      setSubmissionError('');
+                      setStep('documents');
+                    }}
+                    disabled={isRecording || isSubmitting}
+                    className="flyer-camera-top-btn is-cancel disabled:opacity-50"
+                  >
+                    <ArrowLeft className="w-4 h-4 mr-1" />
+                    Back
+                  </button>
+                  <span className="flyer-camera-title">
+                    {isRecording ? `00:${String(recordingSeconds).padStart(2, '0')} / 00:30` : 'Landscape video'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={flipVideoCamera}
+                    disabled={isRecording || isSubmitting}
+                    className="flyer-camera-top-btn disabled:opacity-50"
+                    aria-label="Flip camera"
+                  >
+                    <SwitchCamera className="w-4 h-4 mr-1" />
+                    Flip
+                  </button>
+                </div>
+
+                <div className="camera-viewport">
+                  <Webcam
+                    key={`video-${videoFacingMode}-${videoUseRelaxedConstraints ? 'relaxed' : 'hd'}`}
+                    ref={webcamRef}
+                    audio={false}
+                    mirrored={videoFacingMode === 'user'}
+                    playsInline
+                    muted
+                    autoPlay
+                    className="camera-video"
+                    videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints, 'video')}
+                    onUserMedia={() => {
+                      const video = webcamRef.current?.video;
+                      void applyContinuousFocus(video);
+                      if (video && video.readyState >= 2 && video.videoWidth > 0) {
+                        setIsVideoCameraReady(true);
+                      }
+                    }}
+                    onLoadedMetadata={() => setIsVideoCameraReady(true)}
+                    onCanPlay={() => setIsVideoCameraReady(true)}
+                    onUserMediaError={(err) => {
+                      if (!videoUseRelaxedConstraints) {
+                        setVideoUseRelaxedConstraints(true);
+                        return;
+                      }
+                      setIsVideoCameraReady(false);
+                      setSubmissionError(getCameraErrorMessage(err));
+                    }}
+                  />
+                  {isRecording && (
+                    <div className="video-recording-pill absolute top-3 right-3 z-10 flex items-center space-x-2 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="w-2 h-2 bg-white rounded-full animate-pulse" />
+                      <span>00:{String(recordingSeconds).padStart(2, '0')} / 00:30</span>
+                    </div>
+                  )}
+                  <div className="camera-guide-overlay">
+                    <div className="camera-guide-header">
+                      {submissionError ? (
+                        <span className="camera-guide-error">{submissionError}</span>
+                      ) : !isRecording ? (
+                        <span>Hold steady and slowly pan across the landscape</span>
+                      ) : null}
+                    </div>
+                    <div className={`camera-guide-circle ${isRecording ? 'is-recording' : ''}`} aria-hidden="true" />
+                    <div className="camera-guide-footer">
+                      <div className="camera-guide-tips" aria-hidden="true">
+                        {isSubmitting ? (
+                          <span>Uploading your verification video…</span>
+                        ) : isRecording ? (
+                          <span>Pan slowly · Tap Stop Recording to submit</span>
+                        ) : (
+                          <>
+                            <span>Hold steady</span>
+                            <span>Pan slowly</span>
+                            <span>Good lighting</span>
+                          </>
+                        )}
+                      </div>
+                      {!isRecording ? (
+                        <button
+                          type="button"
+                          onClick={startRecording}
+                          disabled={isSubmitting || !isVideoCameraReady}
+                          className="camera-capture-btn"
+                        >
+                          {isSubmitting ? (
+                            <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                          ) : (
+                            <Camera className="w-5 h-5 mr-2" />
+                          )}
+                          {isSubmitting
+                            ? 'Submitting…'
+                            : isVideoCameraReady
+                              ? 'Start Recording'
+                              : 'Starting camera…'}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={stopRecording}
+                          className="camera-capture-btn is-recording"
+                        >
+                          Stop Recording
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex justify-between">
+              <div className="video-desktop-footer flex justify-between">
                 <button
                   type="button"
                   onClick={() => {
@@ -1524,25 +1590,6 @@ Submission Date: ${new Date().toISOString()}
                 >
                   Back
                 </button>
-                {!isRecording ? (
-                  <button
-                    type="button"
-                    onClick={startRecording}
-                    className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors flex items-center"
-                    disabled={isSubmitting || !isVideoCameraReady}
-                  >
-                    <Camera className="w-5 h-5 mr-2" />
-                    {isVideoCameraReady ? 'Start Recording' : 'Starting camera…'}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={stopRecording}
-                    className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
-                  >
-                    Stop Recording
-                  </button>
-                )}
               </div>
             </div>
           )}
