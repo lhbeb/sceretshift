@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="preload" as="image" href="images/quickshiftHero.webp">
+    <link rel="preload" as="image" href="images/quickshiftHero.jpg">
     <link rel="preload" as="image" href="images/partners.png">
     <link rel="preload" as="image" href="images/driver1.webp">
     <link rel="preload" as="image" href="images/driver2.webp">
@@ -94,23 +94,68 @@
             background: #f3f4f6;
         }
         .apply-button {
-            margin-top: 20px;
-            width: 50%;
+            margin-top: 24px;
+            width: auto;
         }
         .apply-btn {
-            width: 100%;
-            padding: 16px 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: auto;
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding: 0.9rem 1.75rem;
             background-color: #FB651F;
-            color: white;
-            border: none;
-            border-radius: 1px;
-            font-size: 16px;
-            font-weight: 500;
+            color: #ffffff;
+            border: 1px solid #FB651F;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+        }
+        .apply-btn::after {
+            content: "→";
+            display: inline-block;
+            font-size: 1.05em;
+            line-height: 1;
+            transition: transform 0.18s ease;
         }
         .apply-btn:hover {
             background-color: #D94E14;
+            border-color: #D94E14;
+            box-shadow: 0 8px 20px rgba(251, 101, 31, 0.24);
+        }
+        .apply-btn:hover::after {
+            transform: translateX(3px);
+        }
+        .apply-btn:active {
+            transform: translateY(1px);
+        }
+        .apply-button .apply-btn {
+            min-width: 13.5rem;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+        .apply-btn.hidden {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .apply-btn.md\:block {
+                display: inline-flex;
+            }
+            .apply-btn.md\:hidden {
+                display: none;
+            }
+        }
+        @media (max-width: 640px) {
+            .apply-button,
+            .apply-button .apply-btn,
+            .apply-btn.md\:hidden {
+                width: 100%;
+            }
         }
         .kuickshift-brand {
             display: inline-flex;
@@ -127,18 +172,25 @@
         .apply-nav-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
             white-space: nowrap;
             margin-left: 0;
-            padding: 0.65rem 1.1rem;
-            border: 0;
-            border-radius: 0;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #FB651F;
+            border-radius: 2px;
             background: #FB651F;
             color: #fff !important;
             font-size: 0.875rem;
             font-weight: 600;
+            letter-spacing: 0.01em;
             cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
         }
-        .apply-nav-btn:hover { background: #D94E14; }
+        .apply-nav-btn:hover {
+            background: #D94E14;
+            border-color: #D94E14;
+        }
         .bg-green, .bg-red-500, .bg-red-600 { background-color: #FB651F !important; }
         .text-red-500, .text-red-600 { color: #FB651F !important; }
         .hover\\:bg-destructive\\/90:hover, .hover\\:bg-red-700:hover { background-color: #D94E14 !important; }
@@ -147,29 +199,11 @@
         .hero-video-container {
             position: relative;
             width: 100%;
-            height: 200px;
-            min-height: 500px;
+            min-height: 600px;
+            padding: 4.5rem 0;
+            display: flex;
+            align-items: center;
             overflow: hidden;
-        }
-        
-        .hero-video-wrapper {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            overflow: hidden;
-        }
-        
-        .hero-video-wrapper iframe {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 177.77777778%; /* 16:9 Aspect Ratio */
-            height: 177.77777778%;
-            transform: translate(-50%, -50%) scale(1.5);
-            pointer-events: none;
         }
         
         .hero-fallback {
@@ -185,6 +219,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 22%;
         }
         
         .hero-overlay {
@@ -193,7 +228,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.22) 100%);
             z-index: 2;
         }
         
@@ -335,20 +370,9 @@
             <div class="flex flex-col    bg-[0XFF141414] ">
                 <section id="home" class="bg-black text-white relative">
                     <div class="hero-video-container">
-                        <!-- Fallback image (always present) -->
+                        <!-- Hero background image -->
                         <div class="hero-fallback">
-                            <img src="images/quickshiftHero.webp" alt="KuickShift Transportation" loading="eager">
-                        </div>
-                        
-                        <!-- Video wrapper (hidden on mobile) -->
-                        <div class="hero-video-wrapper">
-                            <iframe 
-                                src="https://player.vimeo.com/video/1075918988?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&playsinline=1" 
-                                frameborder="0" 
-                                allow="autoplay; fullscreen; picture-in-picture" 
-                                title="KuickShift Transportation"
-                                loading="lazy">
-                            </iframe>
+                            <img src="images/quickshiftHero.jpg" alt="KuickShift Transportation" loading="eager">
                         </div>
                         
                         <!-- Overlay for better text readability -->
@@ -709,16 +733,6 @@
  
 </body>
 </html>
-
-<script>
-    // Update the script to load on all devices
-    document.addEventListener('DOMContentLoaded', function() {
-        const script = document.createElement('script');
-        script.src = 'https://player.vimeo.com/api/player.js';
-        script.async = true;
-        document.body.appendChild(script);
-    });
-</script>
 
 <script>
     // Add this to your existing script section
