@@ -381,6 +381,115 @@
             line-height: 1.4 !important;
         }
 
+        /* Trust & Proof: Driver quotes and FAQ */
+        .driver-quotes-section {
+            background: #f7f8fa;
+            padding: 80px 0;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .driver-quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .driver-quote-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            background: #ffffff;
+            border: 1px solid #e2e7ee;
+            border-top: 3px solid #C2470F;
+            padding: 24px;
+        }
+        .driver-quote-text {
+            margin: 0;
+            font-size: 18px !important;
+            line-height: 1.55 !important;
+            color: #111827;
+            font-weight: 400;
+        }
+        .driver-quote-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .driver-quote-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+            font-style: normal;
+        }
+        .driver-quote-role {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .faq-section {
+            background: #ffffff;
+            padding: 80px 0;
+        }
+        .faq-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            gap: 48px;
+            align-items: start;
+        }
+        .faq-list {
+            border-top: 1px solid #e2e7ee;
+        }
+        .faq-item {
+            border-bottom: 1px solid #e2e7ee;
+        }
+        .faq-item summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            cursor: pointer;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary::after {
+            content: "+";
+            flex-shrink: 0;
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1;
+            color: #C2470F;
+        }
+        .faq-item[open] summary::after {
+            content: "−";
+        }
+        .faq-answer {
+            margin: 0;
+            padding: 0 0 20px;
+            font-size: 16px !important;
+            line-height: 1.6 !important;
+            color: #4b5563;
+        }
+        .footer-contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-contact-link {
+            color: inherit;
+            text-decoration: none;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .footer-contact-link:hover {
+            text-decoration: underline;
+        }
+
         /* Sticky bottom mobile Apply Now bar */
         .mobile-apply-bar {
             display: none;
@@ -450,6 +559,15 @@
             main section h2,
             .section-heading {
                 font-size: 28px !important;
+            }
+            .driver-quotes-section,
+            .faq-section {
+                padding: 56px 0;
+            }
+            .driver-quotes-grid,
+            .faq-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
             }
             .mobile-apply-bar {
                 display: flex;
@@ -889,6 +1007,66 @@
                         </div>
                     </div>
                 </section>
+                <section id="drivers" class="driver-quotes-section">
+                    <div class="container">
+                        <h2 class="section-heading font-bold mb-4">What drivers say</h2>
+                        <p class="section-body max-w-2xl text-gray-600">Straightforward feedback from drivers running steady local and regional routes with KuickShift.</p>
+                        <div class="driver-quotes-grid">
+                            <figure class="driver-quote-card">
+                                <blockquote class="driver-quote-text">"Dispatch actually picks up when a dock runs behind, and my direct deposit hits every Friday without surprises."</blockquote>
+                                <figcaption class="driver-quote-meta">
+                                    <cite class="driver-quote-name">Marcus T.</cite>
+                                    <span class="driver-quote-role">Class D Driver · Dallas, TX</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="driver-quote-card">
+                                <blockquote class="driver-quote-text">"Seeing my schedule a week ahead makes a huge difference. I know my routes and can plan time with my family."</blockquote>
+                                <figcaption class="driver-quote-meta">
+                                    <cite class="driver-quote-name">Elena R.</cite>
+                                    <span class="driver-quote-role">CDL Driver · Phoenix, AZ</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="driver-quote-card">
+                                <blockquote class="driver-quote-text">"I applied from my phone in five minutes, got verified the next morning, and took my first shift the same week."</blockquote>
+                                <figcaption class="driver-quote-meta">
+                                    <cite class="driver-quote-name">Derrick H.</cite>
+                                    <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+                <section id="faq" class="faq-section">
+                    <div class="container">
+                        <div class="faq-layout">
+                            <div class="space-y-6">
+                                <h2 class="section-heading font-bold">Common questions</h2>
+                                <p class="section-body text-gray-600">Clear answers on pay, vehicles, documents and how quickly you can get on the road.</p>
+                                <div>
+                                    <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
+                                </div>
+                            </div>
+                            <div class="faq-list">
+                                <details class="faq-item" open>
+                                    <summary>When is pay day?</summary>
+                                    <p class="faq-answer">Drivers are paid weekly every Friday by direct deposit, with a clear breakdown of completed shifts before payout.</p>
+                                </details>
+                                <details class="faq-item">
+                                    <summary>Do I need my own vehicle?</summary>
+                                    <p class="faq-answer">No. Most local and regional routes use company-maintained vans or box trucks. If you operate your own commercial vehicle, let our team know during onboarding.</p>
+                                </details>
+                                <details class="faq-item">
+                                    <summary>What documents do I need to apply?</summary>
+                                    <p class="faq-answer">Have your valid driver's license (CDL or Class D), the front and back of your KuickShift flyer, and your smartphone camera ready for a short live verification clip.</p>
+                                </details>
+                                <details class="faq-item">
+                                    <summary>How soon can I start driving?</summary>
+                                    <p class="faq-answer">We review submitted applications within 24 hours. Once verified, most drivers finish onboarding and select their first shift within 2 to 4 business days.</p>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     
@@ -950,16 +1128,18 @@
                         <a href="#home" class="text-sm hover:underline">Home</a>
                         <a href="#about" class="text-sm hover:underline">About</a>
                         <a href="#services" class="text-sm hover:underline">Services</a>
+                        <a href="#drivers" class="text-sm hover:underline">Driver Stories</a>
+                        <a href="#faq" class="text-sm hover:underline">FAQ</a>
                         <a href="#contact" class="text-sm hover:underline">Contact</a>
-                        <a href="mailto:info@kuickshift.com" class="text-sm hover:underline">Contact Us</a>
                     </div>
 
                     <!-- Right Column -->
-                    <div class="flex flex-col space-y-2">
-                        <p class="text-sm">904 W 30 1/2 St Austin, TX</p>
-                        <p class="text-sm">78705 United States</p>
-                        <p class="text-sm">Email: info@kuickshift.com</p>
-                        <p class="text-sm">Phone: (555) 123-4567</p>
+                    <div class="footer-contact-list">
+                        <h3 class="text-lg font-semibold">Driver Support & Office</h3>
+                        <a href="tel:+15125550194" class="footer-contact-link">Phone: (512) 555-0194</a>
+                        <a href="mailto:info@kuickshift.com" class="footer-contact-link">Email: info@kuickshift.com</a>
+                        <p class="text-sm">Hours: Mon–Sat, 7:00 AM – 7:00 PM CT</p>
+                        <p class="text-sm">904 W 30 1/2 St, Austin, TX 78705, United States</p>
                     </div>
                 </div>
 
