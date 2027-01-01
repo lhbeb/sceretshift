@@ -20,6 +20,13 @@
         window.kuickshiftApplicationUrl = new URLSearchParams(window.location.search).get('applicationUrl') || '/apply';
     </script>
     <style>
+        :root {
+            --ks-radius-control: 6px;
+            --ks-radius-card: 8px;
+            --ks-border: #e2e7ee;
+            --ks-accent: #C2470F;
+            --ks-accent-hover: #A63B0A;
+        }
         * {
             font-family: "DM Sans", sans-serif;
             font-optical-sizing: auto;
@@ -111,10 +118,10 @@
             flex-shrink: 0;
             white-space: nowrap;
             padding: 0.9rem 1.75rem;
-            background-color: #C2470F;
+            background-color: var(--ks-accent);
             color: #ffffff;
-            border: 1px solid #C2470F;
-            border-radius: 4px;
+            border: 1px solid var(--ks-accent);
+            border-radius: var(--ks-radius-control);
             font-size: 0.95rem;
             font-weight: 600;
             letter-spacing: 0.01em;
@@ -129,8 +136,8 @@
             line-height: 1;
         }
         .apply-btn:hover {
-            background-color: #A63B0A;
-            border-color: #A63B0A;
+            background-color: var(--ks-accent-hover);
+            border-color: var(--ks-accent-hover);
         }
         .apply-button .apply-btn {
             min-width: 13.5rem;
@@ -166,7 +173,8 @@
         .kuickshift-brand:hover { background: transparent; }
         .kuickshift-brand svg { display: none; }
         .kuickshift-brand::after { content: ""; display: block; width: 100%; aspect-ratio: 315.81 / 44.23; background: url('/logo.svg') center / contain no-repeat; }
-        nav button:not(.apply-nav-btn):hover { color: #C2470F !important; }
+        nav { border-color: var(--ks-border) !important; }
+        nav button:not(.apply-nav-btn):hover { color: var(--ks-accent) !important; }
         .apply-nav-btn {
             display: inline-flex;
             align-items: center;
@@ -175,9 +183,9 @@
             white-space: nowrap;
             margin-left: 0;
             padding: 0.6rem 1.2rem;
-            border: 1px solid #C2470F;
-            border-radius: 4px;
-            background: #C2470F;
+            border: 1px solid var(--ks-accent);
+            border-radius: var(--ks-radius-control);
+            background: var(--ks-accent);
             color: #fff !important;
             font-size: 0.875rem;
             font-weight: 600;
@@ -186,8 +194,8 @@
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
         .apply-nav-btn:hover {
-            background: #A63B0A;
-            border-color: #A63B0A;
+            background: var(--ks-accent-hover);
+            border-color: var(--ks-accent-hover);
         }
         .bg-green, .bg-red-500, .bg-red-600 { background-color: #FB651F !important; }
         .text-red-500, .text-red-600 { color: #FB651F !important; }
@@ -386,12 +394,29 @@
             line-height: 1.4 !important;
         }
 
+        /* Unified corners and borders on landing media cards and secondary buttons */
+        .grid img.aspect-\[5\/6\],
+        .relative.overflow-hidden,
+        section .grid.grid-cols-4 img {
+            border-radius: var(--ks-radius-card);
+        }
+        section .border-2.border-black {
+            border: 1px solid var(--ks-border) !important;
+            border-radius: var(--ks-radius-control) !important;
+            color: #111827;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        section .border-2.border-black:hover {
+            border-color: var(--ks-accent) !important;
+            color: var(--ks-accent);
+        }
+
         /* Trust & Proof: Driver quotes and FAQ */
         .driver-quotes-section {
             background: #f7f8fa;
             padding: 80px 0;
-            border-top: 1px solid #e5e7eb;
-            border-bottom: 1px solid #e5e7eb;
+            border-top: 1px solid var(--ks-border);
+            border-bottom: 1px solid var(--ks-border);
         }
         .driver-quotes-grid {
             display: grid;
@@ -405,8 +430,9 @@
             justify-content: space-between;
             gap: 24px;
             background: #ffffff;
-            border: 1px solid #e2e7ee;
-            border-top: 3px solid #C2470F;
+            border: 1px solid var(--ks-border);
+            border-top: 3px solid var(--ks-accent);
+            border-radius: var(--ks-radius-card);
             padding: 24px;
         }
         .driver-quote-text {

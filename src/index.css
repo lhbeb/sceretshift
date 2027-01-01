@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 :root {
+  --ks-radius-control: 6px;
+  --ks-radius-card: 8px;
+  --ks-border: #e2e7ee;
+  --ks-accent: #C2470F;
+  --ks-accent-hover: #A63B0A;
   font-family: "DM Sans", system-ui, sans-serif;
   color: #111827;
   background: #fff;
@@ -66,14 +71,17 @@ select {
     #f7f8fa;
 }
 
-/* KuickShift uses crisp, architectural edges instead of pill-shaped controls. */
+/* Consistent KuickShift corner radii across controls (6px) and cards (8px). */
 .application-shell .rounded-lg,
 .application-shell .rounded-xl,
-.application-shell .application-card,
 .application-shell .application-form input,
 .application-shell .application-form select,
 .application-shell .application-form button {
-  border-radius: 0 !important;
+  border-radius: var(--ks-radius-control) !important;
+}
+
+.application-shell .application-card {
+  border-radius: var(--ks-radius-card) !important;
 }
 
 .application-shell .application-step-marker {
@@ -81,9 +89,9 @@ select {
 }
 
 .application-card {
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 1.25rem;
-  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.06);
 }
 
 .application-form {
@@ -188,12 +196,12 @@ select {
 .application-form input,
 .application-form select {
   min-height: 3.35rem;
-  border-color: #d8dee8;
-  border-radius: 0.8rem;
+  border-color: var(--ks-border);
+  border-radius: var(--ks-radius-control);
   background: #fbfcfe;
   color: #102a4c;
   font-size: 0.98rem;
-  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
 .application-form input::placeholder {
@@ -202,23 +210,23 @@ select {
 
 .application-form input:focus,
 .application-form select:focus {
-  border-color: #FB651F;
+  border-color: var(--ks-accent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(251, 101, 31, 0.12);
+  box-shadow: 0 0 0 3px rgba(194, 71, 15, 0.12);
   outline: none;
 }
 
 .application-form button[type="submit"] {
   min-height: 3.35rem;
-  border-radius: 0.8rem;
-  background: #C2470F !important;
+  border-radius: var(--ks-radius-control);
+  background: var(--ks-accent) !important;
   font-weight: 700;
   letter-spacing: 0.01em;
   transition: background-color 150ms ease;
 }
 
 .application-form button[type="submit"]:hover {
-  background: #A63B0A !important;
+  background: var(--ks-accent-hover) !important;
 }
 
 .draft-status {
@@ -228,7 +236,9 @@ select {
 
 .form-error {
   margin: 0 0 1.25rem;
-  border-left: 3px solid #FB651F;
+  border: 1px solid var(--ks-border);
+  border-left: 3px solid var(--ks-accent);
+  border-radius: var(--ks-radius-control);
   background: #fff4ef;
   color: #8a3216;
   padding: 0.75rem 1rem;
@@ -242,7 +252,8 @@ select {
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding: 0.65rem 0.85rem;
-  border: 1px dashed #94a3b8;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--ks-radius-card);
   background: #f8fafc;
 }
 
@@ -250,6 +261,7 @@ select {
   background: #0f172a;
   color: #fff;
   padding: 0.2rem 0.45rem;
+  border-radius: var(--ks-radius-control);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -262,7 +274,8 @@ select {
 }
 
 .dev-toolbar-btn {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-control);
   background: #fff;
   color: #1e293b;
   padding: 0.3rem 0.6rem;
@@ -273,9 +286,9 @@ select {
 
 .dev-toolbar-btn:hover,
 .dev-toolbar-btn.is-active {
-  border-color: #FB651F;
+  border-color: var(--ks-accent);
   background: #fff4ef;
-  color: #c2410c;
+  color: var(--ks-accent);
 }
 
 .field-error {
@@ -294,9 +307,10 @@ select {
   margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid #d8dee8;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
   background: #fff;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
   max-height: 16rem;
   overflow-y: auto;
 }
@@ -334,21 +348,18 @@ select {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 1px dashed #c7d1df;
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--ks-radius-card);
   background: #fbfcfe;
   padding: 1.25rem;
   text-align: center;
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .upload-card:hover,
 .upload-card:focus-within {
-  border-color: #FB651F;
+  border-color: var(--ks-accent);
   background: #fff9f6;
-}
-
-.upload-card:active {
-  transform: translateY(1px);
 }
 
 .upload-card-icon {
@@ -373,7 +384,8 @@ select {
 }
 
 .flyer-camera-panel {
-  border: 1px solid #d8dee8;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
   background: #fbfcfe;
   padding: 1rem;
 }
@@ -385,6 +397,7 @@ select {
   aspect-ratio: 9 / 16;
   margin: 0 auto;
   overflow: hidden;
+  border-radius: var(--ks-radius-card);
   background: #111827;
 }
 
@@ -559,8 +572,9 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border: 1px solid #d8dee8;
-  border-left: 3px solid #FB651F;
+  border: 1px solid var(--ks-border);
+  border-left: 3px solid var(--ks-accent);
+  border-radius: var(--ks-radius-card);
   background: #fff;
   padding: 0.9rem 1rem;
 }
@@ -579,6 +593,7 @@ select {
   width: 2rem;
   height: 2rem;
   flex: 0 0 2rem;
+  border-radius: var(--ks-radius-control);
   background: #102a4c;
   color: #fff;
 }
@@ -592,7 +607,8 @@ select {
 .captured-action-btn {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #d8dee8;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-control);
   background: #fbfcfe;
   color: #102a4c;
   padding: 0.45rem 0.8rem;
@@ -603,9 +619,9 @@ select {
 }
 
 .captured-action-btn:hover {
-  border-color: #FB651F;
+  border-color: var(--ks-accent);
   background: #fff;
-  color: #FB651F;
+  color: var(--ks-accent);
 }
 
 .captured-preview {
@@ -613,6 +629,7 @@ select {
   width: min(100%, 16rem);
   aspect-ratio: 9 / 16;
   margin: 0 auto;
+  border-radius: var(--ks-radius-card);
   object-fit: cover;
   background: #111827;
 }
@@ -775,7 +792,8 @@ select {
   margin: auto;
   min-height: auto;
   padding: 2rem;
-  border: 1px solid #dce2ea;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
   background: #fff;
 }
 
@@ -801,8 +819,8 @@ select {
 .detail-grid select,
 .note-form textarea {
   min-height: 2.9rem;
-  border: 1px solid #d8dee8;
-  border-radius: 0;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-control);
   background: #fff;
   padding: 0.7rem 0.8rem;
   color: #102a4c;
@@ -817,10 +835,10 @@ select {
   justify-content: center;
   gap: 0.45rem;
   min-height: 2.9rem;
-  border: 1px solid #C2470F;
-  border-radius: 0;
+  border: 1px solid var(--ks-accent);
+  border-radius: var(--ks-radius-control);
   padding: 0.7rem 1rem;
-  background: #C2470F;
+  background: var(--ks-accent);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -830,8 +848,8 @@ select {
 .admin-primary:hover,
 .admin-refresh:hover,
 .admin-logout:hover {
-  background: #A63B0A;
-  border-color: #A63B0A;
+  background: var(--ks-accent-hover);
+  border-color: var(--ks-accent-hover);
 }
 
 .admin-header {
@@ -839,7 +857,7 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid #dce2ea;
+  border-bottom: 1px solid var(--ks-border);
   background: #fff;
   padding: 1rem clamp(1rem, 4vw, 3rem);
 }
@@ -896,7 +914,8 @@ select {
   flex: 1;
   align-items: center;
   gap: 0.6rem;
-  border: 1px solid #d8dee8;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-control);
   background: #fff;
   padding-left: 0.8rem;
   color: #7e8da1;
@@ -924,8 +943,8 @@ select {
   align-items: center;
   gap: 1rem;
   width: 100%;
-  border: 1px solid #dce2ea;
-  border-radius: 0;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
   background: #fff;
   padding: 1rem;
   color: #102a4c;
@@ -935,7 +954,7 @@ select {
 
 .application-row:hover,
 .application-row.is-selected {
-  border-color: #FB651F;
+  border-color: var(--ks-accent);
 }
 
 .application-row span:first-child {
@@ -951,6 +970,7 @@ select {
 
 .status {
   padding: 0.35rem 0.55rem;
+  border-radius: var(--ks-radius-control);
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: capitalize;
@@ -965,7 +985,8 @@ select {
   position: sticky;
   top: 1rem;
   width: min(100%, 25rem);
-  border: 1px solid #dce2ea;
+  border: 1px solid var(--ks-border);
+  border-radius: var(--ks-radius-card);
   background: #fff;
   padding: 1.25rem;
 }
