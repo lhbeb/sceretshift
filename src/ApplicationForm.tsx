@@ -5,8 +5,9 @@ import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { ADMIN_SESSION_KEY, isAdminLoggedIn } from './lib/adminSession';
 import { searchUSAddresses, type AddressSuggestion } from './lib/addressLookup';
 import {
+  applyContinuousFocus,
   buildCameraConstraints,
-  capturePortraitFrame,
+  captureHighQualityPhoto,
   dataUrlToFile,
   getCameraErrorMessage,
   isCameraEnvironmentSupported,
@@ -148,6 +149,7 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
   const [paperFolder, setPaperFolder] = useState<string | null>(null);
   const [activeCameraSide, setActiveCameraSide] = useState<'front' | 'back' | null>(null);
   const [isPhotoCameraReady, setIsPhotoCameraReady] = useState(false);
+  const [isCapturingPhoto, setIsCapturingPhoto] = useState(false);
   const [photoFacingMode, setPhotoFacingMode] = useState<CameraFacingMode>('environment');
   const [photoUseRelaxedConstraints, setPhotoUseRelaxedConstraints] = useState(false);
   const [videoFacingMode, setVideoFacingMode] = useState<CameraFacingMode>('user');
@@ -468,6 +470,17 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     setPhotoFacingMode((current) => (current === 'environment' ? 'user' : 'environment'));
   };
 
+  useEffect(() => {
+    if (!activeCameraSide) return;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (!isMobile) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeCameraSide]);
+
   const flipVideoCamera = () => {
     if (isRecording || isSubmitting) return;
     stopVideoElementStream(webcamRef.current?.video);
@@ -477,26 +490,43 @@ export default function ApplicationForm({ onBackToHome }: ApplicationFormProps) 
     setVideoFacingMode((current) => (current === 'environment' ? 'user' : 'environment'));
   };
 
-  const captureFlyerPhoto = () => {
-    if (!activeCameraSide) return;
-    const screenshot =
-      capturePortraitFrame(photoWebcamRef.current?.video) ||
-      photoWebcamRef.current?.getScreenshot();
-    if (!screenshot) {
-      setSubmissionError('Camera is not ready yet. Wait a second for the image to appear and try again.');
-      return;
+  const captureFlyerPhoto = async () => {
+    if (!activeCameraSide || isCapturingPhoto) return;
+    setIsCapturingPhoto(true);
+    try {
+      const filename = activeCameraSide === 'front' ? 'paper_front.jpg' : 'paper_back.jpg';
+      const result = await captureHighQualityPhoto(photoWebcamRef.current?.video, filename);
+      if (result) {
+        if (activeCameraSide === 'front') {
+          setFrontId(result.file);
+          setFrontPreview(result.previewUrl);
+        } else {
+          setBackId(result.file);
+          setBackPreview(result.previewUrl);
+        }
+        setSubmissionError('');
+        closePhotoCamera();
+        return;
+      }
+
+      const fallbackScreenshot = photoWebcamRef.current?.getScreenshot();
+      if (!fallbackScreenshot) {
+        setSubmissionError('Camera is not ready yet. Wait a second for the image to appear and try again.');
+        return;
+      }
+      const fallbackFile = dataUrlToFile(fallbackScreenshot, filename);
+      if (activeCameraSide === 'front') {
+        setFrontId(fallbackFile);
+        setFrontPreview(fallbackScreenshot);
+      } else {
+        setBackId(fallbackFile);
+        setBackPreview(fallbackScreenshot);
+      }
+      setSubmissionError('');
+      closePhotoCamera();
+    } finally {
+      setIsCapturingPhoto(false);
     }
-    const filename = activeCameraSide === 'front' ? 'paper_front.jpg' : 'paper_back.jpg';
-    const capturedFile = dataUrlToFile(screenshot, filename);
-    if (activeCameraSide === 'front') {
-      setFrontId(capturedFile);
-      setFrontPreview(screenshot);
-    } else {
-      setBackId(capturedFile);
-      setBackPreview(screenshot);
-    }
-    setSubmissionError('');
-    closePhotoCamera();
   };
 
   const handleDocumentsSubmit = async (e: React.FormEvent) => {
@@ -1141,16 +1171,16 @@ Submission Date: ${new Date().toISOString()}
               </div>
 
               {activeCameraSide && (
-                <div className="flyer-camera-panel space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-[#183b66]">
+                <div className="flyer-camera-panel" role="dialog" aria-modal="true" aria-label={`Live camera for ${activeCameraSide} of flyer`}>
+                  <div className="flyer-camera-topbar">
+                    <span className="flyer-camera-title">
                       Live camera — {activeCameraSide === 'front' ? 'Front of flyer' : 'Back of flyer'}
                     </span>
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={flipPhotoCamera}
-                        className="inline-flex items-center text-xs font-semibold text-[#183b66] hover:text-[#FB651F]"
+                        className="flyer-camera-top-btn"
                         aria-label="Flip camera"
                       >
                         <SwitchCamera className="w-4 h-4 mr-1" />
@@ -1159,7 +1189,7 @@ Submission Date: ${new Date().toISOString()}
                       <button
                         type="button"
                         onClick={closePhotoCamera}
-                        className="text-sm font-semibold text-gray-600 hover:text-gray-900"
+                        className="flyer-camera-top-btn is-cancel"
                       >
                         Cancel
                       </button>
@@ -1167,18 +1197,19 @@ Submission Date: ${new Date().toISOString()}
                   </div>
                   <div className="camera-viewport">
                     <Webcam
-                      key={`photo-${photoFacingMode}-${photoUseRelaxedConstraints ? 'relaxed' : 'hd'}`}
+                      key={`photo-${photoFacingMode}-${photoUseRelaxedConstraints ? 'relaxed' : 'uhd'}`}
                       ref={photoWebcamRef}
                       audio={false}
                       playsInline
                       muted
                       autoPlay
                       screenshotFormat="image/jpeg"
-                      screenshotQuality={0.9}
+                      screenshotQuality={0.96}
                       className="camera-video"
-                      videoConstraints={buildCameraConstraints(photoFacingMode, photoUseRelaxedConstraints)}
+                      videoConstraints={buildCameraConstraints(photoFacingMode, photoUseRelaxedConstraints, 'photo')}
                       onUserMedia={() => {
                         const video = photoWebcamRef.current?.video;
+                        void applyContinuousFocus(video);
                         if (video && video.readyState >= 2 && video.videoWidth > 0) {
                           setIsPhotoCameraReady(true);
                         }
@@ -1215,13 +1246,15 @@ Submission Date: ${new Date().toISOString()}
                         <button
                           type="button"
                           onClick={captureFlyerPhoto}
-                          disabled={!isPhotoCameraReady}
+                          disabled={!isPhotoCameraReady || isCapturingPhoto}
                           className="camera-capture-btn"
                         >
                           <Camera className="w-5 h-5 mr-2" />
-                          {isPhotoCameraReady
-                            ? `Capture ${activeCameraSide === 'front' ? 'front' : 'back'} photo`
-                            : 'Starting camera…'}
+                          {isCapturingPhoto
+                            ? 'Capturing…'
+                            : isPhotoCameraReady
+                              ? `Capture ${activeCameraSide === 'front' ? 'front' : 'back'} photo`
+                              : 'Starting camera…'}
                         </button>
                       </div>
                     </div>
@@ -1432,9 +1465,10 @@ Submission Date: ${new Date().toISOString()}
                   muted
                   autoPlay
                   className="camera-video"
-                  videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints)}
+                  videoConstraints={buildCameraConstraints(videoFacingMode, videoUseRelaxedConstraints, 'video')}
                   onUserMedia={() => {
                     const video = webcamRef.current?.video;
+                    void applyContinuousFocus(video);
                     if (video && video.readyState >= 2 && video.videoWidth > 0) {
                       setIsVideoCameraReady(true);
                     }

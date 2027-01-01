@@ -1,20 +1,48 @@
 export type CameraFacingMode = 'environment' | 'user';
+export type CameraCaptureMode = 'photo' | 'video';
 
 export function buildCameraConstraints(
   facingMode: CameraFacingMode,
   relaxed = false,
+  mode: CameraCaptureMode = 'video',
 ): MediaTrackConstraints {
   if (relaxed) {
     return { facingMode: { ideal: facingMode } };
   }
   // Mobile sensors are natively landscape and rotated by the OS. Avoid strict
   // portrait width/height or aspectRatio constraints that trigger OverconstrainedError
-  // on older iOS Safari and Android devices; crop/frame in CSS and canvas instead.
+  // on older iOS Safari and Android devices; use `ideal` so the browser negotiates
+  // the highest native resolution supported by the camera sensor.
+  if (mode === 'photo') {
+    return {
+      facingMode: { ideal: facingMode },
+      width: { ideal: 4096 },
+      height: { ideal: 2160 },
+    };
+  }
   return {
     facingMode: { ideal: facingMode },
-    width: { ideal: 1280 },
-    height: { ideal: 720 },
+    width: { ideal: 1920 },
+    height: { ideal: 1080 },
   };
+}
+
+export async function applyContinuousFocus(video: HTMLVideoElement | null | undefined) {
+  const stream = video?.srcObject as MediaStream | null | undefined;
+  const track = stream?.getVideoTracks()?.[0];
+  if (!track || typeof track.getCapabilities !== 'function' || typeof track.applyConstraints !== 'function') {
+    return;
+  }
+  try {
+    const capabilities = track.getCapabilities() as MediaTrackCapabilities & { focusMode?: string[] };
+    if (Array.isArray(capabilities.focusMode) && capabilities.focusMode.includes('continuous')) {
+      await track.applyConstraints({
+        advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet],
+      });
+    }
+  } catch {
+    // Ignore devices that reject advanced focus constraints
+  }
 }
 
 export function stopVideoElementStream(video: HTMLVideoElement | null | undefined) {
@@ -112,38 +140,101 @@ export function normalizeVideoMetadata(rawMimeType: string | undefined): {
   return { mimeType: 'video/mp4', extension: 'mp4' };
 }
 
-export function capturePortraitFrame(video: HTMLVideoElement | null | undefined): string | null {
+interface ImageCaptureLike {
+  takePhoto(photoSettings?: { imageWidth?: number; imageHeight?: number }): Promise<Blob>;
+  getPhotoCapabilities?: () => Promise<{
+    imageWidth?: { max?: number };
+    imageHeight?: { max?: number };
+  }>;
+}
+
+type ImageCaptureConstructor = new (track: MediaStreamTrack) => ImageCaptureLike;
+
+export async function captureHighQualityPhoto(
+  video: HTMLVideoElement | null | undefined,
+  filename: string,
+): Promise<{ file: File; previewUrl: string } | null> {
   if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
     return null;
   }
 
-  const targetWidth = 720;
-  const targetHeight = 1280;
-  const targetRatio = targetWidth / targetHeight;
-  const sourceWidth = video.videoWidth;
-  const sourceHeight = video.videoHeight;
-  const sourceRatio = sourceWidth / sourceHeight;
+  // 1. Prefer the hardware still-photo pipeline (ImageCapture.takePhoto) when
+  // supported (Android Chrome / Chromium) for true full-sensor resolution + HDR.
+  const stream = video.srcObject as MediaStream | null | undefined;
+  const track = stream?.getVideoTracks()?.[0];
+  const ImageCaptureCtor = (window as unknown as { ImageCapture?: ImageCaptureConstructor }).ImageCapture;
 
-  let sx = 0;
-  let sy = 0;
-  let sw = sourceWidth;
-  let sh = sourceHeight;
-
-  if (sourceRatio > targetRatio) {
-    sw = sourceHeight * targetRatio;
-    sx = (sourceWidth - sw) / 2;
-  } else if (sourceRatio < targetRatio) {
-    sh = sourceWidth / targetRatio;
-    sy = (sourceHeight - sh) / 2;
+  if (track && track.readyState === 'live' && typeof ImageCaptureCtor === 'function') {
+    try {
+      const imageCapture = new ImageCaptureCtor(track);
+      let settings: { imageWidth?: number; imageHeight?: number } | undefined;
+      if (typeof imageCapture.getPhotoCapabilities === 'function') {
+        try {
+          const caps = await imageCapture.getPhotoCapabilities();
+          if (caps.imageWidth?.max && caps.imageHeight?.max) {
+            settings = {
+              imageWidth: caps.imageWidth.max,
+              imageHeight: caps.imageHeight.max,
+            };
+          }
+        } catch {
+          // Fall back to default takePhoto settings
+        }
+      }
+      const photoBlob = await imageCapture.takePhoto(settings);
+      if (photoBlob && photoBlob.size > 0) {
+        const mime = photoBlob.type || 'image/jpeg';
+        const file = new File([photoBlob], filename, { type: mime });
+        const previewUrl = await blobToDataUrl(photoBlob);
+        return { file, previewUrl };
+      }
+    } catch {
+      // Fall back cleanly to full-resolution video frame capture (e.g. iOS Safari)
+    }
   }
 
+  // 2. Full native sensor resolution canvas capture (no downscaling to 720p).
+  const width = video.videoWidth;
+  const height = video.videoHeight;
   const canvas = document.createElement('canvas');
-  canvas.width = targetWidth;
-  canvas.height = targetHeight;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  ctx.drawImage(video, sx, sy, sw, sh, 0, 0, targetWidth, targetHeight);
-  return canvas.toDataURL('image/jpeg', 0.9);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(video, 0, 0, width, height);
+
+  const blob = await new Promise<Blob | null>((resolve) => {
+    canvas.toBlob((result) => resolve(result), 'image/jpeg', 0.96);
+  });
+
+  if (blob && blob.size > 0) {
+    const file = new File([blob], filename, { type: 'image/jpeg' });
+    const previewUrl = await blobToDataUrl(blob);
+    return { file, previewUrl };
+  }
+
+  const fallbackDataUrl = canvas.toDataURL('image/jpeg', 0.96);
+  return {
+    file: dataUrlToFile(fallbackDataUrl, filename),
+    previewUrl: fallbackDataUrl,
+  };
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result);
+      } else {
+        reject(new Error('Failed to read captured photo.'));
+      }
+    };
+    reader.onerror = () => reject(reader.error || new Error('Failed to read captured photo.'));
+    reader.readAsDataURL(blob);
+  });
 }
 
 export function dataUrlToFile(dataUrl: string, filename: string): File {
