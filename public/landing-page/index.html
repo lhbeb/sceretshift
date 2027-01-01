@@ -454,6 +454,20 @@
             color: #111827;
             font-weight: 400;
         }
+        .driver-quote-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .driver-quote-avatar {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            border-radius: 999px;
+            object-fit: cover;
+            object-position: center 25%;
+            border: 1px solid #e2e7ee;
+        }
         .driver-quote-meta {
             display: flex;
             flex-direction: column;
@@ -1088,9 +1102,12 @@
                             </figure>
                             <figure class="driver-quote-card">
                                 <blockquote class="driver-quote-text">"I applied from my phone in five minutes, got verified the next morning, and took my first shift the same week."</blockquote>
-                                <figcaption class="driver-quote-meta">
-                                    <cite class="driver-quote-name">Derrick H.</cite>
-                                    <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
+                                <figcaption class="driver-quote-author">
+                                    <img src="images/derrick-avatar.webp" alt="Derrick H." class="driver-quote-avatar" width="44" height="44" loading="lazy" decoding="async">
+                                    <div class="driver-quote-meta">
+                                        <cite class="driver-quote-name">Derrick H.</cite>
+                                        <span class="driver-quote-role">Delivery Driver · Chicago, IL</span>
+                                    </div>
                                 </figcaption>
                             </figure>
                         </div>
