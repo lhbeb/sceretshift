@@ -426,23 +426,41 @@
             font-size: 18px !important;
             line-height: 1.6 !important;
         }
-        main section[data-reveal] {
+        main section[data-reveal],
+        footer[data-reveal] {
             content-visibility: auto;
             contain-intrinsic-size: auto 480px;
         }
-        html.js-reveal main section[data-reveal] > .container {
+        footer[data-reveal] {
+            contain-intrinsic-size: auto 280px;
+        }
+        html.js-reveal [data-reveal] > .container {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
-        html.js-reveal main section[data-reveal].is-revealed > .container {
+        html.js-reveal [data-reveal].is-revealed > .container {
+            opacity: 1;
+            transform: translateY(0);
+            will-change: auto;
+        }
+        html.js-reveal [data-reveal] [data-reveal-item] {
+            opacity: 0;
+            transform: translateY(14px);
+            transition:
+                opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+                transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+            will-change: opacity, transform;
+        }
+        html.js-reveal [data-reveal].is-revealed [data-reveal-item] {
             opacity: 1;
             transform: translateY(0);
             will-change: auto;
         }
         @media (prefers-reduced-motion: reduce) {
-            html.js-reveal main section[data-reveal] > .container {
+            html.js-reveal [data-reveal] > .container,
+            html.js-reveal [data-reveal] [data-reveal-item] {
                 opacity: 1;
                 transform: none;
                 transition: none;
@@ -1134,7 +1152,7 @@
                         <h2 class="section-heading font-bold mb-4">Drive with KuickShift</h2>
                         <p class="section-body mb-10 max-w-2xl text-gray-600">Choose the driving role that matches your license. Every route comes with steady shifts and clear weekly pay.</p>
                         <div class="job-cards-grid">
-                            <article class="job-card">
+                            <article class="job-card" data-reveal-item>
                                 <img class="job-card-img" src="images/driver1.webp" alt="CDL commercial truck driver in cab" loading="lazy" decoding="async">
                                 <div class="job-card-body">
                                     <h3 class="job-card-title">CDL drivers</h3>
@@ -1161,7 +1179,7 @@
                                     </div>
                                 </div>
                             </article>
-                            <article class="job-card">
+                            <article class="job-card" data-reveal-item>
                                 <img class="job-card-img" src="images/driver2.webp" alt="Non-CDL delivery van driver" loading="lazy" decoding="async">
                                 <div class="job-card-body">
                                     <h3 class="job-card-title">Non-CDL drivers</h3>
@@ -1189,7 +1207,7 @@
                                 </div>
                             </article>
                         </div>
-                        <div class="pay-benefits-row" aria-label="Pay and driver support">
+                        <div class="pay-benefits-row" data-reveal-item aria-label="Pay and driver support">
                             <div class="pay-benefit-item">
                                 <p class="pay-benefit-title">Weekly Friday pay</p>
                                 <p class="pay-benefit-desc">Direct deposit every Friday with a clear shift breakdown before payout.</p>
@@ -1213,7 +1231,7 @@
                                 <p class="section-body">Clear dispatch, up-to-date tools and someone to call when a route goes wrong.</p>
                             </div>
                             <ul class="support-list">
-                                <li class="support-item">
+                                <li class="support-item" data-reveal-item>
                                     <svg class="support-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
@@ -1222,7 +1240,7 @@
                                         <p class="support-item-desc">Direct deposit every Friday.</p>
                                     </div>
                                 </li>
-                                <li class="support-item">
+                                <li class="support-item" data-reveal-item>
                                     <svg class="support-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
@@ -1231,7 +1249,7 @@
                                         <p class="support-item-desc">Reach a person Mon–Sat, 7 AM to 7 PM CT.</p>
                                     </div>
                                 </li>
-                                <li class="support-item">
+                                <li class="support-item" data-reveal-item>
                                     <svg class="support-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
@@ -1240,7 +1258,7 @@
                                         <p class="support-item-desc">See your shifts 7 days ahead.</p>
                                     </div>
                                 </li>
-                                <li class="support-item">
+                                <li class="support-item" data-reveal-item>
                                     <svg class="support-check" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                         <path d="M16.5 5.5L8.25 13.75L4 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
@@ -1257,15 +1275,15 @@
                     <div class="container">
                         <h2 class="section-heading font-bold">Our network</h2>
                         <div class="network-stats">
-                            <div>
+                            <div data-reveal-item>
                                 <p class="network-stat-value" data-count-target="13000" data-count-suffix="">13,000</p>
                                 <p class="network-stat-label">Drivers</p>
                             </div>
-                            <div>
+                            <div data-reveal-item>
                                 <p class="network-stat-value" data-count-target="43000" data-count-suffix="+">43,000+</p>
                                 <p class="network-stat-label">Tractors and trailers</p>
                             </div>
-                            <div>
+                            <div data-reveal-item>
                                 <p class="network-stat-value" data-count-target="99" data-count-suffix="%">99%</p>
                                 <p class="network-stat-label">US ZIP codes covered</p>
                             </div>
@@ -1280,21 +1298,21 @@
                             </div>
                             <div>
                                 <ol class="start-timeline">
-                                    <li class="start-step">
+                                    <li class="start-step" data-reveal-item>
                                         <span class="start-step-marker">1</span>
                                         <div class="start-step-body">
                                             <p class="hero-step-title">Apply online</p>
                                             <p class="hero-step-desc">Tell us your city, license and availability.</p>
                                         </div>
                                     </li>
-                                    <li class="start-step">
+                                    <li class="start-step" data-reveal-item>
                                         <span class="start-step-marker">2</span>
                                         <div class="start-step-body">
                                             <p class="hero-step-title">Send your documents</p>
                                             <p class="hero-step-desc">We reply within 24 hours.</p>
                                         </div>
                                     </li>
-                                    <li class="start-step">
+                                    <li class="start-step" data-reveal-item>
                                         <span class="start-step-marker">3</span>
                                         <div class="start-step-body">
                                             <p class="hero-step-title">Take your first shift</p>
@@ -1310,7 +1328,7 @@
                     <div class="container">
                         <h2 class="section-heading font-bold mb-4">What drivers say</h2>
                         <p class="section-body max-w-2xl text-gray-600">Straightforward feedback from drivers running steady local and regional routes with KuickShift.</p>
-                        <div class="driver-marquee" aria-label="Driver reviews">
+                        <div class="driver-marquee" data-reveal-item aria-label="Driver reviews">
                             <div class="driver-marquee-track">
                                 <div class="driver-marquee-group">
                                     <figure class="driver-quote-card">
@@ -1448,19 +1466,19 @@
                                 <p class="section-body text-gray-600">Clear answers on pay, vehicles, documents and how quickly you can get on the road.</p>
                             </div>
                             <div class="faq-list">
-                                <details class="faq-item" open>
+                                <details class="faq-item" data-reveal-item open>
                                     <summary>When is pay day?</summary>
                                     <p class="faq-answer">Drivers are paid weekly every Friday by direct deposit, with a clear breakdown of completed shifts before payout.</p>
                                 </details>
-                                <details class="faq-item">
+                                <details class="faq-item" data-reveal-item>
                                     <summary>Do I need my own vehicle?</summary>
                                     <p class="faq-answer">No. Most local and regional routes use company-maintained vans or box trucks. If you operate your own commercial vehicle, let our team know during onboarding.</p>
                                 </details>
-                                <details class="faq-item">
+                                <details class="faq-item" data-reveal-item>
                                     <summary>What documents do I need to apply?</summary>
                                     <p class="faq-answer">Have your valid driver's license (CDL or non-CDL), the front and back of your KuickShift flyer, and your smartphone camera ready for a short live verification clip.</p>
                                 </details>
-                                <details class="faq-item">
+                                <details class="faq-item" data-reveal-item>
                                     <summary>How soon can I start driving?</summary>
                                     <p class="faq-answer">We review submitted applications within 24 hours. Once verified, most drivers finish onboarding and select their first shift within 2 to 4 business days.</p>
                                 </details>
@@ -1475,7 +1493,7 @@
                                 <h2 class="section-heading font-bold">Ready to drive with KuickShift?</h2>
                                 <p class="section-body">Apply online in a few minutes from your phone. We review applications within 24 hours.</p>
                             </div>
-                            <div>
+                            <div data-reveal-item>
                                 <button onclick="window.top.location.href=window.kuickshiftApplicationUrl" class="apply-btn">Apply now</button>
                             </div>
                         </div>
@@ -1484,11 +1502,11 @@
             </div>
         </div>
     
-        <footer id="contact" class="bg-primary text-primary-foreground py-12">
+        <footer id="contact" data-reveal class="bg-primary text-primary-foreground py-12">
             <div class="container">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     <!-- Left Column -->
-                    <div class="flex flex-col space-y-4">
+                    <div class="flex flex-col space-y-4" data-reveal-item>
                         <div class="flex items-center kuickshift-footer-brand">
                             <span class="kuickshift-footer-wordmark">KuickShift</span>
                             <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
@@ -1537,7 +1555,7 @@
                     </div>
 
                     <!-- Center Column -->
-                    <div class="flex flex-col space-y-2">
+                    <div class="flex flex-col space-y-2" data-reveal-item>
                         <h3 class="text-lg font-semibold">Quick Links</h3>
                         <a href="#home" class="text-sm hover:underline">Home</a>
                         <a href="#roles" class="text-sm hover:underline">Roles</a>
@@ -1548,7 +1566,7 @@
                     </div>
 
                     <!-- Right Column -->
-                    <div class="footer-contact-list">
+                    <div class="footer-contact-list" data-reveal-item>
                         <h3 class="text-lg font-semibold">Driver Support & Office</h3>
                         <a href="tel:+15125550194" class="footer-contact-link">Phone: (512) 555-0194</a>
                         <a href="mailto:info@kuickshift.com" class="footer-contact-link">Email: info@kuickshift.com</a>
@@ -1626,9 +1644,16 @@
             observer.observe(heroAnchor);
         }
 
-        // Lazy section scroll-reveal and count-up animation for network stats
+        // Lazy section scroll-reveal (with subtle item stagger) and count-up animation for network stats
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const revealSections = document.querySelectorAll('main section[data-reveal]');
+        const revealSections = document.querySelectorAll('main section[data-reveal], footer[data-reveal]');
+        revealSections.forEach(function(sec) {
+            const items = sec.querySelectorAll('[data-reveal-item]');
+            items.forEach(function(item, idx) {
+                const delayMs = Math.min(240, (idx + 1) * 70);
+                item.style.setProperty('--reveal-delay', delayMs + 'ms');
+            });
+        });
         const animateCountUp = function(section) {
             const counters = section.querySelectorAll('[data-count-target]');
             if (!counters.length) return;
@@ -1667,7 +1692,7 @@
                     animateCountUp(entry.target);
                     obs.unobserve(entry.target);
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }, { threshold: 0.06, rootMargin: '0px 0px -48px 0px' });
 
             revealSections.forEach(function(sec) {
                 revealObserver.observe(sec);
